@@ -27,9 +27,7 @@
       "locale",
       "log"
     ],
-    "library": [
-      ".nanos-lint/annotations.lua"
-    ]
+    "library": []
   },
   "files": {
     "exclude": [

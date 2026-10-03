@@ -29,6 +29,26 @@ A session challenge/acknowledgment produces `[middleware] Player ready: <name> (
 
 `middleware_webui <hex-json>` is the server console transport for the Python CLI. Requests select one player and UI and use unique IDs; replies must match the player, request and package session. JavaScript expressions await promises, return JSON values, and report serialization errors explicitly. Expression limit: 8192 UTF-8 bytes, console payload: 9000 decoded bytes, reply: 16384 UTF-8 bytes. Client JavaScript requests expire after 8 seconds and server requests after 10 seconds; CLI defaults to 15 seconds. DOM inspection returns at most 6000 HTML characters; listings return at most 128 instances.
 
+## Camera Placement Commands
+
+For automated visual inspections and screenshot capture, `middleware` provides server console commands and a Lua API to position client cameras in free-cam mode (automatically unpossessing controlled characters if needed):
+
+### Console Commands
+- `camera_set <player_id> <x> <y> <z> [pitch] [yaw] [roll] [fov]`: Positions the specified player's camera at world coordinates `(x, y, z)` with orientation `(pitch, yaw, roll)` and optional FOV.
+- `camera_lookat <player_id> <cam_x> <cam_y> <cam_z> <target_x> <target_y> <target_z> [fov]`: Positions camera at `(cam_x, cam_y, cam_z)` and automatically calculates the rotation to face `(target_x, target_y, target_z)` with optional FOV.
+
+```sh
+# Example: position Player 1's camera looking down at scene center
+camera_lookat 1 500 0 350 200 0 100 85
+
+# Example: set camera coordinates directly
+camera_set 1 300 -250 150 0 90 0 90
+```
+
+### Lua Server API
+- `Middleware.SetPlayerCamera(player, loc, rot, fov)`: Unpossesses any character and sets location, rotation, and FOV on `player`.
+- `Middleware.LookAtTarget(player, cam_loc, target_loc, fov)`: Calculates look-at rotator from `cam_loc` to `target_loc` and applies it to `player`.
+
 ## Tests
 
 With optional `collider` loaded:

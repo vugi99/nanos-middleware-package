@@ -39,3 +39,22 @@ nanos-lint check Packages/middleware
 ```
 
 JavaScript inspection/evaluation is restricted to pages the engine considers local. Listing and native DevTools access remain available for other pages; the CLI reports the engine error when evaluation is disallowed.
+
+## Managed package build verification
+
+`nanos-session-manager` stages a generated `Shared/ManagerBuild.lua` in every
+selected package and issues `middleware_verify_builds <hex-json>` after a fresh
+client-ready checkpoint. The JSON request contains a 32-character nonce `id` and
+`builds` mapping canonical package names to 64-character content hashes.
+
+The client loads each downloaded marker through `Package.LoadFile` and replies
+with its actual manifest. The server accepts each response only from a requested
+player in the current readiness run, compares every selected hash, and logs
+`Builds verified: <nonce> (ID: <id>)` once per successful player. Unknown/stale
+responses cannot create requests or execute server code. Pending requests expire
+after ten seconds. A mismatch produces an explicit error; the manager never
+substitutes an older ready/build line for this verification.
+
+These checks diagnose trusted development clients and shared-cache behavior.
+They do not attest against modified clients. Ordinary standalone readiness and
+WebUI tools do not require generated markers.

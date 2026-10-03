@@ -98,3 +98,78 @@ Events.SubscribeRemote("Middleware:WebUIResult", function(player, client_session
         Console.Log("RESPONSE %s %s", request_id, encoded)
     end
 end)
+
+local pending_builds = {}
+
+---🟦 Server
+---@param request_id string
+---@param entry table
+function Middleware.ExpireBuildRequest(request_id, entry)
+    if pending_builds[request_id] == entry then
+        pending_builds[request_id] = nil
+    end
+end
+
+---🟦 Server
+---@param encoded string
+function Middleware.VerifyBuilds(encoded)
+    local request = Middleware.DecodeRequest(encoded)
+    if not request or not Middleware.IsValidBuildRequest(request) then
+        Console.Error("Invalid middleware build request")
+        return
+    end
+    if pending_builds[request.id] then
+        return
+    end
+    local count = 0
+    for _ in pairs(pending_builds) do
+        count = count + 1
+    end
+    if count >= 32 then
+        Console.Error("Too many pending build requests")
+        return
+    end
+    local entry = { Builds = request.builds, Players = {} }
+    pending_builds[request.id] = entry
+    for _, player in pairs(Player.GetPairs()) do
+        if ready_players[player] then
+            entry.Players[player] = true
+            Events.CallRemote("Middleware:BuildRequest", player, Reliability.Reliable, session, request)
+        end
+    end
+    local function ExpireRequest()
+        Middleware.ExpireBuildRequest(request.id, entry)
+    end
+    entry.Timer = Timer.SetTimeout(ExpireRequest, 10000)
+end
+
+---🟦 Server
+---@param player Player
+---@param client_session string
+---@param request_id string
+---@param encoded string
+function Middleware.HandleBuildResult(player, client_session, request_id, encoded)
+    if client_session ~= session or type(request_id) ~= "string" or type(encoded) ~= "string" or #encoded > 16000 then
+        return
+    end
+    local entry = pending_builds[request_id]
+    if not entry or not entry.Players[player] then
+        return
+    end
+    entry.Players[player] = nil
+    local ok, builds = pcall(JSON.parse, encoded)
+    if not ok or type(builds) ~= "table" then
+        Console.Error("Build verification failed: %s (ID: %d)", request_id, player:GetID())
+        return
+    end
+    for name, content in pairs(entry.Builds) do
+        if builds[name] ~= content then
+            Console.Error("Build verification failed: %s package %s (ID: %d)", request_id, name, player:GetID())
+            return
+        end
+    end
+    Console.Log("Builds verified: %s (ID: %d)", request_id, player:GetID())
+end
+
+Console.RegisterCommand("middleware_verify_builds", Middleware.VerifyBuilds, "Verify downloaded session package builds")
+Events.SubscribeRemote("Middleware:BuildResult", Middleware.HandleBuildResult)

@@ -155,3 +155,28 @@ Package.Subscribe("Unload", function()
         Cleanup(request_id)
     end
 end)
+
+---🟧 Client
+---@param name string
+---@return string
+function Middleware.ReadDownloadedBuild(name)
+    return Package.LoadFile(name .. "/Shared/ManagerBuild.lua")()
+end
+
+---🟧 Client
+---Read the downloaded package markers through the Lua loader, then reply to the server.
+---@param server_session string
+---@param request table
+function Middleware.HandleBuildRequest(server_session, request)
+    if server_session ~= current_session or not Middleware.IsValidBuildRequest(request) then
+        return
+    end
+    local builds = {}
+    for name in pairs(request.builds) do
+        local ok, content = pcall(Middleware.ReadDownloadedBuild, name)
+        builds[name] = ok and type(content) == "string" and content or "missing"
+    end
+    Events.CallRemote("Middleware:BuildResult", Reliability.Reliable, current_session, request.id, JSON.stringify(builds))
+end
+
+Events.SubscribeRemote("Middleware:BuildRequest", Middleware.HandleBuildRequest)

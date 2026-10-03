@@ -57,3 +57,26 @@ end
 function Middleware.ShouldMarkReady(expected, received, already_ready)
     return expected == received and not already_ready
 end
+
+---🟨 Shared
+---@param request table
+---@return boolean
+function Middleware.IsValidBuildRequest(request)
+    if type(request) ~= "table" or type(request.id) ~= "string" or #request.id ~= 32 or request.id:find("[^a-f0-9]") then
+        return false
+    end
+    if type(request.builds) ~= "table" then
+        return false
+    end
+    local count = 0
+    for name, content in pairs(request.builds) do
+        count = count + 1
+        if count > 64 or type(name) ~= "string" or #name > 128 or not name:match("^[%w_-]+$") then
+            return false
+        end
+        if type(content) ~= "string" or #content ~= 64 or content:find("[^a-f0-9]") then
+            return false
+        end
+    end
+    return count > 0
+end

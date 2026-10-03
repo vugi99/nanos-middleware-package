@@ -33,3 +33,18 @@ Collider.describe("Middleware readiness bounds", function()
         Collider.expect(Middleware.ShouldMarkReady("new", "new", false)).to.equal(true)
     end)
 end)
+
+---🟦 Server
+Collider.describe("Middleware build verification validation", function()
+    Collider.it("requires bounded canonical package names and content hashes", function()
+        local request = { id = string.rep("a", 32), builds = { middleware = string.rep("b", 64) } }
+        Collider.expect(Middleware.IsValidBuildRequest(request)).to.equal(true)
+        request.builds = { ["../escape"] = string.rep("b", 64) }
+        Collider.expect(Middleware.IsValidBuildRequest(request)).to.equal(false)
+        request.builds = { middleware = "missing" }
+        Collider.expect(Middleware.IsValidBuildRequest(request)).to.equal(false)
+        request.builds = {}
+        Collider.expect(Middleware.IsValidBuildRequest(request)).to.equal(false)
+    end)
+
+end)

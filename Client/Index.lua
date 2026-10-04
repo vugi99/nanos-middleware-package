@@ -160,6 +160,9 @@ end)
 ---@param name string
 ---@return string
 function Middleware.ReadDownloadedBuild(name)
+    if not Middleware.IsValidBuildPackage(name) then
+        error("Invalid canonical build package name")
+    end
     return Package.LoadFile(name .. "/Shared/ManagerBuild.lua")()
 end
 
@@ -168,15 +171,19 @@ end
 ---@param server_session string
 ---@param request table
 function Middleware.HandleBuildRequest(server_session, request)
-    if server_session ~= current_session or not Middleware.IsValidBuildRequest(request) then
+    if server_session ~= current_session or not Middleware.IsValidBuildChallenge(request) then
         return
     end
     local builds = {}
-    for name in pairs(request.builds) do
+    for _, name in ipairs(request.packages) do
         local ok, content = pcall(Middleware.ReadDownloadedBuild, name)
-        builds[name] = ok and type(content) == "string" and content or "missing"
+        builds[name] = ok and Middleware.IsValidBuildHash(content) and content or "missing"
     end
-    Events.CallRemote("Middleware:BuildResult", Reliability.Reliable, current_session, request.id, JSON.stringify(builds))
+    local encoded = JSON.stringify(builds)
+    if #encoded > 16000 then
+        encoded = "{}"
+    end
+    Events.CallRemote("Middleware:BuildResult", Reliability.Reliable, current_session, request.id, encoded)
 end
 
 Events.SubscribeRemote("Middleware:BuildRequest", Middleware.HandleBuildRequest)

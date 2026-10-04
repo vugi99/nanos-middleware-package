@@ -68,6 +68,19 @@ function Middleware.IsValidBuildRequest(request)
     if type(request.builds) ~= "table" then
         return false
     end
+    if request.players ~= nil then
+        if type(request.players) ~= "table" or #request.players < 1 or #request.players > 16 then
+            return false
+        end
+        local seen = {}
+        for index, player_id in pairs(request.players) do
+            if type(index) ~= "number" or index % 1 ~= 0 or index < 1 or index > #request.players
+                or type(player_id) ~= "number" or player_id % 1 ~= 0 or player_id < 1 or player_id > 4294967295 or seen[player_id] then
+                return false
+            end
+            seen[player_id] = true
+        end
+    end
     local count = 0
     for name, content in pairs(request.builds) do
         count = count + 1
@@ -79,4 +92,37 @@ function Middleware.IsValidBuildRequest(request)
         end
     end
     return count > 0
+end
+
+---🟨 Shared
+---@param name any
+---@return boolean
+function Middleware.IsValidBuildPackage(name)
+    return type(name) == "string" and #name > 0 and #name <= 128 and name:match("^[%w_-]+$") ~= nil
+end
+
+---🟨 Shared
+---@param content any
+---@return boolean
+function Middleware.IsValidBuildHash(content)
+    return type(content) == "string" and #content == 64 and content:find("[^a-f0-9]") == nil
+end
+
+---🟨 Shared
+---@param request any
+---@return boolean
+function Middleware.IsValidBuildChallenge(request)
+    if type(request) ~= "table" or type(request.id) ~= "string" or #request.id ~= 32 or request.id:find("[^a-f0-9]")
+        or request.builds ~= nil or type(request.packages) ~= "table" or #request.packages < 1 or #request.packages > 64 then
+        return false
+    end
+    local seen = {}
+    for index, name in pairs(request.packages) do
+        if type(index) ~= "number" or index % 1 ~= 0 or index < 1 or index > #request.packages
+            or not Middleware.IsValidBuildPackage(name) or seen[name] then
+            return false
+        end
+        seen[name] = true
+    end
+    return true
 end

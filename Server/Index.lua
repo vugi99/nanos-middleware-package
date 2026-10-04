@@ -102,11 +102,62 @@ end)
 local pending_builds = {}
 
 ---🟦 Server
+---@param builds table<string, string>
+---@param players table
+---@return table
+function Middleware.NewBuildVerification(builds, players)
+    local entry = { Builds = builds, Players = {}, PlayerIDs = {}, Remaining = 0, Failed = false }
+    for _, player in pairs(players) do
+        entry.Players[player] = true
+        table.insert(entry.PlayerIDs, player:GetID())
+        entry.Remaining = entry.Remaining + 1
+    end
+    table.sort(entry.PlayerIDs)
+    return entry
+end
+
+---🟦 Server
+---@param entry table
+---@param player Player
+---@param builds table|nil
+---@return string|nil
+function Middleware.AcceptBuildReply(entry, player, builds)
+    if not entry.Players[player] or entry.Completed then
+        return nil
+    end
+    entry.Players[player] = nil
+    entry.Remaining = entry.Remaining - 1
+    if type(builds) ~= "table" then
+        entry.Failed = true
+    else
+        for name, content in pairs(entry.Builds) do
+            if builds[name] ~= content then
+                entry.Failed = true
+                break
+            end
+        end
+    end
+    if entry.Remaining > 0 then
+        return "pending"
+    end
+    entry.Completed = true
+    return entry.Failed and "failed" or "verified"
+end
+
+---🟦 Server
 ---@param request_id string
 ---@param entry table
 function Middleware.ExpireBuildRequest(request_id, entry)
     if pending_builds[request_id] == entry then
         pending_builds[request_id] = nil
+        if not entry.Completed then
+            local players = {}
+            for player in pairs(entry.Players) do
+                table.insert(players, player:GetID())
+            end
+            table.sort(players)
+            Console.Error("Build verification failed: %s timeout; pending player IDs: %s", request_id, table.concat(players, ","))
+        end
     end
 end
 
@@ -115,10 +166,11 @@ end
 function Middleware.VerifyBuilds(encoded)
     local request = Middleware.DecodeRequest(encoded)
     if not request or not Middleware.IsValidBuildRequest(request) then
-        Console.Error("Invalid middleware build request")
+        Console.Error("Invalid middleware build request (9000-byte console payload limit)")
         return
     end
     if pending_builds[request.id] then
+        Console.Error("Duplicate build request nonce: %s", request.id)
         return
     end
     local count = 0
@@ -126,21 +178,47 @@ function Middleware.VerifyBuilds(encoded)
         count = count + 1
     end
     if count >= 32 then
-        Console.Error("Too many pending build requests")
+        Console.Error("Build verification failed: %s too many pending requests", request.id)
         return
     end
-    local entry = { Builds = request.builds, Players = {} }
-    pending_builds[request.id] = entry
+    local players, found = {}, {}
     for _, player in pairs(Player.GetPairs()) do
         if ready_players[player] then
-            entry.Players[player] = true
-            Events.CallRemote("Middleware:BuildRequest", player, Reliability.Reliable, session, request)
+            table.insert(players, player)
+            found[player:GetID()] = true
         end
     end
-    local function ExpireRequest()
-        Middleware.ExpireBuildRequest(request.id, entry)
+    if #players == 0 then
+        Console.Error("Build verification failed: %s no ready players", request.id)
+        return
     end
-    entry.Timer = Timer.SetTimeout(ExpireRequest, 10000)
+    if request.players then
+        if #players ~= #request.players then
+            Console.Error("Build verification failed: %s ready player cohort changed", request.id)
+            return
+        end
+        for _, player_id in ipairs(request.players) do
+            if not found[player_id] then
+                Console.Error("Build verification failed: %s player %d missing or not ready", request.id, player_id)
+                return
+            end
+        end
+    end
+    local entry = Middleware.NewBuildVerification(request.builds, players)
+    pending_builds[request.id] = entry
+    -- Keep the completed entry until expiry as a bounded nonce tombstone.
+    entry.Timer = Timer.SetTimeout(function()
+        Middleware.ExpireBuildRequest(request.id, entry)
+    end, 10000)
+    local names = {}
+    for name in pairs(request.builds) do
+        table.insert(names, name)
+    end
+    table.sort(names)
+    local challenge = { id = request.id, packages = names }
+    for _, player in ipairs(players) do
+        Events.CallRemote("Middleware:BuildRequest", player, Reliability.Reliable, session, challenge)
+    end
 end
 
 ---🟦 Server
@@ -149,26 +227,25 @@ end
 ---@param request_id string
 ---@param encoded string
 function Middleware.HandleBuildResult(player, client_session, request_id, encoded)
-    if client_session ~= session or type(request_id) ~= "string" or type(encoded) ~= "string" or #encoded > 16000 then
+    if client_session ~= session or type(request_id) ~= "string" then
         return
     end
     local entry = pending_builds[request_id]
     if not entry or not entry.Players[player] then
         return
     end
-    entry.Players[player] = nil
-    local ok, builds = pcall(JSON.parse, encoded)
-    if not ok or type(builds) ~= "table" then
-        Console.Error("Build verification failed: %s (ID: %d)", request_id, player:GetID())
-        return
+    local ok, builds = false, nil
+    if type(encoded) == "string" and #encoded <= 16000 then
+        ok, builds = pcall(JSON.parse, encoded)
     end
-    for name, content in pairs(entry.Builds) do
-        if builds[name] ~= content then
-            Console.Error("Build verification failed: %s package %s (ID: %d)", request_id, name, player:GetID())
-            return
-        end
+    local verdict = Middleware.AcceptBuildReply(entry, player, ok and builds or nil)
+    if verdict == "verified" then
+        Console.Log("Builds verified: %s (player IDs: %s)", request_id, table.concat(entry.PlayerIDs, ","))
+    elseif verdict == "failed" then
+        Console.Error("Build verification failed: %s (player IDs: %s)", request_id, table.concat(entry.PlayerIDs, ","))
+    elseif entry.Failed then
+        Console.Error("Build reply mismatch: %s (player ID: %d)", request_id, player:GetID())
     end
-    Console.Log("Builds verified: %s (ID: %d)", request_id, player:GetID())
 end
 
 Console.RegisterCommand("middleware_verify_builds", Middleware.VerifyBuilds, "Verify downloaded session package builds")

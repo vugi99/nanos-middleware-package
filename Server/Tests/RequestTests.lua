@@ -21,6 +21,39 @@ Collider.describe("Middleware request validation", function()
 end)
 
 ---🟦 Server
+Collider.describe("Middleware build reply cohorts", function()
+    Collider.it("cannot substitute another player or duplicate a reply", function()
+        local first = { GetID = function() return 10 end }
+        local second = { GetID = function() return 20 end }
+        local outsider = { GetID = function() return 30 end }
+        local builds = { middleware = string.rep("b", 64) }
+        local entry = Middleware.NewBuildVerification(builds, { first, second })
+        Collider.expect(Middleware.AcceptBuildReply(entry, outsider, builds) == nil).to.equal(true)
+        Collider.expect(Middleware.AcceptBuildReply(entry, first, builds)).to.equal("pending")
+        Collider.expect(Middleware.AcceptBuildReply(entry, first, builds) == nil).to.equal(true)
+        Collider.expect(entry.Remaining).to.equal(1)
+        Collider.expect(Middleware.AcceptBuildReply(entry, second, builds)).to.equal("verified")
+    end)
+    Collider.it("a successful player cannot mask another player's mismatch", function()
+        local first = { GetID = function() return 10 end }
+        local second = { GetID = function() return 20 end }
+        local builds = { middleware = string.rep("b", 64) }
+        local entry = Middleware.NewBuildVerification(builds, { first, second })
+        Collider.expect(Middleware.AcceptBuildReply(entry, first, {})).to.equal("pending")
+        Collider.expect(Middleware.AcceptBuildReply(entry, second, builds)).to.equal("failed")
+    end)
+    Collider.it("rejects malformed player cohorts and hash-bearing client challenges", function()
+        local request = { id = string.rep("a", 32), builds = { middleware = string.rep("b", 64) }, players = { 1, 1 } }
+        Collider.expect(Middleware.IsValidBuildRequest(request)).to.equal(false)
+        request.packages = { "middleware" }
+        Collider.expect(Middleware.IsValidBuildChallenge(request)).to.equal(false)
+        Collider.expect(Middleware.IsValidBuildChallenge({ id = request.id, packages = { "middleware" } })).to.equal(true)
+        Collider.expect(Middleware.IsValidBuildChallenge({ id = request.id, packages = { "../escape" } })).to.equal(false)
+        Collider.expect(Middleware.IsValidBuildHash(string.rep("b", 10000))).to.equal(false)
+    end)
+end)
+
+---🟦 Server
 Collider.describe("Middleware readiness bounds", function()
     Collider.it("throttles repeated Hello challenges", function()
         Collider.expect(Middleware.ShouldChallenge(nil, 1000)).to.equal(true)

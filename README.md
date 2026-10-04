@@ -21,7 +21,7 @@ python3 nanos-middleware/scripts/runner.py windows list
 python3 nanos-middleware/scripts/runner.py windows screenshot --kind devtools --output /tmp/devtools.png
 ```
 
-Player IDs come from server connection diagnostics; UI IDs come from `webui list` and can change after reload. Native window handles come from `windows list`; use the tracked launcher PID from `client status` for `--pid`, rather than the window-owner PID. A full client is required for a game render screenshot; light clients still support CEF inspection and native DevTools windows. Windows screenshots require Windows Python; WSL can select it with `NAT_WINDOWS_PYTHON`.
+Player IDs come from server connection diagnostics; UI IDs come from `webui list` and can change after reload. Native window handles come from `windows list`; use the tracked client PID (Shipping process when available) from `client status` for `--pid`, rather than the window-owner PID. A full client is required for a game render screenshot; light clients still support CEF inspection and native DevTools windows. Windows screenshots require Windows Python; WSL can select it with `NAT_WINDOWS_PYTHON`.
 
 ## Readiness and requests
 
@@ -45,15 +45,30 @@ JavaScript inspection/evaluation is restricted to pages the engine considers loc
 `nanos-session-manager` stages a generated `Shared/ManagerBuild.lua` in every
 selected package and issues `middleware_verify_builds <hex-json>` after a fresh
 client-ready checkpoint. The JSON request contains a 32-character nonce `id` and
-`builds` mapping canonical package names to 64-character content hashes.
+`builds` mapping canonical package names to 64-character content hashes, plus
+an optional exact `players` array of 1–16 unique player IDs. Requests support up
+to 64 packages with 128-character names, subject to the overall 9000 decoded
+byte console payload limit; those maxima cannot necessarily be combined.
 
-The client loads each downloaded marker through `Package.LoadFile` and replies
-with its actual manifest. The server accepts each response only from a requested
-player in the current readiness run, compares every selected hash, and logs
-`Builds verified: <nonce> (ID: <id>)` once per successful player. Unknown/stale
-responses cannot create requests or execute server code. Pending requests expire
-after ten seconds. A mismatch produces an explicit error; the manager never
-substitutes an older ready/build line for this verification.
+The client challenge carries only package names, never the expected hashes.
+The client validates each marker as a 64-character hexadecimal hash before
+serialization and caps the complete reply at 16000 bytes. The exported marker
+helper validates canonical package names independently of the remote handler.
+
+The server binds replies to the requested player, nonce and readiness run.
+It emits one terminal `Builds verified: <nonce> (player IDs: <id>,<id>)` only
+after every challenged player replies successfully. Unknown players, stale
+sessions and duplicate replies cannot substitute for missing evidence, and one
+mismatch prevents aggregate success. An exact cohort mismatch, zero ready
+players, duplicate nonce, pending-request overflow and ten-second expiry produce
+nonce-specific diagnostics. Completed requests retain bounded nonce tombstones
+until expiry; at most 32 requests/tombstones exist simultaneously.
+
+A player verdict does not link a game player to a Windows process. The current
+manager therefore reports managed-client `build_verification="unattributed"`
+with `process_attribution="unavailable"`, even after this cohort succeeds.
+A native process-to-player identity bridge is required before it can claim
+managed-client verification.
 
 These checks diagnose trusted development clients and shared-cache behavior.
 They do not attest against modified clients. Ordinary standalone readiness and

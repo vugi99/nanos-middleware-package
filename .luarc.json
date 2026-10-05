@@ -16,6 +16,7 @@
     "checkThirdParty": false,
     "ignoreDir": [
       ".git",
+      ".agents",
       ".vscode",
       ".nanos-lint",
       "node_modules",

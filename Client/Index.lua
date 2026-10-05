@@ -19,6 +19,15 @@ Events.SubscribeRemote("Middleware:Challenge", function(session)
 end)
 
 ---🟧 Client
+---Send a tick from the game thread; a frozen console stops this timer too.
+function Middleware.SendHeartbeat()
+    if current_session and Client.GetLocalPlayer() then
+        Events.CallRemote("Middleware:Heartbeat", Reliability.Unreliable, current_session)
+    end
+end
+Timer.SetInterval(Middleware.SendHeartbeat, 2000)
+
+---🟧 Client
 ---@param request_id string
 ---@param reply table
 local function Reply(request_id, reply)

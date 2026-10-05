@@ -3,6 +3,7 @@
 local pending = {}
 local ready_players = {}
 local hello_times = {}
+local heartbeat_times = {}
 local session = tostring(Server.GetTime()) .. ":" .. tostring(math.random(1, 2147483647))
 Console.Log("Readiness reset")
 
@@ -30,12 +31,36 @@ Events.SubscribeRemote("Middleware:Ready", function(player, client_session)
         return
     end
     ready_players[player] = true
+    heartbeat_times[player] = Server.GetTime()
     Console.Log("Player ready: %s (ID: %d)", player:GetName(), player:GetID())
 end)
 Player.Subscribe("Destroy", function(player)
     ready_players[player] = nil
     hello_times[player] = nil
+    heartbeat_times[player] = nil
+    Console.Log("Heartbeat removed: %d", player:GetID())
 end)
+
+---🟦 Server
+---@param player Player
+---@param client_session string
+function Middleware.ReceiveHeartbeat(player, client_session)
+    if client_session ~= session or not ready_players[player] then
+        return
+    end
+    heartbeat_times[player] = Server.GetTime()
+end
+Events.SubscribeRemote("Middleware:Heartbeat", Middleware.ReceiveHeartbeat)
+
+---🟦 Server
+---Report server-measured age so host and server clocks need not agree.
+function Middleware.ReportHeartbeats()
+    local now = Server.GetTime()
+    for player, last_tick in pairs(heartbeat_times) do
+        Console.Log("Heartbeat: %s (ID: %d) age=%.1f", player:GetName(), player:GetID(), (now - last_tick) / 1000)
+    end
+end
+Timer.SetInterval(Middleware.ReportHeartbeats, 2000)
 
 Console.RegisterCommand("middleware_webui", function(encoded)
     local request = Middleware.DecodeRequest(encoded)

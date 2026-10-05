@@ -59,3 +59,8 @@ nanos-lint check Packages/middleware
 ```
 
 JavaScript inspection/evaluation is restricted to pages the engine considers local. Listing and native DevTools access remain available for other pages; the CLI reports the engine error when evaluation is disallowed.
+
+The runtime also sends a heartbeat every two seconds and logs server-measured
+heartbeat ages for Python middleware hang detection (over eight seconds without
+a tick). Heartbeats are session-scoped, begin after readiness, reset on reload,
+and are removed on disconnect. Update `nanos-middleware` alongside this package.

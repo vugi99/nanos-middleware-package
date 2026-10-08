@@ -16,6 +16,7 @@
     "checkThirdParty": false,
     "ignoreDir": [
       ".git",
+      ".agents",
       ".vscode",
       ".nanos-lint",
       "node_modules",
@@ -27,9 +28,7 @@
       "locale",
       "log"
     ],
-    "library": [
-      ".nanos-lint/annotations.lua"
-    ]
+    "library": []
   },
   "files": {
     "exclude": [

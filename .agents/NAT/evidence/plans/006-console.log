@@ -1,0 +1,116 @@
+# Task 006 Real Console Verification Log
+Date: 2026-10-08
+Engine: Nanos World 1.157.1
+Side: Server
+
+## 1. Command Dispatch: list_packages (default loaded)
+Command: list_packages
+Output:
+=== Loaded Packages (18) ===
+  - [Script] agent-tools (v0.1.0) by Voltaism
+  - [Script] api-lib (v0.1.1) by Voltaism
+  - [Script] clogs-bridge (v0.1.0) by Voltaism
+  - [Script] collider (v0.1.0) by Voltaism
+  - [Script] collider-external (v0.1.0) by Voltaism
+  - [Map] default-blank-map (v1.0.0) by nanos world™ - Blank Map
+  - [Script] events (v0.1.0) by Voltaism
+  - [Script] events-fixture-alpha (v0.1.0) by Voltaism - events fixture alpha
+  - [Script] events-fixture-beta (v0.1.0) by Voltaism - events fixture beta
+  - [Script] events-fixture-native (v0.1.0) by Voltaism - events native fixture
+  - [Script] middleware (v0.1.0) by Voltaism
+  - [Script] passage-0 (v0.1.0) by Voltaism
+  - [Script] vclass (v0.1.0-dev) by Voltaism
+  - [Script] vclass-fixture-alpha (v0.1.0) by Voltaism - vclass fixture alpha
+  - [Script] vclass-fixture-beta (v0.1.0) by Voltaism - vclass fixture beta
+  - [Script] vnetworking (v0.1.0-dev) by Voltaism
+  - [Script] vnetworking-benchmark (v0.1.0) by Voltaism
+  - [Script] vperms (v0.1.0) by Voltaism
+
+## 2. Command Dispatch: list_packages loaded
+Command: list_packages loaded
+Output:
+=== Loaded Packages (18) ===
+  - [Script] agent-tools (v0.1.0) by Voltaism
+  - [Script] api-lib (v0.1.1) by Voltaism
+  - [Script] clogs-bridge (v0.1.0) by Voltaism
+  - [Script] collider (v0.1.0) by Voltaism
+  - [Script] collider-external (v0.1.0) by Voltaism
+  - [Map] default-blank-map (v1.0.0) by nanos world™ - Blank Map
+  - [Script] events (v0.1.0) by Voltaism
+  - [Script] events-fixture-alpha (v0.1.0) by Voltaism - events fixture alpha
+  - [Script] events-fixture-beta (v0.1.0) by Voltaism - events fixture beta
+  - [Script] events-fixture-native (v0.1.0) by Voltaism - events native fixture
+  - [Script] middleware (v0.1.0) by Voltaism
+  - [Script] passage-0 (v0.1.0) by Voltaism
+  - [Script] vclass (v0.1.0-dev) by Voltaism
+  - [Script] vclass-fixture-alpha (v0.1.0) by Voltaism - vclass fixture alpha
+  - [Script] vclass-fixture-beta (v0.1.0) by Voltaism - vclass fixture beta
+  - [Script] vnetworking (v0.1.0-dev) by Voltaism
+  - [Script] vnetworking-benchmark (v0.1.0) by Voltaism
+  - [Script] vperms (v0.1.0) by Voltaism
+
+## 3. Command Dispatch: list_packages all & --all
+Command: list_packages all
+Output:
+=== Installed Packages (51) ===
+  - [Unloaded] [Script] adapter (v0.1.0) by Voltaism
+  - [Loaded] [Script] agent-tools (v0.1.0) by Voltaism
+  - [Loaded] [Script] api-lib (v0.1.1) by Voltaism
+  - [Unloaded] [Script] assets-manager (v0.1.0) by Voltaism
+  - [Unloaded] [Script] base-classes (v0.1.0) by Voltaism
+  - [Unloaded] [Script] classlib (v1.18.4) by Timmy - ClassLib
+  - [Loaded] [Script] clogs-bridge (v0.1.0) by Voltaism
+  - [Loaded] [Script] collider (v0.1.0) by Voltaism
+  - [Loaded] [Script] collider-external (v0.1.0) by Voltaism
+  - [Unloaded] [Script] configurator (v0.1.0) by Voltaism
+  - [Unloaded] [Script] csst (v0.1.0) by DeadlyKungFuNinja - Clientside synced traces
+  - [Unloaded] [Script] default-characters (v1.2.3) by nanos world™ - Default Characters
+  - [Unloaded] [Script] default-weapons (v1.4.1) by nanos world™ - Default Weapons
+  - [Unloaded] [Script] doors (v0.1.0) by Voltaism
+  - [Loaded] [Script] events (v0.1.0) by Voltaism
+  - [Loaded] [Script] events-fixture-alpha (v0.1.0) by Voltaism - events fixture alpha
+  - [Loaded] [Script] events-fixture-beta (v0.1.0) by Voltaism - events fixture beta
+  - [Loaded] [Script] events-fixture-native (v0.1.0) by Voltaism - events native fixture
+  - [Unloaded] [Script] horror-sound-engine (v0.1.0) by Voltaism
+  - [Loaded] [Script] middleware (v0.1.0) by Voltaism
+  - [Unloaded] [Script] modularity (v0.2.0-dev) by Voltaism
+  - [Unloaded] [Script] nact (v0.1.0) by DeadlyKungFuNinja - Nanos Advanced Combat Tactics
+  - [Unloaded] [Script] nact2 (v0.2.0) by DeadlyKungFuNinja - Nanos Advanced Combat Tactics - Refactor
+  - [Unloaded] [Script] nmrp-locale (v1.0.0) by No More RP (JustGodWork) - NMRP Locale
+  - [Unloaded] [Script] orchestra (v0.1.0) by Voltaism
+  - [Unloaded] [Script] orchestra-attributes (v0.1.0) by Voltaism
+  - [Unloaded] [Script] orchestra-easy-routing (v0.1.0) by Voltaism
+  - [Unloaded] [Script] orchestra-lobby (v0.1.0) by Voltaism
+  - [Unloaded] [Script] orchestra-matchmaking (v0.1.0) by Voltaism
+  - [Unloaded] [Script] orchestra-rounds (v0.1.0) by Voltaism
+  - [Unloaded] [GameMode] passage (v0.1.0) by Voltaism
+  - [Loaded] [Script] passage-0 (v0.1.0) by Voltaism
+  - [Unloaded] [Script] passage-lobby (v0.1.0) by Voltaism
+  - [Unloaded] [Script] pickable-inventory (v0.1.0) by Voltaism
+  - [Unloaded] [Script] pickable-inventory-2 (v0.1.0) by Voltaism
+  - [Unloaded] [Script] rounds (v0.4.0) by Voltaism
+  - [Unloaded] [Script] vai (v0.1.0) by Voltaism
+  - [Loaded] [Script] vclass (v0.1.0-dev) by Voltaism
+  - [Loaded] [Script] vclass-fixture-alpha (v0.1.0) by Voltaism - vclass fixture alpha
+  - [Loaded] [Script] vclass-fixture-beta (v0.1.0) by Voltaism - vclass fixture beta
+  - [Unloaded] [Script] vclass-legacy (v0.1.0-dev) by Voltaism - vclass
+  - [Unloaded] [Script] vclass-tester-legacy (v0.1.0-dev) by Voltaism - vclass-tester
+  - [Unloaded] [Script] vconfig (v0.1.0) by Voltaism
+  - [Unloaded] [Script] vdimension (v0.1.0) by Voltaism
+  - [Unloaded] [Script] vhelicopter (v0.1.0-dev) by Voltaism
+  - [Loaded] [Script] vnetworking (v0.1.0-dev) by Voltaism
+  - [Loaded] [Script] vnetworking-benchmark (v0.1.0) by Voltaism
+  - [Loaded] [Script] vperms (v0.1.0) by Voltaism
+  - [Unloaded] [Script] vperms-tester (v0.0.1) by Voltaism
+  - [Unloaded] [Script] vui (v0.1.0) by Voltaism
+  - [Unloaded] [GameMode] vzombies (v3.1.0-dev) by Voltaism
+
+## 4. Usage & Error Handling
+Command: list_packages invalid
+Output: [agent-tools] Usage: list_packages [loaded|all|--all]
+
+Command: list_packages all extra
+Output: [agent-tools] Usage: list_packages [loaded|all|--all]
+
+## 5. Reload Stability
+Dispatched after `package reload all`; single output block produced without duplicate registrations or leaks.

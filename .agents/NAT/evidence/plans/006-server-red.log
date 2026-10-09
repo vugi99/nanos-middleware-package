@@ -1,0 +1,10 @@
+# Task 006 Server Unit Tests - Red (Pre-implementation)
+Date: 2026-10-08
+Command: collider testfile Packages/agent-tools/Server/Tests/ListPackagesTests.lua
+Report: Collider/reports/report_2026-10-08_11-47-57.json (copied to evidence/plans/006-server-red.json)
+
+Result: Summary: 0 passes, 14 errors, 0 skips [Clients Connected: 0] (Server: 0/14/0)
+
+Failures:
+- AgentTools.FormatPackageList: 8 errors (attempt to call a nil value - field 'FormatPackageList')
+- AgentTools.HandleListPackages: 6 errors (attempt to call a nil value - field 'HandleListPackages')

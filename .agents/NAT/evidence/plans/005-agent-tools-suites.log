@@ -1,0 +1,5 @@
+=== Command Output ('collider ptest agent-tools') ===
+2026-10-06 10:00:35    INFO  CONSOLE: 'collider ptest agent-tools'.
+2026-10-06 10:00:35  SCRIPT  [collider] === Collider Testing Session Started: agent-tools ===
+2026-10-06 10:00:35  SCRIPT  [collider] Summary: 59 passes, 0 errors (Server: 46/0/0 - Client: 13/0/0).
+2026-10-06 10:00:35  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-06_10-00-35.json

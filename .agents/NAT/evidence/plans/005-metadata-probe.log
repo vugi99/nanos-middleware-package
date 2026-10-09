@@ -1,0 +1,22 @@
+=== Command Output ('client_lua_run 1 local h = Console.Subscribe('LogEntry', function(text, lt) Console.Log('Captured log: text=' .. tostring(text) .. ', type=' .. tostring(lt)) end) Console.Error('probe error 123') Console.Unsubscribe('LogEntry', h)') ===
+2026-10-06 09:55:35    INFO  CONSOLE: 'client_lua_run 1 local h = Console.Subscribe('LogEntry', function(text, lt) Console.Log('Captured log: text=' .. tostring(text) .. ', type=' .. tostring(lt)) end) Console.Error('probe error 123') Console.Unsubscribe('LogEntry', h)'.
+2026-10-06 09:55:35  SCRIPT  [agent-tools] [client_lua_run] Sending to Player Voltaism (1): local h = Console.Subscribe('LogEntry', function(text, lt) Console.Log('Captured log: text=' .. tostring(text) .. ', type=' .. tostring(lt)) end) Console.Error('probe error 123') Console.Unsubscribe('LogEntry', h)
+2026-10-06 09:55:35  SCRIPT  [agent-tools] [ClientLuaResult] Success from Voltaism (ID: 1):
+OK (No return value)
+2026-10-06 09:55:35   S_ERR  [agent-tools] Client load error from Voltaism: 2026-10-06 09:55:35   S_ERR  [agent-tools] probe error 123
+	- [1] [client_lua]:1: in upvalue 'chunk'
+	- [2] [agent-tools/Shared/Index.lua]:236: in function <[string "agent-tools/Shared/Index.lua"]:235>
+	- [3] [agent-tools/Shared/Index.lua]:235: in field 'EvalSnippet'
+	- [4] [agent-tools/Client/Index.lua]:89: in upvalue 'eval_client_snippet'
+	- [5] [agent-tools/Client/Index.lua]:99: in function <[string "agent-tools/Client/Index.lua"]:97>
+	- [1] [agent-tools/Shared/Index.lua]:259: in field 'Error'
+	- [2] [agent-tools/Server/Index.lua]:242: in function <[string "agent-tools/Server/Index.lua"]:231>
+2026-10-06 09:55:35  SCRIPT  [clogs-bridge] 2026-10-06 09:55:35  Scripting  [Voltaism 1 76561197972837186] 2026-10-06 09:55:35  SCRIPT  [agent-tools] [ClientLua] Received execution request: local h = Console.Subscribe('LogEntry', function(text, lt) Console.Log('Captured log: text=' .. tostring(text) .. ', type=' .. tostring(lt)) end) Console.Error('probe error 123') Console.Unsubscribe('LogEntry', h)
+2026-10-06 09:55:35   S_ERR  [clogs-bridge] 2026-10-06 09:55:35  ScriptingError  [Voltaism 1 76561197972837186] 2026-10-06 09:55:35   S_ERR  [agent-tools] probe error 123
+	- [1] [client_lua]:1: in upvalue 'chunk'
+	- [2] [agent-tools/Shared/Index.lua]:236: in function <[string "agent-tools/Shared/Index.lua"]:235>
+	- [3] [agent-tools/Shared/Index.lua]:235: in field 'EvalSnippet'
+	- [4] [agent-tools/Client/Index.lua]:89: in upvalue 'eval_client_snippet'
+	- [5] [agent-tools/Client/Index.lua]:99: in function <[string "agent-tools/Client/Index.lua"]:97>
+	- [1] [clogs-bridge/Server/Index.lua]:126: in field 'PrintLog'
+	- [2] [clogs-bridge/Server/Index.lua]:161: in function <[string "clogs-bridge/Server/Index.lua"]:138>

@@ -1,0 +1,24 @@
+# Task 006 Server Unit Tests - Green (Post-implementation)
+Date: 2026-10-08
+Command: collider testfile Packages/agent-tools/Server/Tests/ListPackagesTests.lua
+Report: Collider/reports/report_2026-10-08_11-48-58.json (copied to evidence/plans/006-server-green.json)
+
+Result: Summary: 14 passes, 0 errors, 0 skips [Clients Connected: 0] (Server: 14/0/0)
+
+Passing Tests:
+- AgentTools.FormatPackageList:
+  - PASS formats empty loaded list
+  - PASS formats empty installed list
+  - PASS maps all 5 known package types and unknown type
+  - PASS omits title suffix when title equals name
+  - PASS falls back to Unknown for nil or empty metadata
+  - PASS formats installed packages with loaded and unloaded statuses
+  - PASS sorts packages alphabetically without mutating the caller array
+  - PASS safely handles metadata containing percent signs
+- AgentTools.HandleListPackages:
+  - PASS defaults to loaded mode and queries only loaded packages
+  - PASS handles explicit 'loaded' mode
+  - PASS handles 'all' and '--all' querying all packages and resolving status
+  - PASS bypasses query when packages override is supplied
+  - PASS reports error on invalid mode without querying
+  - PASS reports error on extra console arguments without querying

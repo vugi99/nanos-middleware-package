@@ -1,0 +1,15 @@
+=== Command Output ('collider clientfile Packages/agent-tools/Client/Tests/ClientErrorForwardingTests.lua') ===
+2026-10-06 09:57:16  SCRIPT  [collider] Running client test file: agent-tools/Client/Tests/ClientErrorForwardingTests.lua
+2026-10-06 09:57:16  SCRIPT  [collider] AgentTools.WithExpectedError	
+2026-10-06 09:57:16  SCRIPT  [collider] 	FAIL marks error reports within scope as expected and attaches scope context	
+2026-10-06 09:57:16  SCRIPT  [collider] 		attempt to call a nil value (field 'WithExpectedError')
+2026-10-06 09:57:16  SCRIPT  [collider] 	FAIL restores parent scope on nested scopes	
+2026-10-06 09:57:16  SCRIPT  [collider] 		attempt to call a nil value (field 'WithExpectedError')
+2026-10-06 09:57:16  SCRIPT  [collider] 	FAIL restores scope even if the callback throws an error	
+2026-10-06 09:57:16  SCRIPT  [collider] 		attempt to call a nil value (field 'CreateClientErrorEntry')
+2026-10-06 09:57:16  SCRIPT  [collider] AgentTools.Client Queue and Batching	
+2026-10-06 09:57:16  SCRIPT  [collider] 	FAIL queues structured entries without collapsing them	
+2026-10-06 09:57:16  SCRIPT  [collider] 		attempt to call a nil value (field 'ClearClientErrorBuffer')
+2026-10-06 09:57:16  SCRIPT  [collider] 	FAIL caps buffer at max_queue and drops oldest entries on overflow	
+2026-10-06 09:57:16  SCRIPT  [collider] 		attempt to call a nil value (field 'ClearClientErrorBuffer')
+2026-10-06 09:57:16  SCRIPT  [collider] Client test run finished: 0 passes, 5 errors, 0 skips.

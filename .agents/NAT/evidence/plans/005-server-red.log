@@ -1,0 +1,33 @@
+=== Command Output ('collider testfile Packages/agent-tools/Server/Tests/ClientLoadErrorTests.lua') ===
+2026-10-06 09:56:29    INFO  CONSOLE: 'collider testfile Packages/agent-tools/Server/Tests/ClientLoadErrorTests.lua'.
+2026-10-06 09:56:29  SCRIPT  [collider] === Collider Testing Session Started: agent-tools ===
+2026-10-06 09:56:29  SCRIPT  [collider] Running test file: agent-tools/Server/Tests/ClientLoadErrorTests.lua
+2026-10-06 09:56:29  SCRIPT  [collider] AgentTools.ShouldForwardLogType	
+2026-10-06 09:56:29  SCRIPT  [collider] 	PASS forwards Error, ScriptingError and Fatal	
+2026-10-06 09:56:29  SCRIPT  [collider] 	PASS does NOT forward Display, Warning, Debug or Verbose	
+2026-10-06 09:56:29  SCRIPT  [collider] AgentTools.ShouldForwardErrorNow	
+2026-10-06 09:56:29  SCRIPT  [collider] 	PASS allows the first report immediately	
+2026-10-06 09:56:29  SCRIPT  [collider] 	PASS blocks reports inside the cooldown window	
+2026-10-06 09:56:29  SCRIPT  [collider] 	PASS allows reports after the cooldown elapsed	
+2026-10-06 09:56:29  SCRIPT  [collider] AgentTools.GetErrorConfig	
+2026-10-06 09:56:29  SCRIPT  [collider] 	FAIL exposes the rate-limit bounds	
+2026-10-06 09:56:29  SCRIPT  [collider] 		[string "agent-tools/Server/Tests/ClientLoadErrorTests..."]:44: expected 20, got nil
+2026-10-06 09:56:29  SCRIPT  [collider] AgentTools.FormatClientLoadError (legacy compatibility)	
+2026-10-06 09:56:29  SCRIPT  [collider] 	FAIL uses neutral runtime error label instead of load error	
+2026-10-06 09:56:29  SCRIPT  [collider] 		[string "agent-tools/Server/Tests/ClientLoadErrorTests..."]:52: expected true, got false
+2026-10-06 09:56:29  SCRIPT  [collider] 	PASS truncates over-long messages	
+2026-10-06 09:56:29  SCRIPT  [collider] AgentTools.FormatClientError	
+2026-10-06 09:56:29  SCRIPT  [collider] 	FAIL formats a normal runtime error with neutral label and metadata	
+2026-10-06 09:56:29  SCRIPT  [collider] 		attempt to call a nil value (field 'FormatClientError')
+2026-10-06 09:56:29  SCRIPT  [collider] 	FAIL formats an expected error with expected diagnostic label	
+2026-10-06 09:56:29  SCRIPT  [collider] 		attempt to call a nil value (field 'FormatClientError')
+2026-10-06 09:56:29  SCRIPT  [collider] 	FAIL appends truncated marker when entry is truncated	
+2026-10-06 09:56:29  SCRIPT  [collider] 		attempt to call a nil value (field 'FormatClientError')
+2026-10-06 09:56:29  SCRIPT  [collider] AgentTools.ValidateClientErrorEnvelope	
+2026-10-06 09:56:29  SCRIPT  [collider] 	FAIL validates a compliant envelope and entries	
+2026-10-06 09:56:29  SCRIPT  [collider] 		attempt to call a nil value (field 'ValidateClientErrorEnvelope')
+2026-10-06 09:56:29  SCRIPT  [collider] 	FAIL rejects an envelope with invalid version or missing fields	
+2026-10-06 09:56:29  SCRIPT  [collider] 		attempt to call a nil value (field 'ValidateClientErrorEnvelope')
+2026-10-06 09:56:29  SCRIPT  [collider] 	FAIL rejects entries with unrecognized severity, unknown origin, or oversize context	
+2026-10-06 09:56:29  SCRIPT  [collider] 		attempt to call a nil value (field 'ValidateClientErrorEnvelope')
+2026-10-06 09:56:29  SCRIPT  [collider] Summary: 6 passes, 8 errors, 0 skips.

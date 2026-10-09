@@ -105,12 +105,15 @@ function Middleware.Diagnostics.HandleClientLuaResult(player, client_session, re
     report.Players[player] = nil
     report.Remaining = report.Remaining - 1
     local output, truncated = Middleware.Diagnostics.BoundedText(result, 512)
-    table.insert(report.Replies, { player = player:GetID(), ok = success, output = output })
+    local reply_code = not success and (error_code == "LUA_COMPILE_ERROR" and "LUA_COMPILE_ERROR" or "LUA_RUNTIME_ERROR") or nil
+    table.insert(report.Replies, { player = player:GetID(), ok = success, output = output, code = reply_code })
     report.Truncated = report.Truncated or truncated or client_truncated == true
     report.Failed = report.Failed or not success
     if not success then
-        report.Error = output
-        report.ErrorCode = error_code == "LUA_COMPILE_ERROR" and "LUA_COMPILE_ERROR" or "LUA_RUNTIME_ERROR"
+        report.Error = report.Error or output
+        if reply_code == "LUA_COMPILE_ERROR" or not report.ErrorCode then
+            report.ErrorCode = reply_code
+        end
     end
     Console.Log("ClientLuaResult %s player=%d ok=%s %s", request_id, player:GetID(), tostring(success), JSON.stringify({ output = output }))
     if report.Remaining == 0 then

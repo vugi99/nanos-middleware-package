@@ -283,7 +283,7 @@ function Middleware.Diagnostics.ValidateClientErrorEntry(entry)
     if type(entry) ~= "table" then
         return false, nil
     end
-    if type(entry.text) ~= "string" or entry.text == "" then
+    if type(entry.text) ~= "string" or entry.text == "" or #entry.text > ERROR_MAX_LEN then
         return false, nil
     end
     local sev = entry.severity
@@ -490,7 +490,7 @@ function Middleware.Diagnostics.EvalSnippet(code_str, chunk_name)
         end
         local info = type(compiled) == "function" and debug.getinfo(compiled) or nil
         -- Engine 1.158 can return its C loader after logging a compile failure.
-        if not info or info.what ~= "Lua" then
+        if type(compiled) ~= "function" or (info and info.what == "C") then
             required_compile_error = "Required Lua file could not compile: " .. tostring(path)
             error(required_compile_error)
         end
@@ -507,7 +507,10 @@ function Middleware.Diagnostics.EvalSnippet(code_str, chunk_name)
     }, { __index = function(_, key) return native_package[key] end })
     -- Keep global reads/writes in the usual environment. Only this chunk's
     -- direct Package loading calls use the checked API; imports keep their cache.
-    local eval_env = setmetatable({ Package = package_api }, { __index = _ENV, __newindex = _ENV })
+    local eval_env = setmetatable({ Package = package_api }, { __index = _ENV,
+        __newindex = function(env, key, value)
+            if key == "Package" then rawset(env, key, value) else _ENV[key] = value end
+        end })
     local chunk, load_err = load(code_str, chunk_name, "t", eval_env)
     if not chunk then
         if Middleware.Diagnostics.MarkEvaluationFailure then
@@ -520,7 +523,7 @@ function Middleware.Diagnostics.EvalSnippet(code_str, chunk_name)
     local success, exec_err = xpcall(function()
         ret_vals = table.pack(chunk())
     end, debug.traceback)
-    if required_compile_error then
+    if not success and required_compile_error and tostring(exec_err):find(required_compile_error, 1, true) then
         if Middleware.Diagnostics.MarkEvaluationFailure then
             Middleware.Diagnostics.MarkEvaluationFailure("LUA_COMPILE_ERROR")
         end

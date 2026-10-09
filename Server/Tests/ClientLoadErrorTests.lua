@@ -168,3 +168,14 @@ Collider.describe("Middleware.Diagnostics.ValidateClientErrorEnvelope", function
         Collider.expect(Middleware.Diagnostics.ValidateClientErrorEnvelope(bad_context)).to.equal(false)
     end)
 end)
+
+
+Collider.describe("Middleware forwarded error bounds", function()
+    Collider.it("rejects oversized error text at the server boundary", function()
+        local entry = { text = string.rep("x", 2001), severity = "Error", captured_at_ms = 100,
+            sequence = 1, origin = "runtime", expected = false, truncated = false }
+        Collider.expect(Middleware.Diagnostics.ValidateClientErrorEntry(entry)).to.equal(false)
+        entry.text = string.rep("x", 2000)
+        Collider.expect(Middleware.Diagnostics.ValidateClientErrorEntry(entry)).to.equal(true)
+    end)
+end)

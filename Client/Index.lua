@@ -3,6 +3,11 @@ local current_session = nil
 local pending = {}
 
 ---🟧 Client
+function Middleware.GetRuntimeSession()
+    return current_session
+end
+
+---🟧 Client
 local function Hello()
     if Client.GetLocalPlayer() then
         Events.CallRemote("Middleware:Hello", Reliability.Reliable)
@@ -196,3 +201,5 @@ function Middleware.HandleBuildRequest(server_session, request)
 end
 
 Events.SubscribeRemote("Middleware:BuildRequest", Middleware.HandleBuildRequest)
+
+Package.Require("Client/Diagnostics.lua")

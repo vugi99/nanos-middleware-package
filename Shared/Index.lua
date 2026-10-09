@@ -126,3 +126,6 @@ function Middleware.IsValidBuildChallenge(request)
     end
     return true
 end
+
+Package.Require("Shared/Diagnostics.lua")
+Package.Require("Shared/Commands.lua")

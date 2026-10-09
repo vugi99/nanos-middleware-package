@@ -8,6 +8,16 @@ local session = tostring(Server.GetTime()) .. ":" .. tostring(math.random(1, 214
 Console.Log("Readiness reset")
 
 ---🟦 Server
+function Middleware.GetRuntimeSession()
+    return session
+end
+
+---🟦 Server
+function Middleware.IsPlayerReady(player)
+    return ready_players[player] == true
+end
+
+---🟦 Server
 ---@param request_id string
 ---@param reply table
 local function Reply(request_id, reply)
@@ -365,3 +375,5 @@ Console.RegisterCommand("camera_lookat", function(player_id_str, cx_str, cy_str,
     Middleware.LookAtTarget(p, Vector(cx, cy, cz), Vector(tx, ty, tz), fov)
     Console.Log(string.format("[middleware] camera_lookat: Player %d cam=(%.1f, %.1f, %.1f) -> target=(%.1f, %.1f, %.1f)", p:GetID(), cx, cy, cz, tx, ty, tz))
 end, "Points player camera from position towards a target position")
+
+Package.Require("Server/Diagnostics.lua")

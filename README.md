@@ -1,6 +1,6 @@
 # nanos-middleware-package
 
-Development companion package for [nanos-middleware](https://github.com/vugi99/nanos-middleware). Required for NAT runtime readiness and agent WebUI inspection. `agent-tools` is optional and highly recommended for Lua evaluation and diagnostics.
+Development companion package for [nanos-middleware](https://github.com/vugi99/nanos-middleware). Required for NAT runtime readiness and agent WebUI inspection. `middleware` also owns Lua evaluation, diagnostics, and client error forwarding. `agent-tools` is a compatibility shim for existing package APIs.
 
 ## Setup
 
@@ -8,7 +8,7 @@ Add `middleware` to `Config.toml` `[game].packages`. It has no package or asset 
 
 ```toml
 [game]
-packages = ["middleware", "agent-tools"]
+packages = ["middleware"]
 ```
 
 ```sh
@@ -98,3 +98,15 @@ The runtime also sends a heartbeat every two seconds and logs server-measured
 heartbeat ages for Python middleware hang detection (over eight seconds without
 a tick). Heartbeats are session-scoped, begin after readiness, reset on reload,
 and are removed on disconnect. Update `nanos-middleware` alongside this package.
+
+## Lua diagnostics and command reports
+
+Middleware owns `lua_run`, `client_lua_run`, `dump_table`, `dump_special`, `list_packages`, `list_players`, `list_entities`, `server_stats`, client-side dumps/stats, and client error forwarding. The `Middleware.Diagnostics` API replaces `AgentTools`; the optional agent-tools shim preserves existing API names.
+
+`middleware_command <hex-json>` accepts `{id, command, args}` with a 32-character lowercase hex ID. Requests are limited to 32 string arguments and 8192 UTF-8 argument bytes. Each emits `COMMAND_BEGIN <id> <command>` and one `COMMAND_END <id> <json>` result with `ok`, `status`, bounded output and truncation. Errors are failed results. Unknown commands fail explicitly. Python `Runtime.execute_report()` constructs and awaits these requests for diagnostic commands.
+
+`client_lua_run [player_id|all] <code>` captures the exact middleware-ready player cohort. Replies must match request ID, player and middleware reload session; duplicates and stale replies do not count. A missing reply fails after 10 seconds. Reports include each player's result; these player IDs do not establish Windows process attribution. At most 16 players and 32 requests are retained. Native engine commands return dispatch evidence; an optional fresh log wait provides observed evidence.
+
+Lua snippets execute in middleware's package environment. Package-local probes still need the owning package's test mechanism. The agent-tools shim adds no duplicate subscriptions.
+
+Diagnostic helper tests can also run without game processes: install `lupa==2.8` in a validation environment and run `python scripts/check_diagnostics.py`. The harness uses Lua 5.4 and simulates console/events/timers; live readiness and process ownership still require the managed integration tests.

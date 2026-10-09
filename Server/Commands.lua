@@ -92,7 +92,8 @@ end
 ---@param success boolean
 ---@param result string
 ---@param client_truncated boolean|nil
-function Middleware.Diagnostics.HandleClientLuaResult(player, client_session, request_id, success, result, client_truncated)
+---@param error_code string|nil
+function Middleware.Diagnostics.HandleClientLuaResult(player, client_session, request_id, success, result, client_truncated, error_code)
     if client_session ~= Middleware.GetRuntimeSession() or type(request_id) ~= "string" then
         return
     end
@@ -107,6 +108,10 @@ function Middleware.Diagnostics.HandleClientLuaResult(player, client_session, re
     table.insert(report.Replies, { player = player:GetID(), ok = success, output = output })
     report.Truncated = report.Truncated or truncated or client_truncated == true
     report.Failed = report.Failed or not success
+    if not success then
+        report.Error = output
+        report.ErrorCode = error_code == "LUA_COMPILE_ERROR" and "LUA_COMPILE_ERROR" or "LUA_RUNTIME_ERROR"
+    end
     Console.Log("ClientLuaResult %s player=%d ok=%s %s", request_id, player:GetID(), tostring(success), JSON.stringify({ output = output }))
     if report.Remaining == 0 then
         table.sort(report.Replies, function(first, second) return first.player < second.player end)

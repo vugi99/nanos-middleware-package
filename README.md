@@ -110,3 +110,10 @@ Middleware owns `lua_run`, `client_lua_run`, `dump_table`, `dump_special`, `list
 Lua snippets execute in middleware's package environment. Package-local probes still need the owning package's test mechanism. The agent-tools shim adds no duplicate subscriptions.
 
 Diagnostic helper tests can also run without game processes: install `lupa==2.8` in a validation environment and run `python scripts/check_diagnostics.py`. The harness uses Lua 5.4 and simulates console/events/timers; live readiness and process ownership still require the managed integration tests.
+
+Failed `COMMAND_END` reports include `code="LUA_COMPILE_ERROR"` or
+`code="LUA_RUNTIME_ERROR"` for evaluated snippets, and preserve the bounded original
+error text. Client failures carry the same distinction. Python eval and diagnostic
+exec wait for this correlated terminal report before waiting for success output.
+
+During Lua evaluation, direct `Package.LoadFile` and `.lua` `Package.Require` calls use a local checked API. Engine loader errors and C loader placeholders return `LUA_COMPILE_ERROR`; the original native compiler details remain in the command log. Engine APIs outside evaluation and the require result cache retain their normal behavior. This follows the [Package loading API](https://docs.nanos-world.com/docs/scripting-reference/static-classes/package).

@@ -474,23 +474,64 @@ end
 ---@param chunk_name string Chunk name used by load()
 ---@return boolean success
 ---@return table|string result_or_err Packed return values, or error message
+---@return string|nil error_code Stable compile/runtime failure code
 function Middleware.Diagnostics.EvalSnippet(code_str, chunk_name)
     if not code_str or code_str == "" then
         return false, "Empty code string"
     end
 
-    local chunk, load_err = load(code_str, chunk_name, "t", _ENV)
+    local required_compile_error = nil
+    local native_package = Package
+    local function CheckedLoadFile(path)
+        local loaded, compiled = pcall(native_package.LoadFile, path)
+        if not loaded then
+            required_compile_error = tostring(compiled)
+            error(required_compile_error)
+        end
+        local info = type(compiled) == "function" and debug.getinfo(compiled) or nil
+        -- Engine 1.158 can return its C loader after logging a compile failure.
+        if not info or info.what ~= "Lua" then
+            required_compile_error = "Required Lua file could not compile: " .. tostring(path)
+            error(required_compile_error)
+        end
+        return compiled
+    end
+    local package_api = setmetatable({
+        LoadFile = CheckedLoadFile,
+        Require = function(path, ...)
+            if type(path) == "string" and path:lower():match("%.lua$") then
+                CheckedLoadFile(path)
+            end
+            return native_package.Require(path, ...)
+        end,
+    }, { __index = function(_, key) return native_package[key] end })
+    -- Keep global reads/writes in the usual environment. Only this chunk's
+    -- direct Package loading calls use the checked API; imports keep their cache.
+    local eval_env = setmetatable({ Package = package_api }, { __index = _ENV, __newindex = _ENV })
+    local chunk, load_err = load(code_str, chunk_name, "t", eval_env)
     if not chunk then
-        return false, string.format("Syntax Error: %s", tostring(load_err))
+        if Middleware.Diagnostics.MarkEvaluationFailure then
+            Middleware.Diagnostics.MarkEvaluationFailure("LUA_COMPILE_ERROR")
+        end
+        return false, string.format("Syntax Error: %s", tostring(load_err)), "LUA_COMPILE_ERROR"
     end
 
     local ret_vals = {}
     local success, exec_err = xpcall(function()
         ret_vals = table.pack(chunk())
     end, debug.traceback)
+    if required_compile_error then
+        if Middleware.Diagnostics.MarkEvaluationFailure then
+            Middleware.Diagnostics.MarkEvaluationFailure("LUA_COMPILE_ERROR")
+        end
+        return false, required_compile_error, "LUA_COMPILE_ERROR"
+    end
 
     if not success then
-        return false, string.format("Runtime Error: %s", tostring(exec_err))
+        if Middleware.Diagnostics.MarkEvaluationFailure then
+            Middleware.Diagnostics.MarkEvaluationFailure("LUA_RUNTIME_ERROR")
+        end
+        return false, string.format("Runtime Error: %s", tostring(exec_err)), "LUA_RUNTIME_ERROR"
     end
 
     return true, ret_vals

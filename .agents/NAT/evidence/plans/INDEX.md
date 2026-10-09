@@ -17,3 +17,5 @@
 | [006-agent-tools-suites.log](006-agent-tools-suites.log) | [006-list-packages-command-plan.md](../../plans/006-list-packages-command-plan.md) |
 | [006-agent-tools-suites.json](006-agent-tools-suites.json) | [006-list-packages-command-plan.md](../../plans/006-list-packages-command-plan.md) |
 | [006-lint.log](006-lint.log) | [006-list-packages-command-plan.md](../../plans/006-list-packages-command-plan.md) |
+| [007-wsl-live.json](007-wsl-live.json) | [007-evaluation-failure-codes-plan.md](../../plans/007-evaluation-failure-codes-plan.md) |
+| [007-lint.log](007-lint.log) | [007-evaluation-failure-codes-plan.md](../../plans/007-evaluation-failure-codes-plan.md) |

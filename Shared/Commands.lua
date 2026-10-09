@@ -43,8 +43,18 @@ function Middleware.Diagnostics.FinishCommand(report)
         truncated = report.Truncated == true, clients = report.Replies }
     if report.Failed then
         result.error = report.Error or "Diagnostic command failed"
+        result.code = report.ErrorCode or "COMMAND_FAILED"
     end
     Console.Log("COMMAND_END %s %s", report.ID, JSON.stringify(result))
+end
+
+---🟨 Shared
+---Attach a stable failure code to the active synchronous evaluation.
+---@param code string
+function Middleware.Diagnostics.MarkEvaluationFailure(code)
+    if current_report then
+        current_report.ErrorCode = code
+    end
 end
 
 ---🟨 Shared

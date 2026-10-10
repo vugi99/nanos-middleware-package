@@ -3,9 +3,9 @@
 ## Ownership and Review Status
 
 - **Package**: middleware
-- **Status**: Implemented
+- **Status**: Reviewed
 - **Original Task**: agent-tools 005 (ID retained; transferred on 2026-10-09).
-- **Required Review**: Pending task acceptance review via `review-task middleware 005`. Acceptance checkboxes and historical implementation evidence do not close this review.
+- **Required Review**: Completed; PARTIAL, unresolved findings — [review](../reviews/tasks/002-classify-forwarded-client-errors.md).
 - **Legacy Compatibility Review**: Check the original `AgentTools:ClientLoadError` string-consumer requirement against the middleware event routes and compatibility shim; document any unmet contract in the owning review.
 - **Review Scope**: Verify the migrated `Middleware.Diagnostics` implementation, server/client regressions, command reporting and compatibility contracts. Historical agent-tools captures remain unchanged and do not establish acceptance of the middleware migration.
 
@@ -27,13 +27,13 @@ Stop labeling every error-level client runtime log as a package load failure. Pr
 ## Acceptance Criteria
 - [x] A normal runtime error appears as a client runtime error, rather than “Client load error”.
 - [x] A buffered message retains its original timestamp and cannot be mistaken for an error raised by a later probe.
-- [x] Expected conformance errors can be marked within a scope; unrelated failures still surface.
+- [ ] Expected conformance errors can be marked within a scope; unrelated failures still surface.
 - [x] Genuine load/reload errors remain visible, with attribution only where supported.
-- [x] Diagnostics identify the source client and severity, separate capture/send/receipt times, preserve available source/traceback text, and identify truncated output.
-- [x] Captured execution/scope context survives buffering; unknown context is explicit.
+- [ ] Diagnostics identify the source client and severity, separate capture/send/receipt times, preserve available source/traceback text, and identify truncated output.
+- [ ] Captured execution/scope context survives buffering; unknown context is explicit.
 - [x] middleware works with clogs-bridge absent and alongside it without changing its contracts or suppressing its logs.
-- [x] Existing batching, length limits, malformed-payload handling and rate limits remain covered, including strict validation for new metadata and compatibility with legacy strings.
-- [x] Write failing regressions first, then verify server and client suites and Lua standards.
+- [ ] Existing batching, length limits, malformed-payload handling and rate limits remain covered, including strict validation for new metadata and compatibility with legacy strings.
+- [ ] Write failing regressions first, then verify server and client suites and Lua standards.
 
 ## Guidance
 ### File Locations

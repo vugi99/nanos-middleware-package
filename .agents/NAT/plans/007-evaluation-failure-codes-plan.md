@@ -1,8 +1,8 @@
 # Implementation plan: Correlated Lua evaluation failure codes
 
 - **Task**: [007](../tasks/007-evaluation-failure-codes.md)
-- **Status**: Implemented
-- **Required review**: Pending task acceptance review.
+- **Status**: Reviewed
+- **Required Review**: Completed; PARTIAL, unresolved findings — [review](../reviews/tasks/004-evaluation-failure-codes.md).
 
 ## Approach
 

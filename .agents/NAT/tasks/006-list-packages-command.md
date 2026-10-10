@@ -3,9 +3,9 @@
 ## Ownership and Review Status
 
 - **Package**: middleware
-- **Status**: Implemented
+- **Status**: Done
 - **Original Task**: agent-tools 006 (ID retained; transferred on 2026-10-09).
-- **Required Review**: Pending task acceptance review via `review-task middleware 006`. Acceptance checkboxes and historical implementation evidence do not close this review.
+- **Required Review**: Closed; PASS, 0 findings — [review](../reviews/tasks/003-list-packages-command.md).
 - **Review Scope**: Verify the migrated `Middleware.Diagnostics` implementation, server/client regressions, command reporting and compatibility contracts. Historical agent-tools captures remain unchanged and do not establish acceptance of the middleware migration.
 
 ## Title

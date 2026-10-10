@@ -1,7 +1,7 @@
 # Task 007: Correlated Lua evaluation failure codes
 
-- **Status**: Implemented
-- **Required review**: Pending task acceptance review.
+- **Status**: Reviewed
+- **Required Review**: Completed; PARTIAL, unresolved findings — [review](../reviews/tasks/004-evaluation-failure-codes.md).
 - **Related issue**: [nanos-middleware #25](https://github.com/vugi99/nanos-middleware/issues/25)
 
 ## Objective
@@ -15,7 +15,7 @@ lifecycle so Python eval/exec callers can stop without waiting for success marke
 - [x] Compile and runtime failures carry distinct stable codes.
 - [x] Client evaluation failures propagate their code and bounded original output.
 - [x] Successful later commands restore the prior report scope and remain successful.
-- [x] Server and client runtime regressions and a live correlated round trip are recorded.
+- [ ] Server and client runtime regressions and a live correlated round trip are recorded.
 - [ ] Acceptance review closes every owning finding before task/plan Done.
 
 ## Guidance

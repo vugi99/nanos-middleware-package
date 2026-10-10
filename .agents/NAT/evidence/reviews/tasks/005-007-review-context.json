@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-10",
+  "middleware_commit": "ae13552",
+  "engine": "1.158.2",
+  "unreal": "5.7.4",
+  "runtime": "offline Linux server / bridged Windows light client",
+  "server_log": ".logs/standalone/server-cfb880f5850b646d7e737a05.log",
+  "test_commands": [
+    "PYTHONPATH=/tmp/middleware-review-lupa python3 Packages/middleware/scripts/check_diagnostics.py",
+    "PYTHONPATH=/tmp/middleware-review-lupa python3 /tmp/middleware-review-probes.py",
+    "npx nanos-lint check . (Packages/middleware)",
+    "collider ptest middleware"
+  ],
+  "limits": [
+    "Boundary probes simulate native callback dispatch and do not prove engine callback scheduling. Live Console.Error callback occurred after scope restoration.",
+    "Collider loader regression fails at EvalTests.lua:72; test proxy mismatch remains a hypothesis until fixed and rerun."
+  ]
+}

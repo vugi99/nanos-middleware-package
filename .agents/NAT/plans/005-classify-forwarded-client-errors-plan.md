@@ -8,9 +8,9 @@
 ## Ownership and Review Status
 
 - **Package**: middleware
-- **Status**: Implemented
+- **Status**: Reviewed
 - **Original Task**: agent-tools 005 (ID retained; transferred on 2026-10-09).
-- **Required Review**: Pending task acceptance review via `review-task middleware 005`. Acceptance checkboxes and historical implementation evidence do not close this review.
+- **Required Review**: Completed; PARTIAL, unresolved findings — [review](../reviews/tasks/002-classify-forwarded-client-errors.md).
 - **Review Scope**: Verify the migrated `Middleware.Diagnostics` implementation, server/client regressions, command reporting and compatibility contracts. Historical agent-tools captures remain unchanged and do not establish acceptance of the middleware migration.
 
 Use new, distinct evidence filenames for middleware verification; the original agent-tools captures referenced below are historical and must not be overwritten.

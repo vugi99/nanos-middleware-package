@@ -1,3 +1,0 @@
-Server: 75 existing diagnostic cases passed
-Client: 13 existing diagnostic cases passed
-Command failure, truncation, request replay, cohort, stale/duplicate replies and timeout passed

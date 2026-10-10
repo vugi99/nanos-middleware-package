@@ -6,13 +6,10 @@
   "runtime": "offline Linux server / bridged Windows light client",
   "server_log": ".logs/standalone/server-cfb880f5850b646d7e737a05.log",
   "test_commands": [
-    "PYTHONPATH=/tmp/middleware-review-lupa python3 Packages/middleware/scripts/check_diagnostics.py",
-    "PYTHONPATH=/tmp/middleware-review-lupa python3 /tmp/middleware-review-probes.py",
-    "npx nanos-lint check . (Packages/middleware)",
+    "npx nanos-lint check Packages/middleware",
     "collider ptest middleware"
   ],
   "limits": [
-    "Boundary probes simulate native callback dispatch and do not prove engine callback scheduling. Live Console.Error callback occurred after scope restoration.",
-    "Collider loader regression fails at EvalTests.lua:72; test proxy mismatch remains a hypothesis until fixed and rerun."
+    "The original live Collider suite recorded the loader fixture failure at EvalTests.lua:72. The corrected fixture and passing live rerun are recorded in 002-004-live-ptest.log and 002-004-live-collider.json."
   ]
 }

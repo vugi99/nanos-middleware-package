@@ -60,33 +60,35 @@ end)
 
 Collider.describe("Middleware evaluation loader compatibility", function()
     Collider.it("accepts raw chunks and preserves handled loader failures", function()
-        local original_load = Package.LoadFile
-        local original_require = Package.Require
-        local ok, err = pcall(function()
-            rawset(Package, "LoadFile", function(path)
-                if path == "bad.lua" then return print end
+        local package_api = {
+            LoadFile = function(path)
+                -- Engine 1.158 returns a C loader after logging a compile failure.
+                -- math.sin remains a native C function in Collider's sandbox too.
+                if path == "bad.lua" then return math.sin end
                 return load("return 42")
-            end)
-            rawset(Package, "Require", function() return 42 end)
-            local loaded, result = Middleware.Diagnostics.EvalSnippet('return Package.LoadFile("valid.lua")()', "lua_run")
-            Collider.expect(loaded).to.equal(true)
-            Collider.expect(result[1]).to.equal(42)
-            local required, value = Middleware.Diagnostics.EvalSnippet('return Package.Require("valid.lua")', "lua_run")
-            Collider.expect(required).to.equal(true)
-            Collider.expect(value[1]).to.equal(42)
-            local handled, output = Middleware.Diagnostics.EvalSnippet('pcall(Package.LoadFile, "bad.lua"); return "handled"', "lua_run")
-            Collider.expect(handled).to.equal(true)
-            Collider.expect(output[1]).to.equal("handled")
-            local failed, _, code = Middleware.Diagnostics.EvalSnippet('Package.LoadFile("bad.lua")', "lua_run")
-            Collider.expect(failed).to.equal(false)
-            Collider.expect(code).to.equal("LUA_COMPILE_ERROR")
-            local runtime, _, runtime_code = Middleware.Diagnostics.EvalSnippet('pcall(Package.LoadFile, "bad.lua"); error("later failure")', "lua_run")
-            Collider.expect(runtime).to.equal(false)
-            Collider.expect(runtime_code).to.equal("LUA_RUNTIME_ERROR")
-        end)
-        rawset(Package, "LoadFile", original_load)
-        rawset(Package, "Require", original_require)
-        assert(ok, err)
+            end,
+            Require = function() return 42 end,
+        }
+        local loaded, result = Middleware.Diagnostics.EvalSnippet(
+            'return Package.LoadFile("valid.lua")()', "lua_run", package_api)
+        Collider.expect(loaded).to.equal(true)
+        Collider.expect(result[1]).to.equal(42)
+        local required, value = Middleware.Diagnostics.EvalSnippet(
+            'return Package.Require("valid.lua")', "lua_run", package_api)
+        Collider.expect(required).to.equal(true)
+        Collider.expect(value[1]).to.equal(42)
+        local handled, output = Middleware.Diagnostics.EvalSnippet(
+            'pcall(Package.LoadFile, "bad.lua"); return "handled"', "lua_run", package_api)
+        Collider.expect(handled).to.equal(true)
+        Collider.expect(output[1]).to.equal("handled")
+        local failed, _, code = Middleware.Diagnostics.EvalSnippet(
+            'Package.LoadFile("bad.lua")', "lua_run", package_api)
+        Collider.expect(failed).to.equal(false)
+        Collider.expect(code).to.equal("LUA_COMPILE_ERROR")
+        local runtime, _, runtime_code = Middleware.Diagnostics.EvalSnippet(
+            'pcall(Package.LoadFile, "bad.lua"); error("later failure")', "lua_run", package_api)
+        Collider.expect(runtime).to.equal(false)
+        Collider.expect(runtime_code).to.equal("LUA_RUNTIME_ERROR")
     end)
     Collider.it("keeps Package assignment local to the snippet", function()
         local original = Package

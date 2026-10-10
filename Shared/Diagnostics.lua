@@ -196,18 +196,69 @@ end
 ---Stack of active expected error scopes.
 local expected_scope_stack = {}
 
+local ERROR_CONTEXT_FIELDS = {
+    execution_id = true,
+    command = true,
+    scope_id = true,
+    package_name = true,
+}
+
+local ERROR_ORIGINS = {
+    runtime = true,
+    load = true,
+    reload = true,
+    command = true,
+    test = true,
+    probe = true,
+}
+
+---Returns true only for a known origin string.
+---@param origin any
+---@return boolean
+local function IsClientErrorOrigin(origin)
+    return type(origin) == "string" and ERROR_ORIGINS[origin] == true
+end
+
 ---🟨 Shared
----Executes a callback inside an explicit expected-error scope.
----Any error reported or captured during this scope is tagged expected=true
----and inherits the supplied context fields.
+---Copies supported short context fields from a diagnostic ownership snapshot.
+---@param context table|nil
+---@return table copy
+local function CopyClientErrorContext(context)
+    local copy = {}
+    if type(context) ~= "table" then
+        return copy
+    end
+    for key in next, context do
+        if key ~= "origin" and not ERROR_CONTEXT_FIELDS[key] then
+            return {}
+        end
+    end
+    for key in pairs(ERROR_CONTEXT_FIELDS) do
+        local value = rawget(context, key)
+        if type(value) == "string" and value ~= "" and #value <= ERROR_MAX_CONTEXT_LEN then
+            copy[key] = value
+        end
+    end
+    return copy
+end
+
+---🟨 Shared
+---Executes a callback inside an explicit expected-error ownership scope.
+---Native LogEntry callbacks remain unowned; use CreateExpectedClientErrorEntry
+---for a report explicitly produced by this callback.
 ---Restores parent scope on completion or error.
 ---@param context table|nil Context fields (scope_id, command, execution_id, package_name)
 ---@param callback function
 ---@param ... any Arguments passed to callback
 ---@return any ... Callback return values
 function Middleware.Diagnostics.WithExpectedError(context, callback, ...)
-    context = context or {}
-    table.insert(expected_scope_stack, context)
+    if type(callback) ~= "function" then
+        error("WithExpectedError requires a callback", 2)
+    end
+    local scope = CopyClientErrorContext(context)
+    local origin = type(context) == "table" and rawget(context, "origin") or nil
+    scope.origin = IsClientErrorOrigin(origin) and origin or "test"
+    table.insert(expected_scope_stack, scope)
     local ret = table.pack(xpcall(callback, debug.traceback, ...))
     table.remove(expected_scope_stack)
     if not ret[1] then
@@ -226,6 +277,12 @@ function Middleware.Diagnostics.GetActiveExpectedScope()
     return nil
 end
 
+---🟨 Shared
+---Clears expected-error scopes during package teardown.
+function Middleware.Diagnostics.ClearExpectedErrorScopes()
+    expected_scope_stack = {}
+end
+
 ---@class ClientErrorEntry
 ---@field text string
 ---@field severity string
@@ -242,17 +299,17 @@ end
 local client_error_sequence = 0
 
 ---🟨 Shared
----Creates a ClientErrorEntry snapshot from a message and log type.
+---Creates an ordinary ClientErrorEntry snapshot. Active expected scopes do not
+---affect native or otherwise unowned records.
 ---@param text string
 ---@param log_type LogType
----@param origin string|nil Optional origin (defaults to "runtime" or "test" if in expected scope)
+---@param origin string|nil Optional known origin (defaults to "runtime")
+---@param context table|nil Explicit context owned by the caller
 ---@return ClientErrorEntry entry
-function Middleware.Diagnostics.CreateClientErrorEntry(text, log_type, origin)
+function Middleware.Diagnostics.CreateClientErrorEntry(text, log_type, origin, context)
     client_error_sequence = client_error_sequence + 1
     local now_ms = (Client and Client.GetTime) and Client.GetTime() or ((Server and Server.GetTime) and Server.GetTime() or 0)
-    local active_scope = Middleware.Diagnostics.GetActiveExpectedScope()
-    local is_expected = (active_scope ~= nil)
-    local resolved_origin = origin or (is_expected and "test" or "runtime")
+    local resolved_origin = IsClientErrorOrigin(origin) and origin or "runtime"
 
     local entry = {
         text = tostring(text),
@@ -260,18 +317,118 @@ function Middleware.Diagnostics.CreateClientErrorEntry(text, log_type, origin)
         captured_at_ms = math.floor(now_ms),
         sequence = client_error_sequence,
         origin = resolved_origin,
-        expected = is_expected,
+        expected = false,
         truncated = false,
     }
 
-    if active_scope then
-        if active_scope.scope_id then entry.scope_id = tostring(active_scope.scope_id) end
-        if active_scope.command then entry.command = tostring(active_scope.command) end
-        if active_scope.execution_id then entry.execution_id = tostring(active_scope.execution_id) end
-        if active_scope.package_name then entry.package_name = tostring(active_scope.package_name) end
+    for key, value in pairs(CopyClientErrorContext(context)) do
+        entry[key] = value
     end
 
     return entry
+end
+
+---🟨 Shared
+---Creates a report explicitly owned by the active expected-error callback.
+---@param text string
+---@param log_type LogType
+---@return ClientErrorEntry|nil entry
+function Middleware.Diagnostics.CreateExpectedClientErrorEntry(text, log_type)
+    local scope = Middleware.Diagnostics.GetActiveExpectedScope()
+    if not scope then
+        return nil
+    end
+    local entry = Middleware.Diagnostics.CreateClientErrorEntry(text, log_type, scope.origin or "test", scope)
+    entry.expected = true
+    return entry
+end
+
+---Returns true when a client timestamp or sequence is a finite exact integer.
+---@param value any
+---@return boolean
+local function IsSafeClientErrorInteger(value)
+    return type(value) == "number" and value == value and value >= 0
+        and value <= 9007199254740991 and value == math.floor(value)
+end
+
+---Rejects metatable-backed/non-dense arrays and returns their exact length.
+---@param value table
+---@param max_entries integer
+---@return integer|nil length
+local function GetDenseClientErrorArrayLength(value, max_entries)
+    local count = 0
+    for key in next, value do
+        if not IsSafeClientErrorInteger(key) or key < 1 or key > max_entries then
+            return nil
+        end
+        count = count + 1
+    end
+    if count == 0 or count > max_entries then
+        return nil
+    end
+    for index = 1, count do
+        if rawget(value, index) == nil then
+            return nil
+        end
+    end
+    return count
+end
+
+---🟨 Shared
+---Creates a bounded batch while distributing its aggregate text allowance
+---across every selected record and retaining each record's metadata.
+---@param entries table
+---@param max_count integer
+---@param max_len integer
+---@return table batch
+function Middleware.Diagnostics.BuildClientErrorBatch(entries, max_count, max_len)
+    if type(entries) ~= "table" or not IsSafeClientErrorInteger(max_count)
+        or not IsSafeClientErrorInteger(max_len) or max_count < 1 or max_len < 1 then
+        return {}
+    end
+    max_count = math.min(max_count, ERROR_MAX_BATCH)
+    max_len = math.min(max_len, ERROR_MAX_LEN)
+    local count = math.min(#entries, max_count)
+    if count == 0 then
+        return {}
+    end
+
+    local per_entry = math.floor(max_len / count)
+    local extra_bytes = max_len % count
+    local batch = {}
+    for index = 1, count do
+        local original = entries[index]
+        local budget = per_entry + (index <= extra_bytes and 1 or 0)
+        local text = type(original.text) == "string" and original.text or tostring(original.text or "")
+        local truncated = original.truncated == true
+        local already_marked = text:sub(-#ERROR_TRUNCATION_MARKER) == ERROR_TRUNCATION_MARKER
+        if #text > budget or (truncated and not already_marked) then
+            truncated = true
+            if budget <= #ERROR_TRUNCATION_MARKER then
+                text = ERROR_TRUNCATION_MARKER:sub(1, budget)
+            else
+                local prefix_length = budget - #ERROR_TRUNCATION_MARKER
+                text = text:sub(1, prefix_length) .. ERROR_TRUNCATION_MARKER
+            end
+        end
+
+        local entry = {
+            text = text,
+            severity = original.severity,
+            captured_at_ms = original.captured_at_ms,
+            sequence = original.sequence,
+            origin = original.origin,
+            expected = original.expected == true,
+            truncated = truncated,
+        }
+        for key in pairs(ERROR_CONTEXT_FIELDS) do
+            if type(original[key]) == "string" then
+                entry[key] = original[key]
+            end
+        end
+        batch[index] = entry
+    end
+    return batch
 end
 
 ---🟨 Shared
@@ -283,59 +440,62 @@ function Middleware.Diagnostics.ValidateClientErrorEntry(entry)
     if type(entry) ~= "table" then
         return false, nil
     end
-    if type(entry.text) ~= "string" or entry.text == "" or #entry.text > ERROR_MAX_LEN then
+    local allowed_keys = {
+        text = true, severity = true, captured_at_ms = true, sequence = true,
+        origin = true, expected = true, truncated = true,
+        execution_id = true, command = true, scope_id = true, package_name = true,
+    }
+    for key in next, entry do
+        if not allowed_keys[key] then
+            return false, nil
+        end
+    end
+
+    local text = rawget(entry, "text")
+    local sev = rawget(entry, "severity")
+    local cap_ms = rawget(entry, "captured_at_ms")
+    local seq = rawget(entry, "sequence")
+    local origin = rawget(entry, "origin")
+    local expected = rawget(entry, "expected")
+    local truncated = rawget(entry, "truncated")
+    if type(text) ~= "string" or text == "" or #text > ERROR_MAX_LEN then
         return false, nil
     end
-    local sev = entry.severity
     if sev ~= "ScriptingError" and sev ~= "Error" and sev ~= "Fatal" then
         return false, nil
     end
-    local cap_ms = entry.captured_at_ms
-    if type(cap_ms) ~= "number" or cap_ms < 0 or cap_ms ~= math.floor(cap_ms) then
+    if not IsSafeClientErrorInteger(cap_ms) then
         return false, nil
     end
-    local seq = entry.sequence
-    if type(seq) ~= "number" or seq < 0 or seq ~= math.floor(seq) then
+    if not IsSafeClientErrorInteger(seq) then
         return false, nil
     end
-    local origin = entry.origin
-    if origin ~= "runtime" and origin ~= "load" and origin ~= "reload"
-        and origin ~= "command" and origin ~= "test" and origin ~= "probe" then
+    if not IsClientErrorOrigin(origin) then
         return false, nil
     end
-    if type(entry.expected) ~= "boolean" then
+    if type(expected) ~= "boolean" or type(truncated) ~= "boolean" then
         return false, nil
     end
 
     local clean = {
-        text = entry.text,
+        text = text,
         severity = sev,
         captured_at_ms = cap_ms,
         sequence = seq,
         origin = origin,
-        expected = entry.expected,
-        truncated = (entry.truncated == true),
+        expected = expected,
+        truncated = truncated,
     }
 
-    local allowed_context = {
-        execution_id = true,
-        command = true,
-        scope_id = true,
-        package_name = true,
-    }
     local context_count = 0
-    for k, v in pairs(entry) do
-        if allowed_context[k] then
+    for k in pairs(ERROR_CONTEXT_FIELDS) do
+        local v = rawget(entry, k)
+        if v ~= nil then
             if type(v) ~= "string" or #v > ERROR_MAX_CONTEXT_LEN then
                 return false, nil
             end
             clean[k] = v
             context_count = context_count + 1
-        elseif k ~= "text" and k ~= "severity" and k ~= "captured_at_ms"
-            and k ~= "sequence" and k ~= "origin" and k ~= "expected"
-            and k ~= "truncated" then
-            -- Reject unknown keys
-            return false, nil
         end
     end
     if context_count > 4 then
@@ -354,24 +514,36 @@ function Middleware.Diagnostics.ValidateClientErrorEnvelope(env)
     if type(env) ~= "table" then
         return false, nil
     end
-    if env.version ~= 1 then
+    for key in next, env do
+        if key ~= "version" and key ~= "sent_at_ms" and key ~= "entries" then
+            return false, nil
+        end
+    end
+    if rawget(env, "version") ~= 1 then
         return false, nil
     end
-    local sent_ms = env.sent_at_ms
-    if type(sent_ms) ~= "number" or sent_ms < 0 or sent_ms ~= math.floor(sent_ms) then
+    local sent_ms = rawget(env, "sent_at_ms")
+    if not IsSafeClientErrorInteger(sent_ms) then
         return false, nil
     end
-    if type(env.entries) ~= "table" then
+    local entries = rawget(env, "entries")
+    if type(entries) ~= "table" then
         return false, nil
     end
-    if #env.entries == 0 or #env.entries > ERROR_MAX_BATCH then
+    local entry_count = GetDenseClientErrorArrayLength(entries, ERROR_MAX_BATCH)
+    if not entry_count then
         return false, nil
     end
 
     local sanitized_entries = {}
-    for i = 1, #env.entries do
-        local ok, clean_entry = Middleware.Diagnostics.ValidateClientErrorEntry(env.entries[i])
-        if not ok then
+    local aggregate_text_bytes = 0
+    for i = 1, entry_count do
+        local ok, clean_entry = Middleware.Diagnostics.ValidateClientErrorEntry(rawget(entries, i))
+        if not ok or not clean_entry then
+            return false, nil
+        end
+        aggregate_text_bytes = aggregate_text_bytes + #clean_entry.text
+        if aggregate_text_bytes > ERROR_MAX_LEN then
             return false, nil
         end
         table.insert(sanitized_entries, clean_entry)
@@ -382,6 +554,14 @@ function Middleware.Diagnostics.ValidateClientErrorEnvelope(env)
         sent_at_ms = sent_ms,
         entries = sanitized_entries,
     }
+end
+
+---🟨 Shared
+---Validates the legacy string-only client error event payload.
+---@param message any
+---@return boolean
+function Middleware.Diagnostics.ValidateLegacyClientErrorMessage(message)
+    return type(message) == "string" and message ~= "" and #message <= ERROR_MAX_LEN
 end
 
 ---🟨 Shared
@@ -412,13 +592,13 @@ function Middleware.Diagnostics.FormatClientError(identity, entry, sent_at_ms, r
     if entry.execution_id then table.insert(context_parts, "execution_id=" .. entry.execution_id) end
     if entry.package_name then table.insert(context_parts, "package_name=" .. entry.package_name) end
 
-    local context_line = ""
+    local context_line = "\n  [Context: unknown]"
     if #context_parts > 0 then
         context_line = "\n  [Context: " .. table.concat(context_parts, ", ") .. "]"
     end
 
-    local body_text = tostring(entry.text)
-    if entry.truncated then
+    local body_text = entry.text
+    if entry.truncated and body_text:sub(-#ERROR_TRUNCATION_MARKER) ~= ERROR_TRUNCATION_MARKER then
         body_text = body_text .. ERROR_TRUNCATION_MARKER
     end
 
@@ -461,9 +641,22 @@ end
 function Middleware.Diagnostics.FormatClientLoadError(player_name, message)
     local text = tostring(message)
     if #text > ERROR_MAX_LEN then
-        text = text:sub(1, ERROR_MAX_LEN) .. ERROR_TRUNCATION_MARKER
+        text = text:sub(1, ERROR_MAX_LEN - #ERROR_TRUNCATION_MARKER) .. ERROR_TRUNCATION_MARKER
     end
-    return string.format("Client runtime error from %s: %s", player_name, text)
+    return Middleware.Diagnostics.FormatLegacyClientError(player_name, text, nil)
+end
+
+---🟨 Shared
+---Formats a legacy string-only client error without inventing client times or context.
+---@param identity string Server-derived player identity
+---@param message string Legacy error text
+---@param received_at_ms integer|nil Server receipt time
+---@return string formatted
+function Middleware.Diagnostics.FormatLegacyClientError(identity, message, received_at_ms)
+    local received = received_at_ms and (tostring(received_at_ms) .. " ms (server)") or "unknown (server)"
+    return string.format(
+        "Client runtime error from %s:\n  [Origin: unknown, Severity: unknown, Captured: unknown (client), Sent: unknown (client), Received: %s]\n  [Context: unknown]\n%s",
+        identity, received, message)
 end
 
 ---🟨 Shared
@@ -472,16 +665,17 @@ end
 ---"client_lua" — keep the existing names so error text is unchanged).
 ---@param code_str string Lua code string to execute
 ---@param chunk_name string Chunk name used by load()
+---@param package_api_override? table Package loader API override for deterministic tests
 ---@return boolean success
 ---@return table|string result_or_err Packed return values, or error message
 ---@return string|nil error_code Stable compile/runtime failure code
-function Middleware.Diagnostics.EvalSnippet(code_str, chunk_name)
+function Middleware.Diagnostics.EvalSnippet(code_str, chunk_name, package_api_override)
     if not code_str or code_str == "" then
         return false, "Empty code string"
     end
 
     local required_compile_error = nil
-    local native_package = Package
+    local native_package = package_api_override or Package
     local function CheckedLoadFile(path)
         local loaded, compiled = pcall(native_package.LoadFile, path)
         if not loaded then

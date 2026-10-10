@@ -378,8 +378,24 @@ Middleware.Diagnostics.RegisterCommand(
 -- Client errors forwarded by the agent-tools client package
 -- (narrow error surface; full log capture is clogs-bridge's role). Validated
 -- and throttled per player so a malicious client cannot flood the console.
----Server-side per-player throttle: last report time per player ID.
+-- Server-side per-player throttle shared by the structured and legacy routes.
 local client_error_throttle = {}
+
+---🟦 Server
+---Consumes a player's shared client-error cooldown after payload validation.
+---@param player Player
+---@param now_ms number
+---@return boolean allowed
+local function ConsumeClientErrorThrottle(player, now_ms)
+    local config = Middleware.Diagnostics.GetErrorConfig()
+    local player_id = player:GetID()
+    local last = client_error_throttle[player_id]
+    if last and (now_ms - last) < config.cooldown_ms then
+        return false
+    end
+    client_error_throttle[player_id] = now_ms
+    return true
+end
 
 ---🟦 Server
 ---Returns the throttle record for a player ID (for testing).
@@ -410,14 +426,9 @@ function Middleware.Diagnostics.HandleClientError(player, envelope)
         return
     end
 
-    local config = Middleware.Diagnostics.GetErrorConfig()
     local now_ms = Server.GetTime()
     local pid = player:GetID()
-    local last = client_error_throttle[pid]
-    if last and (now_ms - last) < config.cooldown_ms then
-        return
-    end
-    client_error_throttle[pid] = now_ms
+    if not ConsumeClientErrorThrottle(player, now_ms) then return end
 
     local identity = string.format("%s (ID: %d)", player:GetName(), pid)
     for _, entry in ipairs(clean_envelope.entries) do
@@ -431,29 +442,41 @@ function Middleware.Diagnostics.HandleClientError(player, envelope)
 end
 
 ---🟦 Server
----Handles legacy client error messages from the Middleware:ClientLoadError remote route.
----Applies the shared per-player throttle and neutral formatting.
+---Handles bounded legacy string messages from old AgentTools and Middleware clients.
+---The player identity is server-derived and this path shares the structured route's throttle.
 ---@param player Player
----@param message string
-function Middleware.Diagnostics.HandleClientLoadError(player, message)
+---@param message any
+function Middleware.Diagnostics.HandleLegacyClientError(player, message)
     if not player or not player:IsValid() then
         return
     end
-    local config = Middleware.Diagnostics.GetErrorConfig()
-    local now_ms = Server.GetTime()
-    local pid = player:GetID()
-    local last = client_error_throttle[pid]
-    if last and (now_ms - last) < config.cooldown_ms then
+    if not Middleware.Diagnostics.ValidateLegacyClientErrorMessage(message) then
         return
     end
-    client_error_throttle[pid] = now_ms
-
-    ---@diagnostic disable-next-line: deprecated
-    Middleware.Diagnostics.Error("%s", Middleware.Diagnostics.FormatClientLoadError(player:GetName(), message))
+    local now_ms = Server.GetTime()
+    if not ConsumeClientErrorThrottle(player, now_ms) then return end
+    local identity = string.format("%s (ID: %d)", player:GetName(), player:GetID())
+    Middleware.Diagnostics.Error("%s", Middleware.Diagnostics.FormatLegacyClientError(identity, message, now_ms))
 end
 
-Events.SubscribeRemote("Middleware:ClientError", Middleware.Diagnostics.HandleClientError)
-Events.SubscribeRemote("Middleware:ClientLoadError", Middleware.Diagnostics.HandleClientLoadError)
+---🟦 Server
+---Deprecated Middleware handler retained for existing string producers.
+---@param player Player
+---@param message any
+function Middleware.Diagnostics.HandleClientLoadError(player, message)
+    Middleware.Diagnostics.HandleLegacyClientError(player, message)
+end
+
+---🟦 Server
+---Registers the structured diagnostic route and bounded legacy compatibility routes.
+---@param subscribe_remote function Remote event subscription function
+function Middleware.Diagnostics.SubscribeClientErrorRoutes(subscribe_remote)
+    subscribe_remote("Middleware:ClientError", Middleware.Diagnostics.HandleClientError)
+    subscribe_remote("Middleware:ClientLoadError", Middleware.Diagnostics.HandleLegacyClientError)
+    subscribe_remote("AgentTools:ClientLoadError", Middleware.Diagnostics.HandleLegacyClientError)
+end
+
+Middleware.Diagnostics.SubscribeClientErrorRoutes(Events.SubscribeRemote)
 
 Player.Subscribe("Destroy", function(player)
     if player and player:IsValid() then

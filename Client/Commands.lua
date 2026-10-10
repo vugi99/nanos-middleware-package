@@ -11,6 +11,11 @@ function Middleware.Diagnostics.HandleClientLuaRequest(server_session, request_i
     local output = tostring(result)
     if success and type(result) == "table" then
         output = Middleware.Diagnostics.FormatReturnValues(result)
+    elseif not success then
+        Middleware.Diagnostics.ReportClientError(output, LogType.ScriptingError, "command", {
+            command = "client_lua_run",
+            execution_id = request_id,
+        })
     end
     local bounded_output, truncated = Middleware.Diagnostics.BoundedText(output, 8192)
     Events.CallRemote("Middleware:ClientLuaResult", Reliability.Reliable,

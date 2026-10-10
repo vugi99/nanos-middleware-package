@@ -1,8 +1,7 @@
--- Client-side load/reload error surfacing: error-level engine LogEntrys are
--- buffered and forwarded to the server in rate-bounded batches, so a client
--- that silently fails to load a package is detected on the server console.
+-- Client-side runtime error forwarding. Engine logs use neutral attribution;
+-- explicitly owned commands and expected probes carry their own snapshots.
 -- Subscribed at the TOP of this file to maximize the capture window (errors
--- from packages loaded before agent-tools on a fresh join may be missed).
+-- from packages loaded before middleware on a fresh join may be missed).
 
 ---🟧 Client
 ---Pending structured error entries not yet flushed (deferred until a player exists).
@@ -13,6 +12,30 @@ local error_last_flush_ms = nil
 local error_subscribed = false
 ---Id of the cooldown flush timer, nil when none is scheduled.
 local error_flush_timer = nil
+local FlushErrorBuffer
+
+---🟧 Client
+---Schedules one retry after the remaining server-forwarding cooldown.
+---@param minimum_delay_ms integer|nil
+local function ScheduleErrorFlush(minimum_delay_ms)
+    if error_flush_timer or #error_buffer == 0 or not Client.GetLocalPlayer() then
+        return
+    end
+    local config = Middleware.Diagnostics.GetErrorConfig()
+    local now_ms = Client.GetTime()
+    local delay_ms = minimum_delay_ms or 0
+    if error_last_flush_ms then
+        delay_ms = math.max(delay_ms, config.cooldown_ms - (now_ms - error_last_flush_ms))
+    end
+    delay_ms = math.max(0, delay_ms)
+    error_flush_timer = Timer.SetTimeout(function()
+        error_flush_timer = nil
+        FlushErrorBuffer()
+        if #error_buffer > 0 then
+            ScheduleErrorFlush(config.cooldown_ms)
+        end
+    end, delay_ms)
+end
 
 ---🟧 Client
 ---Queues a structured error entry, capping the buffer at max_queue (drops oldest on overflow).
@@ -40,12 +63,17 @@ end
 ---Clears the client error buffer (for testing).
 function Middleware.Diagnostics.ClearClientErrorBuffer()
     error_buffer = {}
+    if error_flush_timer then
+        Timer.ClearTimeout(error_flush_timer)
+        error_flush_timer = nil
+    end
+    error_last_flush_ms = nil
 end
 
 ---🟧 Client
 ---Flushes buffered error messages to the server (rate-bounded).
 ---@return boolean sent Whether an envelope was sent
-function Middleware.Diagnostics.FlushErrorBuffer()
+FlushErrorBuffer = function()
     local now_ms = Client.GetTime()
     if not Middleware.Diagnostics.ShouldForwardErrorNow(error_last_flush_ms, now_ms) then
         return false
@@ -60,84 +88,101 @@ function Middleware.Diagnostics.FlushErrorBuffer()
 
     local config = Middleware.Diagnostics.GetErrorConfig()
     local count = math.min(#error_buffer, config.max_batch)
-    local to_send = {}
-    local remaining_budget = config.max_len
-
-    for i = 1, count do
-        local orig = error_buffer[i]
-        local entry = {
-            text = orig.text,
-            severity = orig.severity,
-            captured_at_ms = orig.captured_at_ms,
-            sequence = orig.sequence,
-            origin = orig.origin,
-            expected = orig.expected,
-            truncated = orig.truncated,
-            scope_id = orig.scope_id,
-            command = orig.command,
-            execution_id = orig.execution_id,
-            package_name = orig.package_name,
-        }
-
-        local text_len = #entry.text
-        if text_len > remaining_budget then
-            entry.text = entry.text:sub(1, math.max(0, remaining_budget))
-            entry.truncated = true
-            remaining_budget = 0
-        else
-            remaining_budget = remaining_budget - text_len
-        end
-        table.insert(to_send, entry)
-    end
-
-    -- Remove sent batch from buffer
-    for _ = 1, count do
-        table.remove(error_buffer, 1)
-    end
-
-    error_last_flush_ms = now_ms
-
     local envelope = {
         version = 1,
         sent_at_ms = math.floor(now_ms),
-        entries = to_send,
+        entries = Middleware.Diagnostics.BuildClientErrorBatch(error_buffer, count, config.max_len),
     }
+    local valid = Middleware.Diagnostics.ValidateClientErrorEnvelope(envelope)
+    if not valid then
+        return false
+    end
 
-    Events.CallRemote("Middleware:ClientError", Reliability.Reliable, envelope)
+    local sent = pcall(Events.CallRemote, "Middleware:ClientError", Reliability.Reliable, envelope)
+    if not sent then
+        ScheduleErrorFlush(config.cooldown_ms)
+        return false
+    end
+
+    for _ = 1, count do
+        table.remove(error_buffer, 1)
+    end
+    error_last_flush_ms = now_ms
 
     -- If more entries remain, schedule cooldown drainage timer
-    if #error_buffer > 0 and not error_flush_timer then
-        error_flush_timer = Timer.SetTimeout(function()
-            error_flush_timer = nil
-            Middleware.Diagnostics.FlushErrorBuffer()
-        end, config.cooldown_ms)
+    if #error_buffer > 0 then
+        ScheduleErrorFlush()
     end
 
     return true
 end
+Middleware.Diagnostics.FlushErrorBuffer = FlushErrorBuffer
 
-local FlushErrorBuffer = Middleware.Diagnostics.FlushErrorBuffer
+---🟧 Client
+---Queues and immediately attempts to send a diagnostic with explicit ownership.
+---@param text string
+---@param log_type LogType
+---@param origin string
+---@param context table|nil
+---@return boolean queued
+function Middleware.Diagnostics.ReportClientError(text, log_type, origin, context)
+    local entry = Middleware.Diagnostics.CreateClientErrorEntry(text, log_type, origin, context)
+    Middleware.Diagnostics.QueueClientErrorEntry(entry)
+    FlushErrorBuffer()
+    if #error_buffer > 0 then
+        ScheduleErrorFlush()
+    end
+    return true
+end
+
+---🟧 Client
+---Queues an explicitly owned expected report from the active expected scope.
+---@param text string
+---@param log_type LogType
+---@return boolean queued
+function Middleware.Diagnostics.ReportExpectedClientError(text, log_type)
+    local entry = Middleware.Diagnostics.CreateExpectedClientErrorEntry(text, log_type)
+    if not entry then
+        return false
+    end
+    Middleware.Diagnostics.QueueClientErrorEntry(entry)
+    FlushErrorBuffer()
+    if #error_buffer > 0 then
+        ScheduleErrorFlush()
+    end
+    return true
+end
 
 ---🟧 Client
 ---LogEntry handler: filters error-level entries and queues them.
 ---@param text string Log message
 ---@param log_type LogType Engine log type
-local function HandleClientLogEntry(text, log_type)
+---@return ClientErrorEntry|nil entry
+function Middleware.Diagnostics.CreateClientRuntimeErrorEntry(text, log_type)
     if not Middleware.Diagnostics.ShouldForwardLogType(log_type) then
+        return nil
+    end
+    return Middleware.Diagnostics.CreateClientErrorEntry(text, log_type)
+end
+
+---🟧 Client
+---@param text string Log message
+---@param log_type LogType Engine log type
+function Middleware.Diagnostics.HandleClientLogEntry(text, log_type)
+    local entry = Middleware.Diagnostics.CreateClientRuntimeErrorEntry(text, log_type)
+    if not entry then
         return
     end
-    local entry = Middleware.Diagnostics.CreateClientErrorEntry(text, log_type)
+    -- The engine callback has no reliable request/scope ownership token.
     Middleware.Diagnostics.QueueClientErrorEntry(entry)
     FlushErrorBuffer()
 
-    local config = Middleware.Diagnostics.GetErrorConfig()
-    if not error_flush_timer and #error_buffer > 0 then
-        error_flush_timer = Timer.SetTimeout(function()
-            error_flush_timer = nil
-            FlushErrorBuffer()
-        end, config.cooldown_ms)
+    if #error_buffer > 0 then
+        ScheduleErrorFlush()
     end
 end
+
+local HandleClientLogEntry = Middleware.Diagnostics.HandleClientLogEntry
 
 if not error_subscribed then
     error_subscribed = true
@@ -147,6 +192,9 @@ end
 -- Flush immediately once the local player is spawned (readiness for fresh joins)
 Player.Subscribe("SpawnLocalPlayer", function()
     FlushErrorBuffer()
+    if #error_buffer > 0 then
+        ScheduleErrorFlush()
+    end
 end)
 
 Package.Subscribe("Unload", function()
@@ -160,6 +208,7 @@ Package.Subscribe("Unload", function()
     end
     error_buffer = {}
     error_last_flush_ms = nil
+    Middleware.Diagnostics.ClearExpectedErrorScopes()
 end)
 
 ---Evaluates client-side Lua string safely.
@@ -194,7 +243,10 @@ function Middleware.Diagnostics.HandleClientLuaRun(...)
     if success then
         Middleware.Diagnostics.Log("[client_lua_run] Result:\n%s", result)
     else
-        Middleware.Diagnostics.Error("[client_lua_run] Error:\n%s", result)
+        Middleware.Diagnostics.ReportClientError(result, LogType.ScriptingError, "command", {
+            command = "client_lua_run",
+        })
+        Middleware.Diagnostics.Log("[client_lua_run] Error:\n%s", result)
     end
 end
 
@@ -217,7 +269,10 @@ function Middleware.Diagnostics.HandleClientDumpSpecial(...)
     if success then
         Middleware.Diagnostics.Log("[client_dump_special] FormatDumpSpecial:\n%s", result)
     else
-        Middleware.Diagnostics.Error("[client_dump_special] Error:\n%s", result)
+        Middleware.Diagnostics.ReportClientError(result, LogType.ScriptingError, "command", {
+            command = "client_dump_special",
+        })
+        Middleware.Diagnostics.Log("[client_dump_special] Error:\n%s", result)
     end
 end
 

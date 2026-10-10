@@ -51,7 +51,7 @@ camera_set 1 300 -250 150 0 90 0 90
 
 ## Tests
 
-With optional `collider` loaded:
+Run these checks against a real Nanos World server with `middleware` loaded and a connected client. Wait for the fresh `client-ready` signal before running Collider so both server and client suites execute:
 
 ```sh
 python3 nanos-middleware/scripts/runner.py exec 'collider ptest middleware' --wait-for 'Testing Session Finished'
@@ -109,7 +109,9 @@ Middleware owns `lua_run`, `client_lua_run`, `dump_table`, `dump_special`, `list
 
 Lua snippets execute in middleware's package environment. Package-local probes still need the owning package's test mechanism. The agent-tools shim adds no duplicate subscriptions.
 
-Diagnostic helper tests can also run without game processes: install `lupa==2.8` in a validation environment and run `python scripts/check_diagnostics.py`. The harness uses Lua 5.4 and simulates console/events/timers; live readiness and process ownership still require the managed integration tests.
+Client runtime errors use the `Middleware:ClientError` versioned envelope. Missing context is printed as unknown; client capture and send times are identified as client clock values, and the server adds its own receipt time. Context for middleware-owned commands is captured when the command reports its failure. Expected test or probe errors are marked only when the owner explicitly calls `ReportExpectedClientError` inside `WithExpectedError`; native engine log callbacks remain ordinary runtime errors.
+
+The server also accepts the original string-only `AgentTools:ClientLoadError` event and the `Middleware:ClientLoadError` alias. Both routes validate bounded strings, use the same per-player throttle as structured records, and retain neutral runtime wording. Keep the server upgraded before clients during rollout. New clients sending `Middleware:ClientError` to an older server are unsupported. Existing consumers of the original AgentTools event keep their string payload contract; consumers that need structured records should subscribe to `Middleware:ClientError`.
 
 Failed `COMMAND_END` reports include `code="LUA_COMPILE_ERROR"` or
 `code="LUA_RUNTIME_ERROR"` for evaluated snippets, and preserve the bounded original

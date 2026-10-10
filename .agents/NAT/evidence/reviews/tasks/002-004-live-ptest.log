@@ -1,0 +1,184 @@
+Live Collider evidence
+Date: 2026-10-10 13:56:50 server-local time (Europe/Paris)
+Runtime: Nanos World server, offline mode; one Windows light client connected and middleware-ready.
+Command: collider ptest middleware
+Source server log: .logs/standalone/server-58251d531e0cb0c71ecd876f.log
+
+2026-10-10 13:56:50  SCRIPT  [collider] PTEST_SESSION_START id=middleware-1791633410-1 selector=middleware
+2026-10-10 13:56:50  SCRIPT  [collider] === Collider Testing Session Started: middleware ===
+2026-10-10 13:56:50  SCRIPT  [collider] Running test file: middleware/Server/Tests/ClientLoadErrorTests.lua
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.ShouldForwardLogType
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m forwards Error, ScriptingError and Fatal
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m does NOT forward Display, Warning, Debug or Verbose
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.ShouldForwardErrorNow
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m allows the first report immediately
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m blocks reports inside the cooldown window
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m allows reports after the cooldown elapsed
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.GetErrorConfig
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m exposes the rate-limit bounds
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.FormatClientLoadError (legacy compatibility)
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m uses neutral runtime error label instead of load error
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m truncates over-long messages
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.FormatClientError
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m formats a normal runtime error with neutral label and metadata
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m formats an expected error with expected diagnostic label
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m appends truncated marker when entry is truncated
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.ValidateClientErrorEnvelope
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m validates a compliant envelope and entries
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m rejects an envelope with invalid version or missing fields
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m rejects entries with unrecognized severity, unknown origin, or oversize context
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware forwarded error bounds
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m rejects oversized error text at the server boundary
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.BuildClientErrorBatch
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m keeps every long entry nonempty and within the 2000-byte aggregate
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.ValidateClientErrorEnvelope strict schema
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m rejects non-finite timestamps and sequence values
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m rejects unknown and nested envelope or entry fields and nonboolean flags
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m rejects sparse and keyed entry arrays
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m enforces the aggregate budget while accepting its exact boundary
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware legacy client error routes
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m subscribes the original AgentTools route to the legacy adapter
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m accepts only bounded strings and shares throttling across original and middleware events
+2026-10-10 13:56:50  SCRIPT  [collider] Running test file: middleware/Server/Tests/CommandOutputTests.lua
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.HandleLuaRun
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m logs the Executing line and dumps multi-value results
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m reports a syntax error line for invalid code
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.HandleDumpTable
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m dumps a table expression with its keys
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.HandleListPlayers
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m prints a header and one row per player
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.HandleClientLuaRun
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m lists connected players when the target ID is not found
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.HandleServerStats
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m prints the server stats header
+2026-10-10 13:56:50  SCRIPT  [collider] Running test file: middleware/Server/Tests/EvalTests.lua
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.EvalSnippet
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m rejects an empty code string
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m reports syntax errors with the Syntax Error prefix
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m reports runtime errors with the Runtime Error prefix
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m returns a packed single value
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m packs multiple return values
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m preserves nil holes via table.pack
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m packs zero return values
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m returns tables by value
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware evaluation loader compatibility
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m accepts raw chunks and preserves handled loader failures
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m keeps Package assignment local to the snippet
+2026-10-10 13:56:50  SCRIPT  [collider] Running test file: middleware/Server/Tests/FailureReportTests.lua
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware correlated evaluation failures
+2026-10-10 13:56:50  SCRIPT  [middleware] COMMAND_BEGIN aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa lua_run
+2026-10-10 13:56:50  SCRIPT  [middleware] [lua_run] Executing: return )
+2026-10-10 13:56:50   S_ERR  [middleware] [lua_run] Failed: Syntax Error: [string "lua_run"]:1: unexpected symbol near ')'
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:733: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1354: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1547: in function <[string "collider/Server/Runner.lua"]:1539>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 13:56:50  SCRIPT  [middleware] COMMAND_END aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {"code":"LUA_COMPILE_ERROR","command":"lua_run","error":"[lua_run] Failed: Syntax Error: [string \"lua_run\"]:1: unexpected symbol near ')'","id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","ok":false,"output":"[lua_run] Executing: return )\n[lua_run] Failed: Syntax Error: [string \"lua_run\"]:1: unexpected symbol near ')'","status":"failed","truncated":false}
+2026-10-10 13:56:50  SCRIPT  [middleware] COMMAND_BEGIN bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb lua_run
+2026-10-10 13:56:50  SCRIPT  [middleware] [lua_run] Executing: error('owned failure')
+2026-10-10 13:56:50   S_ERR  [middleware] [lua_run] Failed: Runtime Error: [string "lua_run"]:1: owned failure
+stack traceback:
+	[C]: in function 'error'
+	[string "lua_run"]:1: in upvalue 'chunk'
+	[string "middleware/Shared/Diagnostics.lua"]:718: in function <[string "middleware/Shared/Diagnostics.lua"]:717>
+	[C]: in function 'xpcall'
+	[string "middleware/Shared/Diagnostics.lua"]:717: in field 'EvalSnippet'
+	[string "middleware/Server/Diagnostics.lua"]:9: in upvalue 'EvalLuaSnippet'
+	[string "middleware/Server/Diagnostics.lua"]:38: in local 'handler'
+	[string "middleware/Shared/Commands.lua"]:130: in function <[string "middleware/Shared/Commands.lua"]:120>
+	[C]: in function 'xpcall'
+	[string "middleware/Shared/Commands.lua"]:132: in field 'RunCommand'
+	...	(skipping 5 levels)
+	[string "collider/Shared/lust_extended.lua"]:96: in field 'describe'
+	[string "middleware/Server/Tests/FailureReportTests.lu..."]:4: in function <[string "middleware/Server/Tests/FailureReportTests.lu..."]:1>
+	(...tail calls...)
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1513: in field 'Run'
+	[string "collider/Shared/Sandbox.lua"]:1600: in function <[string "collider/Shared/Sandbox.lua"]:1599>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1599: in function <[string "collider/Shared/Sandbox.lua"]:1535>
+	(...tail calls...)
+	[string "collider/Server/Runner.lua"]:681: in function <[string "collider/Server/Runner.lua"]:615>
+	[C]: in function 'xpcall'
+	[string "collider/Server/Runner.lua"]:615: in upvalue 'body'
+	[string "collider/Shared/Async.lua"]:161: in function <[string "collider/Shared/Async.lua"]:160>
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:733: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1354: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1547: in function <[string "collider/Server/Runner.lua"]:1539>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 13:56:50  SCRIPT  [middleware] COMMAND_END bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb {"code":"LUA_RUNTIME_ERROR","command":"lua_run","error":"[lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: owned failure\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:718: in function <[string \"middleware/Shared/Diagnostics.lua\"]:717>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:717: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t...\t(skipping 5 levels)\n\t[string \"collider/Shared/lust_extended.lua\"]:96: in field 'describe'\n\t[string \"middleware/Server/Tests/FailureReportTests.lu...\"]:4: in function <[string \"middleware/Server/Tests/FailureReportTests.lu...\"]:1>\n\t(...tail calls...)\n\t[C]: in function 'xpcall'\n\t[string \"collider/Sha","id":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","ok":false,"output":"[lua_run] Executing: error('owned failure')\n[lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: owned failure\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:718: in function <[string \"middleware/Shared/Diagnostics.lua\"]:717>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:717: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t...\t(skipping 5 levels)\n\t[string \"collider/Shared/lust_extended.lua\"]:96: in field 'describe'\n\t[string \"middleware/Server/Tests/FailureReportTests.lu...\"]:4: in function <[string \"middleware/Server/Tests/FailureReportTests.lu...\"]:1>\n\t(...tail calls...)\n\t[C]: in function 'xpcall'\n\t[string \"collider/Shared/Sandbox.lua\"]:1513: in field 'Run'\n\t[string \"collider/Shared/Sandbox.lua\"]:1600: in function <[string \"collider/Shared/Sandbox.lua\"]:1599>\n\t[C]: in function 'xpcall'\n\t[string \"collider/Shared/Sandbox.lua\"]:1599: in function <[string \"collider/Shared/Sandbox.lua\"]:1535>\n\t(...tail calls...)\n\t[string \"collider/Server/Runner.lua\"]:681: in function <[string \"collider/Server/Runner.lua\"]:615>\n\t[C]: in function 'xpcall'\n\t[string \"collider/Server/Runner.lua\"]:615: in upvalue 'body'\n\t[string \"collider/Shared/Async.lua\"]:161: in function <[string \"collider/Shared/Async.lua\"]:160>","status":"failed","truncated":false}
+2026-10-10 13:56:50  SCRIPT  [middleware] COMMAND_BEGIN cccccccccccccccccccccccccccccccc lua_run
+2026-10-10 13:56:50  SCRIPT  [middleware] [lua_run] Executing: return 7
+2026-10-10 13:56:50  SCRIPT  [middleware] [lua_run] Result: 7
+2026-10-10 13:56:50  SCRIPT  [middleware] COMMAND_END cccccccccccccccccccccccccccccccc {"command":"lua_run","id":"cccccccccccccccccccccccccccccccc","ok":true,"output":"[lua_run] Executing: return 7\n[lua_run] Result: 7","status":"completed","truncated":false}
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m distinguishes compile and runtime failures and restores report scope
+2026-10-10 13:56:50  SCRIPT  [collider] Running test file: middleware/Server/Tests/GetPairsTests.lua
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.FindPlayerById
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m finds a player by ID in a regular array table
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m returns nil when the ID is absent
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m iterates a proxy-like table (no array part + __len) and still finds the entry
+2026-10-10 13:56:50  SCRIPT  [collider] Running test file: middleware/Server/Tests/ListPackagesTests.lua
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.FormatPackageList
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m formats empty loaded list
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m formats empty installed list
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m maps all 5 known package types and unknown type
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m omits title suffix when title equals name
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m falls back to Unknown for nil or empty metadata
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m formats installed packages with loaded and unloaded statuses
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m sorts packages alphabetically without mutating the caller array
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m safely handles metadata containing percent signs
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.HandleListPackages
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m defaults to loaded mode and queries only loaded packages
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m handles explicit 'loaded' mode
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m handles 'all' and '--all' querying all packages and resolving status
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m bypasses query when packages override is supplied
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m reports error on invalid mode without querying
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m reports error on extra console arguments without querying
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.InitPackageTypeNames
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m warns when enum table is nil or empty
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m populates dynamically from custom enum table and ignores negative/non-numeric values
+2026-10-10 13:56:50  SCRIPT  [collider] Running test file: middleware/Server/Tests/RequestTests.lua
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware request validation
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m accepts unsigned WebUI instance IDs
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m rejects command injection and malformed hex
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m rejects unbounded expression and unknown action
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware build reply cohorts
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m cannot substitute another player or duplicate a reply
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m a successful player cannot mask another player's mismatch
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m rejects malformed player cohorts and hash-bearing client challenges
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware readiness bounds
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m throttles repeated Hello challenges
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m deduplicates Ready and rejects stale sessions
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware build verification validation
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m requires bounded canonical package names and content hashes
+2026-10-10 13:56:50  SCRIPT  [collider] Running test file: middleware/Server/Tests/ReturnValuesTests.lua
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.FormatReturnValues
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m stringifies a single scalar as before
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m formats a single table value via FormatDumpSpecial
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m serializes multiple return values as a list
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m preserves nil holes in multi-value returns (table.pack)
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m reports OK when nothing is returned
+2026-10-10 13:56:50  SCRIPT  [collider] Middleware.Diagnostics.FormatPlayerList
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m lists IDs and names sorted numerically
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m handles an empty list
+2026-10-10 13:56:50  SCRIPT  [collider] Running test file: middleware/Server/Tests/SharedIndexTests.lua
+2026-10-10 13:56:50  SCRIPT  [collider] DumpTableSpecial
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m returns the tostring form for nil and primitives
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m keeps nested table keys at depth
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m handles circular references without infinite recursion
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m exposes metatable fields under __metatable
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m dumps every metatable key without spurious entries
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m traverses fake Nanos entity getters
+2026-10-10 13:56:50  SCRIPT  [collider] FormatDumpSpecial
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m dumps a table via NanosTable.Dump containing its keys
+2026-10-10 13:56:50  SCRIPT  [collider] 	[32mPASS[0m stringifies a primitive
+2026-10-10 13:56:50  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-10_13-56-50_middleware-1791633410-1.json
+2026-10-10 13:56:50  SCRIPT  [collider] === Collider Testing Session Finished: middleware ===
+2026-10-10 13:56:50  SCRIPT  [collider] Summary: 99 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 82/0/0 - Client 1: 17/0/0)
+2026-10-10 13:56:50  SCRIPT  [collider] PTEST_SESSION_FINISH id=middleware-1791633410-1 selector=middleware outcome=complete

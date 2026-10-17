@@ -1,0 +1,776 @@
+2026-10-10 16:07:07   DEBUG  Sentry initialized.
+2026-10-10 16:07:07 WARNING  Running as nanos world Playtest (Playtest App ID). Only players who launch the Playtest can join. To accept players launching the base game instead, start the server with '--steam_app "game"' instead.
+[S_API] SteamAPI_Init(): Loaded local 'steamclient.so' OK.
+Setting breakpad minidump AppID = 2189700
+SteamInternal_SetMinidumpSteamID:  Caching Steam ID:  76561197960265728 [API loaded no]
+2026-10-10 16:07:08    INFO  nanos world (C) Copyright Go Horse Studios. All Rights Reserved.
+2026-10-10 16:07:08    INFO  Starting Server at Port: 7777. Server Version: 1.158.2. Unreal Version: 5.7.4. Map: 'default-blank-map'. Offline Mode.
+2026-10-10 16:07:08    INFO  Loading Package 'api-lib' (0.1.1)...
+2026-10-10 16:07:08    INFO  Package 'api-lib' (0.1.1) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'clogs-bridge' (0.1.0)...
+2026-10-10 16:07:08    INFO  Package 'clogs-bridge' (0.1.0) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'middleware' (0.1.0)...
+2026-10-10 16:07:08  SCRIPT  [middleware] Readiness reset
+2026-10-10 16:07:08    INFO  Package 'middleware' (0.1.0) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'collider' (0.1.0)...
+2026-10-10 16:07:08    INFO  Package 'collider' (0.1.0) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'collider-external' (0.1.0)...
+2026-10-10 16:07:08    INFO  Package 'collider-external' (0.1.0) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'events' (0.1.0)...
+2026-10-10 16:07:08    INFO  Package 'events' (0.1.0) loaded.
+2026-10-10 16:07:08    INFO  Loading and caching local Asset Pack 'passage-assets' (0.1.0)...
+2026-10-10 16:07:08    INFO  Asset Pack 'passage-assets' loaded (3 files - 23.5 KB).
+2026-10-10 16:07:08    INFO  Loading Package 'passage-0' (0.1.0)...
+2026-10-10 16:07:08  SCRIPT  [passage-0] [passage-0] Server initialized.
+2026-10-10 16:07:08    INFO  Package 'passage-0' (0.1.0) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'events-fixture-native' (0.1.0)...
+2026-10-10 16:07:08    INFO  Package 'events-fixture-native' (0.1.0) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'events-fixture-alpha' (0.1.0)...
+2026-10-10 16:07:08    INFO  Package 'events-fixture-alpha' (0.1.0) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'events-fixture-beta' (0.1.0)...
+2026-10-10 16:07:08    INFO  Package 'events-fixture-beta' (0.1.0) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'vnetworking' (0.1.0-dev)...
+2026-10-10 16:07:08    INFO  Package 'vnetworking' (0.1.0-dev) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'vnetworking-benchmark' (0.1.0)...
+2026-10-10 16:07:08   S_ERR  [vnetworking-benchmark] [VNetBench] Unexpected package 'api-lib' is loaded. Unload it from Config.toml [game].packages before benchmarking.
+	- [1] [vnetworking-benchmark/Server/Validation.lua]:20: in field 'CheckLoadedPackages'
+	- [2] [vnetworking-benchmark/Server/Index.lua]:13: in main chunk
+2026-10-10 16:07:08  S_WARN  [vnetworking-benchmark] [VNetBench] Package environment warning: extra packages loaded.
+	- [1] [vnetworking-benchmark/Server/Index.lua]:14: in main chunk
+2026-10-10 16:07:08    INFO  Package 'vnetworking-benchmark' (0.1.0) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'vclass' (0.1.0-dev)...
+2026-10-10 16:07:08    INFO  Package 'vclass' (0.1.0-dev) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'vclass-fixture-alpha' (0.1.0)...
+2026-10-10 16:07:08    INFO  Package 'vclass-fixture-alpha' (0.1.0) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'vclass-fixture-beta' (0.1.0)...
+2026-10-10 16:07:08    INFO  Package 'vclass-fixture-beta' (0.1.0) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'vperms' (0.1.0)...
+2026-10-10 16:07:08  SCRIPT  [vperms] Initialized successfully. 5 groups registered.
+2026-10-10 16:07:08    INFO  Package 'vperms' (0.1.0) loaded.
+2026-10-10 16:07:08    INFO  Loading Package 'default-blank-map' (1.0.0)...
+2026-10-10 16:07:08    INFO  Package 'default-blank-map' (1.0.0) loaded.
+[S_API FAIL] Tried to access Steam interface SteamNetworkingUtils004 before SteamAPI_Init succeeded.
+2026-10-10 16:07:08 SUCCESS  Server started!
+2026-10-10 16:07:09  SCRIPT  [api-lib] Cache is up to date
+2026-10-10 16:07:09  SCRIPT  [api-lib] Ready
+2026-10-10 16:07:09    INFO  Server successfully connected to Steam! VAC not Secure! (Server SteamID '90294519081249806' - IP '<REDACTED_IP>:7777')
+2026-10-10 16:07:33    INFO  Player 'Voltaism' ('<REDACTED_IP>' - '748eb4e6-60fd-43b4-8415-55f94d893221' - '76561197972837186') (conn. '2794559356' - ver. '1.158.2') is connecting...
+2026-10-10 16:07:34 WARNING  Skipping Player 'Voltaism' ('<REDACTED_IP>' - '748eb4e6-60fd-43b4-8415-55f94d893221' - '76561197972837186') authentication... Connection may be unsafe.
+2026-10-10 16:07:36    INFO  Player 'Voltaism' ('<REDACTED_IP>' - '748eb4e6-60fd-43b4-8415-55f94d893221' - '76561197972837186') has connected!
+2026-10-10 16:07:36  SCRIPT  [middleware] Player ready: Voltaism (ID: 1)
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'api-lib' (0.1.1)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'api-lib' (0.1.1) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'clogs-bridge' (0.1.0)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'clogs-bridge' (0.1.0) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'middleware' (0.1.0)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'middleware' (0.1.0) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'collider' (0.1.0)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'collider' (0.1.0) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'collider-external' (0.1.0)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'collider-external' (0.1.0) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'events' (0.1.0)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'events' (0.1.0) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'passage-0' (0.1.0)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'passage-0' (0.1.0) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'events-fixture-native' (0.1.0)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'events-fixture-native' (0.1.0) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'events-fixture-alpha' (0.1.0)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'events-fixture-alpha' (0.1.0) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'events-fixture-beta' (0.1.0)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'events-fixture-beta' (0.1.0) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'vnetworking' (0.1.0-dev)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'vnetworking' (0.1.0-dev) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'vnetworking-benchmark' (0.1.0)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'vnetworking-benchmark' (0.1.0) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'vclass' (0.1.0-dev)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'vclass' (0.1.0-dev) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'vclass-fixture-alpha' (0.1.0)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'vclass-fixture-alpha' (0.1.0) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'vclass-fixture-beta' (0.1.0)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'vclass-fixture-beta' (0.1.0) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'vperms' (0.1.0)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'vperms' (0.1.0) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Loading Package 'default-blank-map' (1.0.0)...
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36    INFO  Package 'default-blank-map' (1.0.0) loaded.
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36  SCRIPT  [api-lib] Cache is up to date
+2026-10-10 16:07:36  SCRIPT  [clogs-bridge] 2026-10-10 16:07:36  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:07:36  SCRIPT  [api-lib] Ready
+2026-10-10 16:07:38  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.1
+2026-10-10 16:07:40  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.1
+2026-10-10 16:07:42  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.1
+2026-10-10 16:07:44  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.1
+2026-10-10 16:07:46  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.1
+2026-10-10 16:07:48  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.1
+2026-10-10 16:07:50  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.1
+2026-10-10 16:07:52  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.1
+2026-10-10 16:07:54  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.1
+2026-10-10 16:07:56  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.1
+2026-10-10 16:07:58  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.1
+2026-10-10 16:07:59    INFO  CONSOLE: 'package reload all'.
+2026-10-10 16:07:59    INFO  Package 'api-lib' unloaded.
+2026-10-10 16:07:59    INFO  Package 'clogs-bridge' unloaded.
+2026-10-10 16:07:59    INFO  Package 'middleware' unloaded.
+2026-10-10 16:07:59    INFO  Package 'collider' unloaded.
+2026-10-10 16:07:59    INFO  Package 'collider-external' unloaded.
+2026-10-10 16:07:59    INFO  Package 'events' unloaded.
+2026-10-10 16:07:59    INFO  Package 'passage-0' unloaded.
+2026-10-10 16:07:59    INFO  Package 'events-fixture-native' unloaded.
+2026-10-10 16:07:59  SCRIPT  [events-fixture-alpha] EVENTS_OWNER_UNLOAD package=events-fixture-alpha removed=0 failures=0 unloading=true
+2026-10-10 16:07:59    INFO  Package 'events-fixture-alpha' unloaded.
+2026-10-10 16:07:59  SCRIPT  [events-fixture-beta] EVENTS_OWNER_UNLOAD package=events-fixture-beta removed=0 failures=0 unloading=true
+2026-10-10 16:07:59    INFO  Package 'events-fixture-beta' unloaded.
+2026-10-10 16:07:59    INFO  Package 'vnetworking' unloaded.
+2026-10-10 16:07:59    INFO  Package 'vnetworking-benchmark' unloaded.
+2026-10-10 16:07:59    INFO  Package 'vclass' unloaded.
+2026-10-10 16:07:59    INFO  Package 'vclass-fixture-alpha' unloaded.
+2026-10-10 16:07:59    INFO  Package 'vclass-fixture-beta' unloaded.
+2026-10-10 16:07:59    INFO  Package 'vperms' unloaded.
+2026-10-10 16:07:59    INFO  Package 'default-blank-map' unloaded.
+2026-10-10 16:07:59    INFO  Loading Package 'api-lib' (0.1.1)...
+2026-10-10 16:07:59    INFO  Package 'api-lib' (0.1.1) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'clogs-bridge' (0.1.0)...
+2026-10-10 16:07:59    INFO  Package 'clogs-bridge' (0.1.0) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'middleware' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [middleware] Readiness reset
+2026-10-10 16:07:59    INFO  Package 'middleware' (0.1.0) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'collider' (0.1.0)...
+2026-10-10 16:07:59    INFO  Package 'collider' (0.1.0) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'collider-external' (0.1.0)...
+2026-10-10 16:07:59    INFO  Package 'collider-external' (0.1.0) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'events' (0.1.0)...
+2026-10-10 16:07:59    INFO  Package 'events' (0.1.0) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'passage-0' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [passage-0] [passage-0] Server initialized.
+2026-10-10 16:07:59    INFO  Package 'passage-0' (0.1.0) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'events-fixture-native' (0.1.0)...
+2026-10-10 16:07:59    INFO  Package 'events-fixture-native' (0.1.0) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'events-fixture-alpha' (0.1.0)...
+2026-10-10 16:07:59    INFO  Package 'events-fixture-alpha' (0.1.0) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'events-fixture-beta' (0.1.0)...
+2026-10-10 16:07:59    INFO  Package 'events-fixture-beta' (0.1.0) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'vnetworking' (0.1.0-dev)...
+2026-10-10 16:07:59    INFO  Package 'vnetworking' (0.1.0-dev) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'vnetworking-benchmark' (0.1.0)...
+2026-10-10 16:07:59   S_ERR  [vnetworking-benchmark] [VNetBench] Unexpected package 'api-lib' is loaded. Unload it from Config.toml [game].packages before benchmarking.
+	- [1] [vnetworking-benchmark/Server/Validation.lua]:20: in field 'CheckLoadedPackages'
+	- [2] [vnetworking-benchmark/Server/Index.lua]:13: in main chunk
+2026-10-10 16:07:59  S_WARN  [vnetworking-benchmark] [VNetBench] Package environment warning: extra packages loaded.
+	- [1] [vnetworking-benchmark/Server/Index.lua]:14: in main chunk
+2026-10-10 16:07:59    INFO  Package 'vnetworking-benchmark' (0.1.0) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'vclass' (0.1.0-dev)...
+2026-10-10 16:07:59    INFO  Package 'vclass' (0.1.0-dev) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'vclass-fixture-alpha' (0.1.0)...
+2026-10-10 16:07:59    INFO  Package 'vclass-fixture-alpha' (0.1.0) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'vclass-fixture-beta' (0.1.0)...
+2026-10-10 16:07:59    INFO  Package 'vclass-fixture-beta' (0.1.0) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'vperms' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [vperms] Initialized successfully. 5 groups registered.
+2026-10-10 16:07:59    INFO  Package 'vperms' (0.1.0) loaded.
+2026-10-10 16:07:59    INFO  Loading Package 'default-blank-map' (1.0.0)...
+2026-10-10 16:07:59    INFO  Package 'default-blank-map' (1.0.0) loaded.
+2026-10-10 16:07:59 WARNING  Server Tick time extremely high! Server may be very overloaded or stuck. Tick Duration: 148.19ms (6/s). Average: 44.81ms (22/s). Configured: 33.33ms (30/s).
+2026-10-10 16:07:59  SCRIPT  [middleware] Player ready: Voltaism (ID: 1)
+2026-10-10 16:07:59  SCRIPT  [api-lib] Cache is up to date
+2026-10-10 16:07:59  SCRIPT  [api-lib] Ready
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'api-lib' (0.1.1)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'api-lib' (0.1.1) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'clogs-bridge' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'clogs-bridge' (0.1.0) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'middleware' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'middleware' (0.1.0) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'collider' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'collider' (0.1.0) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'collider-external' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'collider-external' (0.1.0) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'events' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'events' (0.1.0) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'passage-0' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'passage-0' (0.1.0) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'events-fixture-native' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'events-fixture-native' (0.1.0) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'events-fixture-alpha' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'events-fixture-alpha' (0.1.0) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'events-fixture-beta' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'events-fixture-beta' (0.1.0) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'vnetworking' (0.1.0-dev)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'vnetworking' (0.1.0-dev) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'vnetworking-benchmark' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'vnetworking-benchmark' (0.1.0) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'vclass' (0.1.0-dev)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'vclass' (0.1.0-dev) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'vclass-fixture-alpha' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'vclass-fixture-alpha' (0.1.0) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'vclass-fixture-beta' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'vclass-fixture-beta' (0.1.0) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'vperms' (0.1.0)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'vperms' (0.1.0) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Loading Package 'default-blank-map' (1.0.0)...
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Display  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59    INFO  Package 'default-blank-map' (1.0.0) loaded.
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59  SCRIPT  [api-lib] Cache is up to date
+2026-10-10 16:07:59  SCRIPT  [clogs-bridge] 2026-10-10 16:07:59  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:07:59  SCRIPT  [api-lib] Ready
+2026-10-10 16:08:01  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.7
+2026-10-10 16:08:03  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:03    INFO  CONSOLE: 'collider ptest middleware'.
+2026-10-10 16:08:03  SCRIPT  [collider] PTEST_SESSION_START id=middleware-1791641283-1 selector=middleware
+2026-10-10 16:08:03  SCRIPT  [collider] === Collider Testing Session Started: middleware ===
+2026-10-10 16:08:03  SCRIPT  [collider] Running test file: middleware/Server/Tests/ClientLoadErrorTests.lua
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.ShouldForwardLogType	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m forwards Error, ScriptingError and Fatal	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m does NOT forward Display, Warning, Debug or Verbose	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.ShouldForwardErrorNow	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m allows the first report immediately	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m blocks reports inside the cooldown window	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m allows reports after the cooldown elapsed	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.GetErrorConfig	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m exposes the rate-limit bounds	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.FormatClientLoadError (legacy compatibility)	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m uses neutral runtime error label instead of load error	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m truncates over-long messages	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.FormatClientError	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m formats a normal runtime error with neutral label and metadata	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m formats an expected error with expected diagnostic label	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m appends truncated marker when entry is truncated	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.ValidateClientErrorEnvelope	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m validates a compliant envelope and entries	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m rejects an envelope with invalid version or missing fields	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m rejects entries with unrecognized severity, unknown origin, or oversize context	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware forwarded error bounds	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m rejects oversized error text at the server boundary	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.BuildClientErrorBatch	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m keeps every long entry nonempty and within the 2000-byte aggregate	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.ValidateClientErrorEnvelope strict schema	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m rejects non-finite timestamps and sequence values	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m rejects unknown and nested envelope or entry fields and nonboolean flags	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m rejects sparse and keyed entry arrays	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m enforces the aggregate budget while accepting its exact boundary	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware legacy client error routes	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m subscribes the original AgentTools route to the legacy adapter	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m accepts only bounded strings and shares throttling across original and middleware events	
+2026-10-10 16:08:03  SCRIPT  [collider] Running test file: middleware/Server/Tests/CommandOutputTests.lua
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.HandleLuaRun	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m logs the Executing line and dumps multi-value results	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m reports a syntax error line for invalid code	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.HandleDumpTable	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m dumps a table expression with its keys	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.HandleListPlayers	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m prints a header and one row per player	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.HandleClientLuaRun	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m lists connected players when the target ID is not found	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.HandleServerStats	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m prints the server stats header	
+2026-10-10 16:08:03  SCRIPT  [collider] Running test file: middleware/Server/Tests/EvalTests.lua
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.EvalSnippet	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m rejects an empty code string	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m reports syntax errors with the Syntax Error prefix	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m reports runtime errors with the Runtime Error prefix	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m returns a packed single value	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m packs multiple return values	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m preserves nil holes via table.pack	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m packs zero return values	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m returns tables by value	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware evaluation loader compatibility	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m accepts raw chunks and preserves handled loader failures	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m keeps Package assignment local to the snippet	
+2026-10-10 16:08:03  SCRIPT  [collider] Running test file: middleware/Server/Tests/FailureReportTests.lua
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware correlated evaluation failures	
+2026-10-10 16:08:03  SCRIPT  [middleware] COMMAND_BEGIN aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa lua_run
+2026-10-10 16:08:03  SCRIPT  [middleware] [lua_run] Executing: return )
+2026-10-10 16:08:03   S_ERR  [middleware] [lua_run] Failed: Syntax Error: [string "lua_run"]:1: unexpected symbol near ')'
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:733: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1354: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1547: in function <[string "collider/Server/Runner.lua"]:1539>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 16:08:03  SCRIPT  [middleware] COMMAND_END aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {"code":"LUA_COMPILE_ERROR","command":"lua_run","error":"[lua_run] Failed: Syntax Error: [string \"lua_run\"]:1: unexpected symbol near ')'","id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","ok":false,"output":"[lua_run] Executing: return )\n[lua_run] Failed: Syntax Error: [string \"lua_run\"]:1: unexpected symbol near ')'","status":"failed","truncated":false}
+2026-10-10 16:08:03  SCRIPT  [middleware] COMMAND_BEGIN bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb lua_run
+2026-10-10 16:08:03  SCRIPT  [middleware] [lua_run] Executing: error('owned failure')
+2026-10-10 16:08:03   S_ERR  [middleware] [lua_run] Failed: Runtime Error: [string "lua_run"]:1: owned failure
+stack traceback:
+	[C]: in function 'error'
+	[string "lua_run"]:1: in upvalue 'chunk'
+	[string "middleware/Shared/Diagnostics.lua"]:718: in function <[string "middleware/Shared/Diagnostics.lua"]:717>
+	[C]: in function 'xpcall'
+	[string "middleware/Shared/Diagnostics.lua"]:717: in field 'EvalSnippet'
+	[string "middleware/Server/Diagnostics.lua"]:9: in upvalue 'EvalLuaSnippet'
+	[string "middleware/Server/Diagnostics.lua"]:38: in local 'handler'
+	[string "middleware/Shared/Commands.lua"]:130: in function <[string "middleware/Shared/Commands.lua"]:120>
+	[C]: in function 'xpcall'
+	[string "middleware/Shared/Commands.lua"]:132: in field 'RunCommand'
+	...	(skipping 5 levels)
+	[string "collider/Shared/lust_extended.lua"]:96: in field 'describe'
+	[string "middleware/Server/Tests/FailureReportTests.lu..."]:4: in function <[string "middleware/Server/Tests/FailureReportTests.lu..."]:1>
+	(...tail calls...)
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1513: in field 'Run'
+	[string "collider/Shared/Sandbox.lua"]:1600: in function <[string "collider/Shared/Sandbox.lua"]:1599>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1599: in function <[string "collider/Shared/Sandbox.lua"]:1535>
+	(...tail calls...)
+	[string "collider/Server/Runner.lua"]:681: in function <[string "collider/Server/Runner.lua"]:615>
+	[C]: in function 'xpcall'
+	[string "collider/Server/Runner.lua"]:615: in upvalue 'body'
+	[string "collider/Shared/Async.lua"]:161: in function <[string "collider/Shared/Async.lua"]:160>
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:733: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1354: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1547: in function <[string "collider/Server/Runner.lua"]:1539>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 16:08:03  SCRIPT  [middleware] COMMAND_END bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb {"code":"LUA_RUNTIME_ERROR","command":"lua_run","error":"[lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: owned failure\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:718: in function <[string \"middleware/Shared/Diagnostics.lua\"]:717>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:717: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t...\t(skipping 5 levels)\n\t[string \"collider/Shared/lust_extended.lua\"]:96: in field 'describe'\n\t[string \"middleware/Server/Tests/FailureReportTests.lu...\"]:4: in function <[string \"middleware/Server/Tests/FailureReportTests.lu...\"]:1>\n\t(...tail calls...)\n\t[C]: in function 'xpcall'\n\t[string \"collider/Sha","id":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","ok":false,"output":"[lua_run] Executing: error('owned failure')\n[lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: owned failure\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:718: in function <[string \"middleware/Shared/Diagnostics.lua\"]:717>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:717: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t...\t(skipping 5 levels)\n\t[string \"collider/Shared/lust_extended.lua\"]:96: in field 'describe'\n\t[string \"middleware/Server/Tests/FailureReportTests.lu...\"]:4: in function <[string \"middleware/Server/Tests/FailureReportTests.lu...\"]:1>\n\t(...tail calls...)\n\t[C]: in function 'xpcall'\n\t[string \"collider/Shared/Sandbox.lua\"]:1513: in field 'Run'\n\t[string \"collider/Shared/Sandbox.lua\"]:1600: in function <[string \"collider/Shared/Sandbox.lua\"]:1599>\n\t[C]: in function 'xpcall'\n\t[string \"collider/Shared/Sandbox.lua\"]:1599: in function <[string \"collider/Shared/Sandbox.lua\"]:1535>\n\t(...tail calls...)\n\t[string \"collider/Server/Runner.lua\"]:681: in function <[string \"collider/Server/Runner.lua\"]:615>\n\t[C]: in function 'xpcall'\n\t[string \"collider/Server/Runner.lua\"]:615: in upvalue 'body'\n\t[string \"collider/Shared/Async.lua\"]:161: in function <[string \"collider/Shared/Async.lua\"]:160>","status":"failed","truncated":false}
+2026-10-10 16:08:03  SCRIPT  [middleware] COMMAND_BEGIN cccccccccccccccccccccccccccccccc lua_run
+2026-10-10 16:08:03  SCRIPT  [middleware] [lua_run] Executing: return 7
+2026-10-10 16:08:03  SCRIPT  [middleware] [lua_run] Result: 7
+2026-10-10 16:08:03  SCRIPT  [middleware] COMMAND_END cccccccccccccccccccccccccccccccc {"command":"lua_run","id":"cccccccccccccccccccccccccccccccc","ok":true,"output":"[lua_run] Executing: return 7\n[lua_run] Result: 7","status":"completed","truncated":false}
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m distinguishes compile and runtime failures and restores report scope	
+2026-10-10 16:08:03  SCRIPT  [collider] Running test file: middleware/Server/Tests/GetPairsTests.lua
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.FindPlayerById	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m finds a player by ID in a regular array table	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m returns nil when the ID is absent	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m iterates a proxy-like table (no array part + __len) and still finds the entry	
+2026-10-10 16:08:03  SCRIPT  [collider] Running test file: middleware/Server/Tests/ListPackagesTests.lua
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.FormatPackageList	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m formats empty loaded list	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m formats empty installed list	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m maps all 5 known package types and unknown type	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m omits title suffix when title equals name	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m falls back to Unknown for nil or empty metadata	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m formats installed packages with loaded and unloaded statuses	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m sorts packages alphabetically without mutating the caller array	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m safely handles metadata containing percent signs	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.HandleListPackages	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m defaults to loaded mode and queries only loaded packages	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m handles explicit 'loaded' mode	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m handles 'all' and '--all' querying all packages and resolving status	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m bypasses query when packages override is supplied	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m reports error on invalid mode without querying	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m reports error on extra console arguments without querying	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.InitPackageTypeNames	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m warns when enum table is nil or empty	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m populates dynamically from custom enum table and ignores negative/non-numeric values	
+2026-10-10 16:08:03  SCRIPT  [collider] Running test file: middleware/Server/Tests/RequestTests.lua
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware request validation	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m accepts unsigned WebUI instance IDs	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m rejects command injection and malformed hex	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m rejects unbounded expression and unknown action	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware build reply cohorts	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m cannot substitute another player or duplicate a reply	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m a successful player cannot mask another player's mismatch	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m rejects malformed player cohorts and hash-bearing client challenges	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware readiness bounds	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m throttles repeated Hello challenges	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m deduplicates Ready and rejects stale sessions	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware build verification validation	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m requires bounded canonical package names and content hashes	
+2026-10-10 16:08:03  SCRIPT  [collider] Running test file: middleware/Server/Tests/ReturnValuesTests.lua
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.FormatReturnValues	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m stringifies a single scalar as before	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m formats a single table value via FormatDumpSpecial	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m serializes multiple return values as a list	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m preserves nil holes in multi-value returns (table.pack)	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m reports OK when nothing is returned	
+2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.FormatPlayerList	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m lists IDs and names sorted numerically	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m handles an empty list	
+2026-10-10 16:08:03  SCRIPT  [collider] Running test file: middleware/Server/Tests/SharedIndexTests.lua
+2026-10-10 16:08:03  SCRIPT  [collider] DumpTableSpecial	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m returns the tostring form for nil and primitives	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m keeps nested table keys at depth	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m handles circular references without infinite recursion	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m exposes metatable fields under __metatable	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m dumps every metatable key without spurious entries	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m traverses fake Nanos entity getters	
+2026-10-10 16:08:03  SCRIPT  [collider] FormatDumpSpecial	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m dumps a table via NanosTable.Dump containing its keys	
+2026-10-10 16:08:03  SCRIPT  [collider] 	[32mPASS[0m stringifies a primitive	
+2026-10-10 16:08:03  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-10_16-08-03_middleware-1791641283-1.json
+2026-10-10 16:08:03  SCRIPT  [collider] === Collider Testing Session Finished: middleware ===
+2026-10-10 16:08:03  SCRIPT  [collider] Summary: 99 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 82/0/0 - Client 1: 17/0/0)
+2026-10-10 16:08:03  SCRIPT  [collider] PTEST_SESSION_FINISH id=middleware-1791641283-1 selector=middleware outcome=complete
+2026-10-10 16:08:03  S_WARN  [clogs-bridge] 2026-10-10 16:08:03  Warning  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03 WARNING  Calling a deprecated member function 'Package_S.GetName()' in compatibility mode '1.48'. Please update this method to the latest version and update the Compatibility Version of your Package to at least '1.49' otherwise it may stop working in future updates. See 'https://docs.nanos-world.com/docs/next/core-concepts/packages/compatibility-versions#version-149' for more information. 
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in field 'RunSession'
+	- [3] [collider/Client/Index.lua]:286: in function <[string "collider/Client/Index.lua"]:229>
+	- [1] [clogs-bridge/Server/Index.lua]:128: in field 'PrintLog'
+	- [2] [clogs-bridge/Server/Index.lua]:161: in function <[string "clogs-bridge/Server/Index.lua"]:138>
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] Running client test file: middleware/Client/Tests/ClientCommandOutputTests.lua
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.HandleClientStats	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS prints the client stats header and WebUI count line	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.HandleClientDumpSpecial	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS dumps an expression via FormatDumpSpecial	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.HandleClientLuaRun	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS reports all three values of a multi-value result	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] Running client test file: middleware/Client/Tests/ClientErrorForwardingTests.lua
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.WithExpectedError	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS marks only explicitly reported errors as expected	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS keeps native log delivery unowned whether it arrives inside or after a scope	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS restores parent scope on nested scopes	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS keeps explicit command context independent of expected-error state	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS restores scope even if the callback throws an error	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.BuildClientErrorBatch	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS keeps every entry nonempty and visibly truncates within the aggregate budget	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS preserves exact text when the batch fits the budget	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics Client Queue and Batching	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS queues structured entries without collapsing them	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS caps buffer at max_queue and drops oldest entries on overflow	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] Running client test file: middleware/Client/Tests/ClientEvalTests.lua
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] Middleware.Diagnostics.EvalSnippet (client)	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS returns a packed single value	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS packs multiple return values	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS reports syntax errors with the Syntax Error prefix	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS reports runtime errors with the Runtime Error prefix	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] FormatDumpSpecial metatable path (client)	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] 	PASS dumps a metatable object containing __metatable	
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] Client test run finished: 17 passes, 0 errors, 0 skips.
+2026-10-10 16:08:03  SCRIPT  [clogs-bridge] 2026-10-10 16:08:03  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 16:08:03  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-10_16-08-03.json
+2026-10-10 16:08:05  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.7
+2026-10-10 16:08:07  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:09  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:11  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:13  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:15  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:17  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:19  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:21  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:21    INFO  CONSOLE: 'middleware_command 7b226964223a223036316634643761393638656232326538346637303831366566363965316466222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b22616c6c222c224d6964646c65776172652e446961676e6f73746963732e436c656172436c69656e744572726f7242756666657228295c6e6c6f63616c206669727374203d204d6964646c65776172652e446961676e6f73746963732e437265617465436c69656e744572726f72456e747279285c227265736f6c7574696f6e2d6275646765742d66697273743a5c22202e2e20737472696e672e726570285c22785c222c2031393736292c204c6f67547970652e4572726f72295c6e6c6f63616c207365636f6e64203d204d6964646c65776172652e446961676e6f73746963732e437265617465436c69656e744572726f72456e747279285c227265736f6c7574696f6e2d6275646765742d7365636f6e645c222c204c6f67547970652e536372697074696e674572726f722c205c22636f6d6d616e645c222c207b20636f6d6d616e64203d205c227265736f6c7574696f6e2d70726f62655c222c20657865637574696f6e5f6964203d205c226f776e65642d61742d636170747572655c22207d295c6e617373657274282366697273742e74657874203d3d2031393939295c6e4d6964646c65776172652e446961676e6f73746963732e5175657565436c69656e744572726f72456e747279286669727374295c6e4d6964646c65776172652e446961676e6f73746963732e5175657565436c69656e744572726f72456e747279287365636f6e64295c6e617373657274284d6964646c65776172652e446961676e6f73746963732e466c7573684572726f724275666665722829295c6e61737365727428234d6964646c65776172652e446961676e6f73746963732e476574436c69656e744572726f724275666665722829203d3d2030295c6e4d6964646c65776172652e446961676e6f73746963732e5769746845787065637465644572726f72287b73636f70655f6964203d205c227265736f6c7574696f6e2d6f776e65645c227d2c2066756e6374696f6e28295c6e202020204d6964646c65776172652e446961676e6f73746963732e5265706f72744578706563746564436c69656e744572726f72285c227265736f6c7574696f6e2d65787065637465642d6f776e65645c222c204c6f67547970652e4572726f72295c6e20202020436f6e736f6c652e4572726f72285c227265736f6c7574696f6e2d6e61746976652d756e72656c617465645c22295c6e656e64295c6e617373657274284d6964646c65776172652e446961676e6f73746963732e476574416374697665457870656374656453636f70652829203d3d206e696c295c6e72657475726e205c227265736f6c7574696f6e2d636c69656e742d70726f62652d7175657565645c22225d7d'.
+2026-10-10 16:08:21  SCRIPT  [middleware] COMMAND_BEGIN 061f4d7a968eb22e84f70816ef69e1df client_lua_run
+2026-10-10 16:08:21   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):
+  [Origin: command, Severity: ScriptingError, Seq: 20, Captured: 1791641301298 ms (client), Sent: 1791641301298 ms (client), Received: 1791641301311 ms (server)]
+  [Context: command=client_lua_run, execution_id=061f4d7a968eb22e84f70816ef69e1df]
+Runtime Error: [string "client_lua"]:4: assertion failed!
+stack traceback:
+	[C]: in function 'assert'
+	[string "client_lua"]:4: in upvalue 'chunk'
+	[string "middleware/Shared/Diagnostics.lua"]:718: in function <[string "middleware/Shared/Diagnostics.lua"]:717>
+	[C]: in function 'xpcall'
+	[string "middleware/Shared/Diagnostics.lua"]:717: in field 'EvalSnippet'
+	[string "middleware/Client/Commands.lua"]:10: in function <[string "middleware/Client/Commands.lua"]:5>
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:439: in function <[string "middleware/Server/Diagnostics.lua"]:419>
+2026-10-10 16:08:21  SCRIPT  [middleware] ClientLuaResult 061f4d7a968eb22e84f70816ef69e1df player=1 ok=false {"output":"Runtime Error: [string \"client_lua\"]:4: assertion failed!\nstack traceback:\n\t[C]: in function 'assert'\n\t[string \"client_lua\"]:4: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:718: in function <[string \"middleware/Shared/Diagnostics.lua\"]:717>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:717: in field 'EvalSnippet'\n\t[string \"middleware/Client/Commands.lua\"]:10: in function <[string \"middleware/Client/Commands.lua\"]:5>"}
+2026-10-10 16:08:21  SCRIPT  [middleware] COMMAND_END 061f4d7a968eb22e84f70816ef69e1df {"clients":[{"code":"LUA_RUNTIME_ERROR","ok":false,"output":"Runtime Error: [string \"client_lua\"]:4: assertion failed!\nstack traceback:\n\t[C]: in function 'assert'\n\t[string \"client_lua\"]:4: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:718: in function <[string \"middleware/Shared/Diagnostics.lua\"]:717>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:717: in field 'EvalSnippet'\n\t[string \"middleware/Client/Commands.lua\"]:10: in function <[string \"middleware/Client/Commands.lua\"]:5>","player":1}],"code":"LUA_RUNTIME_ERROR","command":"client_lua_run","error":"Runtime Error: [string \"client_lua\"]:4: assertion failed!\nstack traceback:\n\t[C]: in function 'assert'\n\t[string \"client_lua\"]:4: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:718: in function <[string \"middleware/Shared/Diagnostics.lua\"]:717>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:717: in field 'EvalSnippet'\n\t[string \"middleware/Client/Commands.lua\"]:10: in function <[string \"middleware/Client/Commands.lua\"]:5>","id":"061f4d7a968eb22e84f70816ef69e1df","ok":false,"output":"","status":"failed","truncated":false}
+2026-10-10 16:08:23  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:25  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:27  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:29  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:30    INFO  CONSOLE: 'middleware_command 7b226964223a226561373830653463363836613638333437396663326264313465346265626565222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b22616c6c222c224d6964646c65776172652e446961676e6f73746963732e436c656172436c69656e744572726f7242756666657228295c6e6c6f63616c206669727374203d204d6964646c65776172652e446961676e6f73746963732e437265617465436c69656e744572726f72456e747279285c227265736f6c7574696f6e2d6275646765742d66697273743a5c22202e2e20737472696e672e726570285c22785c222c2032303030202d20235c227265736f6c7574696f6e2d6275646765742d66697273743a5c22292c204c6f67547970652e4572726f72295c6e6c6f63616c207365636f6e64203d204d6964646c65776172652e446961676e6f73746963732e437265617465436c69656e744572726f72456e747279285c227265736f6c7574696f6e2d6275646765742d7365636f6e645c222c204c6f67547970652e536372697074696e674572726f722c205c22636f6d6d616e645c222c207b20636f6d6d616e64203d205c227265736f6c7574696f6e2d70726f62655c222c20657865637574696f6e5f6964203d205c226f776e65642d61742d636170747572655c22207d295c6e617373657274282366697273742e74657874203d3d2032303030295c6e4d6964646c65776172652e446961676e6f73746963732e5175657565436c69656e744572726f72456e747279286669727374295c6e4d6964646c65776172652e446961676e6f73746963732e5175657565436c69656e744572726f72456e747279287365636f6e64295c6e617373657274284d6964646c65776172652e446961676e6f73746963732e466c7573684572726f724275666665722829295c6e61737365727428234d6964646c65776172652e446961676e6f73746963732e476574436c69656e744572726f724275666665722829203d3d2030295c6e4d6964646c65776172652e446961676e6f73746963732e5769746845787065637465644572726f72287b73636f70655f6964203d205c227265736f6c7574696f6e2d6f776e65645c227d2c2066756e6374696f6e28295c6e202020204d6964646c65776172652e446961676e6f73746963732e5265706f72744578706563746564436c69656e744572726f72285c227265736f6c7574696f6e2d65787065637465642d6f776e65645c222c204c6f67547970652e4572726f72295c6e20202020436f6e736f6c652e4572726f72285c227265736f6c7574696f6e2d6e61746976652d756e72656c617465645c22295c6e656e64295c6e617373657274284d6964646c65776172652e446961676e6f73746963732e476574416374697665457870656374656453636f70652829203d3d206e696c295c6e72657475726e205c227265736f6c7574696f6e2d636c69656e742d70726f62652d7175657565645c22225d7d'.
+2026-10-10 16:08:30  SCRIPT  [middleware] COMMAND_BEGIN ea780e4c686a683479fc2bd14e4bebee client_lua_run
+2026-10-10 16:08:30   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):
+  [Origin: runtime, Severity: Error, Seq: 21, Captured: 1791641310199 ms (client), Sent: 1791641310199 ms (client), Received: 1791641310211 ms (server)]
+  [Context: unknown]
+resolution-budget-first:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx [truncated]
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:439: in function <[string "middleware/Server/Diagnostics.lua"]:419>
+2026-10-10 16:08:30   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):
+  [Origin: command, Severity: ScriptingError, Seq: 22, Captured: 1791641310199 ms (client), Sent: 1791641310199 ms (client), Received: 1791641310211 ms (server)]
+  [Context: command=resolution-probe, execution_id=owned-at-capture]
+resolution-budget-second
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:439: in function <[string "middleware/Server/Diagnostics.lua"]:419>
+2026-10-10 16:08:30  SCRIPT  [middleware] ClientLuaResult ea780e4c686a683479fc2bd14e4bebee player=1 ok=true {"output":"resolution-client-probe-queued"}
+2026-10-10 16:08:30  SCRIPT  [middleware] COMMAND_END ea780e4c686a683479fc2bd14e4bebee {"clients":[{"ok":true,"output":"resolution-client-probe-queued","player":1}],"command":"client_lua_run","id":"ea780e4c686a683479fc2bd14e4bebee","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-10 16:08:30   S_ERR  [clogs-bridge] 2026-10-10 16:08:30  ScriptingError  [Voltaism 1 76561197972837186] 2026-10-10 16:08:30   S_ERR  [middleware] resolution-native-unrelated
+	- [1] [client_lua]:11: in function <[string "client_lua"]:9>
+	- [2] [middleware/Shared/Diagnostics.lua]:262: in field 'WithExpectedError'
+	- [3] [client_lua]:9: in upvalue 'chunk'
+	- [4] [middleware/Shared/Diagnostics.lua]:718: in function <[string "middleware/Shared/Diagnostics.lua"]:717>
+	- [5] [middleware/Shared/Diagnostics.lua]:717: in field 'EvalSnippet'
+	- [6] [middleware/Client/Commands.lua]:10: in function <[string "middleware/Client/Commands.lua"]:5>
+	- [1] [clogs-bridge/Server/Index.lua]:126: in field 'PrintLog'
+	- [2] [clogs-bridge/Server/Index.lua]:161: in function <[string "clogs-bridge/Server/Index.lua"]:138>
+2026-10-10 16:08:31  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:33  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.7
+2026-10-10 16:08:35  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.7
+2026-10-10 16:08:35  SCRIPT  [middleware] Expected client diagnostic from Voltaism (ID: 1):
+  [Origin: test, Severity: Error, Seq: 23, Captured: 1791641310199 ms (client), Sent: 1791641315216 ms (client), Received: 1791641315244 ms (server)]
+  [Context: scope_id=resolution-owned]
+resolution-expected-owned
+2026-10-10 16:08:35   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):
+  [Origin: runtime, Severity: ScriptingError, Seq: 24, Captured: 1791641310200 ms (client), Sent: 1791641315216 ms (client), Received: 1791641315244 ms (server)]
+  [Context: unknown]
+2026-10-10 16:08:30   S_ERR  [middleware] resolution-native-unrelated
+	- [1] [client_lua]:11: in function <[string "client_lua"]:9>
+	- [2] [middleware/Shared/Diagnostics.lua]:262: in field 'WithExpectedError'
+	- [3] [client_lua]:9: in upvalue 'chunk'
+	- [4] [middleware/Shared/Diagnostics.lua]:718: in function <[string "middleware/Shared/Diagnostics.lua"]:717>
+	- [5] [middleware/Shared/Diagnostics.lua]:717: in field 'EvalSnippet'
+	- [6] [middleware/Client/Commands.lua]:10: in function <[string "middleware/Client/Commands.lua"]:5>
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:439: in function <[string "middleware/Server/Diagnostics.lua"]:419>
+2026-10-10 16:08:37  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.7
+2026-10-10 16:08:37    INFO  CONSOLE: 'middleware_command 7b226964223a223661386237336633386231636134373061633064363066363761653731663332222c22636f6d6d616e64223a226c75615f72756e222c2261726773223a5b226c6f63616c2078203d203d225d7d'.
+2026-10-10 16:08:37  SCRIPT  [middleware] COMMAND_BEGIN 6a8b73f38b1ca470ac0d60f67ae71f32 lua_run
+2026-10-10 16:08:37  SCRIPT  [middleware] [lua_run] Executing: local x = =
+2026-10-10 16:08:37   S_ERR  [middleware] [lua_run] Failed: Syntax Error: [string "lua_run"]:1: unexpected symbol near '='
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:46: in local 'handler'
+	- [4] [middleware/Shared/Commands.lua]:130: in function <[string "middleware/Shared/Commands.lua"]:120>
+	- [5] [middleware/Shared/Commands.lua]:132: in field 'RunCommand'
+	- [6] [middleware/Server/Commands.lua]:40: in function <[string "middleware/Server/Commands.lua"]:21>
+2026-10-10 16:08:37  SCRIPT  [middleware] COMMAND_END 6a8b73f38b1ca470ac0d60f67ae71f32 {"code":"LUA_COMPILE_ERROR","command":"lua_run","error":"[lua_run] Failed: Syntax Error: [string \"lua_run\"]:1: unexpected symbol near '='","id":"6a8b73f38b1ca470ac0d60f67ae71f32","ok":false,"output":"[lua_run] Executing: local x = =\n[lua_run] Failed: Syntax Error: [string \"lua_run\"]:1: unexpected symbol near '='","status":"failed","truncated":false}
+2026-10-10 16:08:39  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.7
+2026-10-10 16:08:41  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.7
+2026-10-10 16:08:42    INFO  CONSOLE: 'middleware_command 7b226964223a223765376535303863393936666338326534633331633563633232356337303066222c22636f6d6d616e64223a226c75615f72756e222c2261726773223a5b226572726f72285c227265736f6c7574696f6e2d7365727665722d72756e74696d655c2229225d7d'.
+2026-10-10 16:08:42  SCRIPT  [middleware] COMMAND_BEGIN 7e7e508c996fc82e4c31c5cc225c700f lua_run
+2026-10-10 16:08:42  SCRIPT  [middleware] [lua_run] Executing: error("resolution-server-runtime")
+2026-10-10 16:08:42   S_ERR  [middleware] [lua_run] Failed: Runtime Error: [string "lua_run"]:1: resolution-server-runtime
+stack traceback:
+	[C]: in function 'error'
+	[string "lua_run"]:1: in upvalue 'chunk'
+	[string "middleware/Shared/Diagnostics.lua"]:718: in function <[string "middleware/Shared/Diagnostics.lua"]:717>
+	[C]: in function 'xpcall'
+	[string "middleware/Shared/Diagnostics.lua"]:717: in field 'EvalSnippet'
+	[string "middleware/Server/Diagnostics.lua"]:9: in upvalue 'EvalLuaSnippet'
+	[string "middleware/Server/Diagnostics.lua"]:38: in local 'handler'
+	[string "middleware/Shared/Commands.lua"]:130: in function <[string "middleware/Shared/Commands.lua"]:120>
+	[C]: in function 'xpcall'
+	[string "middleware/Shared/Commands.lua"]:132: in field 'RunCommand'
+	[string "middleware/Server/Commands.lua"]:40: in function <[string "middleware/Server/Commands.lua"]:21>
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:46: in local 'handler'
+	- [4] [middleware/Shared/Commands.lua]:130: in function <[string "middleware/Shared/Commands.lua"]:120>
+	- [5] [middleware/Shared/Commands.lua]:132: in field 'RunCommand'
+	- [6] [middleware/Server/Commands.lua]:40: in function <[string "middleware/Server/Commands.lua"]:21>
+2026-10-10 16:08:42  SCRIPT  [middleware] COMMAND_END 7e7e508c996fc82e4c31c5cc225c700f {"code":"LUA_RUNTIME_ERROR","command":"lua_run","error":"[lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: resolution-server-runtime\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:718: in function <[string \"middleware/Shared/Diagnostics.lua\"]:717>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:717: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t[string \"middleware/Server/Commands.lua\"]:40: in function <[string \"middleware/Server/Commands.lua\"]:21>","id":"7e7e508c996fc82e4c31c5cc225c700f","ok":false,"output":"[lua_run] Executing: error(\"resolution-server-runtime\")\n[lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: resolution-server-runtime\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:718: in function <[string \"middleware/Shared/Diagnostics.lua\"]:717>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:717: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t[string \"middleware/Server/Commands.lua\"]:40: in function <[string \"middleware/Server/Commands.lua\"]:21>","status":"failed","truncated":false}
+2026-10-10 16:08:43  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.7
+2026-10-10 16:08:45  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.7
+2026-10-10 16:08:46    INFO  CONSOLE: 'middleware_command 7b226964223a226132346563613166333739363261386165653131626364626464316466313839222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b22616c6c222c226c6f63616c2078203d203d225d7d'.
+2026-10-10 16:08:46  SCRIPT  [middleware] COMMAND_BEGIN a24eca1f37962a8aee11bcdbdd1df189 client_lua_run
+2026-10-10 16:08:46   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):
+  [Origin: command, Severity: ScriptingError, Seq: 25, Captured: 1791641326884 ms (client), Sent: 1791641326884 ms (client), Received: 1791641326911 ms (server)]
+  [Context: command=client_lua_run, execution_id=a24eca1f37962a8aee11bcdbdd1df189]
+Syntax Error: [string "client_lua"]:1: unexpected symbol near '='
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:439: in function <[string "middleware/Server/Diagnostics.lua"]:419>
+2026-10-10 16:08:46  SCRIPT  [middleware] ClientLuaResult a24eca1f37962a8aee11bcdbdd1df189 player=1 ok=false {"output":"Syntax Error: [string \"client_lua\"]:1: unexpected symbol near '='"}
+2026-10-10 16:08:46  SCRIPT  [middleware] COMMAND_END a24eca1f37962a8aee11bcdbdd1df189 {"clients":[{"code":"LUA_COMPILE_ERROR","ok":false,"output":"Syntax Error: [string \"client_lua\"]:1: unexpected symbol near '='","player":1}],"code":"LUA_COMPILE_ERROR","command":"client_lua_run","error":"Syntax Error: [string \"client_lua\"]:1: unexpected symbol near '='","id":"a24eca1f37962a8aee11bcdbdd1df189","ok":false,"output":"","status":"failed","truncated":false}
+2026-10-10 16:08:47  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.7
+2026-10-10 16:08:49  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.7
+2026-10-10 16:08:51    INFO  CONSOLE: 'middleware_command 7b226964223a226231363334386338306137633034656434653831363261626365333738313738222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b22616c6c222c226572726f72285c227265736f6c7574696f6e2d636c69656e742d72756e74696d655c2229225d7d'.
+2026-10-10 16:08:51  SCRIPT  [middleware] COMMAND_BEGIN b16348c80a7c04ed4e8162abce378178 client_lua_run
+2026-10-10 16:08:51  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:51  SCRIPT  [middleware] ClientLuaResult b16348c80a7c04ed4e8162abce378178 player=1 ok=false {"output":"Runtime Error: [string \"client_lua\"]:1: resolution-client-runtime\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"client_lua\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:718: in function <[string \"middleware/Shared/Diagnostics.lua\"]:717>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:717: in field 'EvalSnippet'\n\t[string \"middleware/Client/Commands.lua\"]:10: in function <[string \"middleware/Client/Commands.lua\"]:5>"}
+2026-10-10 16:08:51  SCRIPT  [middleware] COMMAND_END b16348c80a7c04ed4e8162abce378178 {"clients":[{"code":"LUA_RUNTIME_ERROR","ok":false,"output":"Runtime Error: [string \"client_lua\"]:1: resolution-client-runtime\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"client_lua\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:718: in function <[string \"middleware/Shared/Diagnostics.lua\"]:717>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:717: in field 'EvalSnippet'\n\t[string \"middleware/Client/Commands.lua\"]:10: in function <[string \"middleware/Client/Commands.lua\"]:5>","player":1}],"code":"LUA_RUNTIME_ERROR","command":"client_lua_run","error":"Runtime Error: [string \"client_lua\"]:1: resolution-client-runtime\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"client_lua\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:718: in function <[string \"middleware/Shared/Diagnostics.lua\"]:717>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:717: in field 'EvalSnippet'\n\t[string \"middleware/Client/Commands.lua\"]:10: in function <[string \"middleware/Client/Commands.lua\"]:5>","id":"b16348c80a7c04ed4e8162abce378178","ok":false,"output":"","status":"failed","truncated":false}
+2026-10-10 16:08:51   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):
+  [Origin: command, Severity: ScriptingError, Seq: 26, Captured: 1791641331120 ms (client), Sent: 1791641331886 ms (client), Received: 1791641331911 ms (server)]
+  [Context: command=client_lua_run, execution_id=b16348c80a7c04ed4e8162abce378178]
+Runtime Error: [string "client_lua"]:1: resolution-client-runtime
+stack traceback:
+	[C]: in function 'error'
+	[string "client_lua"]:1: in upvalue 'chunk'
+	[string "middleware/Shared/Diagnostics.lua"]:718: in function <[string "middleware/Shared/Diagnostics.lua"]:717>
+	[C]: in function 'xpcall'
+	[string "middleware/Shared/Diagnostics.lua"]:717: in field 'EvalSnippet'
+	[string "middleware/Client/Commands.lua"]:10: in function <[string "middleware/Client/Commands.lua"]:5>
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:439: in function <[string "middleware/Server/Diagnostics.lua"]:419>
+2026-10-10 16:08:53  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:55  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:57  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:08:58    INFO  CONSOLE: 'middleware_command 7b226964223a223239643232323265373266396136363562366561366332343366623433383232222c22636f6d6d616e64223a226c75615f72756e222c2261726773223a5b22617373657274285061636b6167652e4c6f616446696c65285c225368617265642f436f6c6c696465722e6c75615c222928292e436c69656e745465737454696d656f7574203d3d203330303030293b20617373657274285061636b6167652e52657175697265285c225368617265642f436f6c6c696465722e6c75615c22292e436c69656e745465737454696d656f7574203d3d203330303030293b2072657475726e205c227265736f6c7574696f6e2d7365727665722d6c617465722d737563636573735c22225d7d'.
+2026-10-10 16:08:58  SCRIPT  [middleware] COMMAND_BEGIN 29d2222e72f9a665b6ea6c243fb43822 lua_run
+2026-10-10 16:08:58  SCRIPT  [middleware] [lua_run] Executing: assert(Package.LoadFile("Shared/Collider.lua")().ClientTestTimeout == 30000); assert(Package.Require("Shared/Collider.lua").ClientTestTimeout == 30000); return "resolution-server-later-success"
+2026-10-10 16:08:58   S_ERR  [middleware] [lua_run] Failed: Runtime Error: [string "INTERNAL - Package Lua Implementation"]:15: Error on calling method 'Package_S:Require()'. File 'Shared/Collider.lua' not found! Tried:
+		'Packages/Shared/Collider.lua',
+		'Packages/Server/Shared/Collider.lua',
+		'Packages/Shared/Shared/Collider.lua'
+stack traceback:
+	[C]: in method 'Require'
+	[string "INTERNAL - Package Lua Implementation"]:15: in function <[string "INTERNAL - Package Lua Implementation"]:15>
+	(...tail calls...)
+	[string "lua_run"]:1: in upvalue 'chunk'
+	[string "middleware/Shared/Diagnostics.lua"]:718: in function <[string "middleware/Shared/Diagnostics.lua"]:717>
+	[C]: in function 'xpcall'
+	[string "middleware/Shared/Diagnostics.lua"]:717: in field 'EvalSnippet'
+	[string "middleware/Server/Diagnostics.lua"]:9: in upvalue 'EvalLuaSnippet'
+	[string "middleware/Server/Diagnostics.lua"]:38: in local 'handler'
+	[string "middleware/Shared/Commands.lua"]:130: in function <[string "middleware/Shared/Commands.lua"]:120>
+	[C]: in function 'xpcall'
+	[string "middleware/Shared/Commands.lua"]:132: in field 'RunCommand'
+	[string "middleware/Server/Commands.lua"]:40: in function <[string "middleware/Server/Commands.lua"]:21>
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:46: in local 'handler'
+	- [4] [middleware/Shared/Commands.lua]:130: in function <[string "middleware/Shared/Commands.lua"]:120>
+	- [5] [middleware/Shared/Commands.lua]:132: in field 'RunCommand'
+	- [6] [middleware/Server/Commands.lua]:40: in function <[string "middleware/Server/Commands.lua"]:21>
+2026-10-10 16:08:58  SCRIPT  [middleware] COMMAND_END 29d2222e72f9a665b6ea6c243fb43822 {"code":"LUA_RUNTIME_ERROR","command":"lua_run","error":"[lua_run] Failed: Runtime Error: [string \"INTERNAL - Package Lua Implementation\"]:15: Error on calling method 'Package_S:Require()'. File 'Shared/Collider.lua' not found! Tried:\n\t\t'Packages/Shared/Collider.lua',\n\t\t'Packages/Server/Shared/Collider.lua',\n\t\t'Packages/Shared/Shared/Collider.lua'\nstack traceback:\n\t[C]: in method 'Require'\n\t[string \"INTERNAL - Package Lua Implementation\"]:15: in function <[string \"INTERNAL - Package Lua Implementation\"]:15>\n\t(...tail calls...)\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:718: in function <[string \"middleware/Shared/Diagnostics.lua\"]:717>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:717: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"","id":"29d2222e72f9a665b6ea6c243fb43822","ok":false,"output":"[lua_run] Executing: assert(Package.LoadFile(\"Shared/Collider.lua\")().ClientTestTimeout == 30000); assert(Package.Require(\"Shared/Collider.lua\").ClientTestTimeout == 30000); return \"resolution-server-later-success\"\n[lua_run] Failed: Runtime Error: [string \"INTERNAL - Package Lua Implementation\"]:15: Error on calling method 'Package_S:Require()'. File 'Shared/Collider.lua' not found! Tried:\n\t\t'Packages/Shared/Collider.lua',\n\t\t'Packages/Server/Shared/Collider.lua',\n\t\t'Packages/Shared/Shared/Collider.lua'\nstack traceback:\n\t[C]: in method 'Require'\n\t[string \"INTERNAL - Package Lua Implementation\"]:15: in function <[string \"INTERNAL - Package Lua Implementation\"]:15>\n\t(...tail calls...)\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:718: in function <[string \"middleware/Shared/Diagnostics.lua\"]:717>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:717: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t[string \"middleware/Server/Commands.lua\"]:40: in function <[string \"middleware/Server/Commands.lua\"]:21>","status":"failed","truncated":false}
+2026-10-10 16:08:59  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:01  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:03  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:05  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:07  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:08    INFO  CONSOLE: 'middleware_command 7b226964223a226334663433343836663532383435386661326232383037613231623834383364222c22636f6d6d616e64223a226c75615f72756e222c2261726773223a5b22617373657274285061636b6167652e4c6f616446696c65285c226d6964646c65776172652f5368617265642f436f6c6c696465722e6c75615c222928292e436c69656e745465737454696d656f7574203d3d203330303030293b20617373657274285061636b6167652e52657175697265285c226d6964646c65776172652f5368617265642f436f6c6c696465722e6c75615c22292e436c69656e745465737454696d656f7574203d3d203330303030293b2072657475726e205c227265736f6c7574696f6e2d7365727665722d6c617465722d737563636573735c22225d7d'.
+2026-10-10 16:09:08  SCRIPT  [middleware] COMMAND_BEGIN c4f43486f528458fa2b2807a21b8483d lua_run
+2026-10-10 16:09:08  SCRIPT  [middleware] [lua_run] Executing: assert(Package.LoadFile("middleware/Shared/Collider.lua")().ClientTestTimeout == 30000); assert(Package.Require("middleware/Shared/Collider.lua").ClientTestTimeout == 30000); return "resolution-server-later-success"
+2026-10-10 16:09:08  SCRIPT  [middleware] [lua_run] Result: resolution-server-later-success
+2026-10-10 16:09:08  SCRIPT  [middleware] COMMAND_END c4f43486f528458fa2b2807a21b8483d {"command":"lua_run","id":"c4f43486f528458fa2b2807a21b8483d","ok":true,"output":"[lua_run] Executing: assert(Package.LoadFile(\"middleware/Shared/Collider.lua\")().ClientTestTimeout == 30000); assert(Package.Require(\"middleware/Shared/Collider.lua\").ClientTestTimeout == 30000); return \"resolution-server-later-success\"\n[lua_run] Result: resolution-server-later-success","status":"completed","truncated":false}
+2026-10-10 16:09:09  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:11  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:13  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:15  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:15    INFO  CONSOLE: 'middleware_command 7b226964223a223062643233326165633161663134343834646530663863376263313235383864222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b22616c6c222c22617373657274285061636b6167652e4c6f616446696c65285c226d6964646c65776172652f5368617265642f436f6c6c696465722e6c75615c222928292e436c69656e745465737454696d656f7574203d3d203330303030293b20617373657274285061636b6167652e52657175697265285c226d6964646c65776172652f5368617265642f436f6c6c696465722e6c75615c22292e436c69656e745465737454696d656f7574203d3d203330303030293b204576656e74732e43616c6c52656d6f7465285c224167656e74546f6f6c733a436c69656e744c6f61644572726f725c222c2052656c696162696c6974792e52656c6961626c652c205c227265736f6c7574696f6e2d6f726967696e616c2d6c65676163792d726f7574655c22293b2072657475726e205c227265736f6c7574696f6e2d636c69656e742d6c617465722d737563636573735c22225d7d'.
+2026-10-10 16:09:15  SCRIPT  [middleware] COMMAND_BEGIN 0bd232aec1af14484de0f8c7bc12588d client_lua_run
+2026-10-10 16:09:15   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):
+  [Origin: unknown, Severity: unknown, Captured: unknown (client), Sent: unknown (client), Received: 1791641355944 ms (server)]
+  [Context: unknown]
+resolution-original-legacy-route
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:459: in function <[string "middleware/Server/Diagnostics.lua"]:449>
+2026-10-10 16:09:15  SCRIPT  [middleware] ClientLuaResult 0bd232aec1af14484de0f8c7bc12588d player=1 ok=true {"output":"resolution-client-later-success"}
+2026-10-10 16:09:15  SCRIPT  [middleware] COMMAND_END 0bd232aec1af14484de0f8c7bc12588d {"clients":[{"ok":true,"output":"resolution-client-later-success","player":1}],"command":"client_lua_run","id":"0bd232aec1af14484de0f8c7bc12588d","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-10 16:09:17  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:19  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:21  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:23  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:24    INFO  CONSOLE: 'package unload clogs-bridge'.
+2026-10-10 16:09:24    INFO  Package 'clogs-bridge' unloaded.
+2026-10-10 16:09:25  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:27  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:29  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:29    INFO  CONSOLE: 'middleware_command 7b226964223a223163366164313435346437343737306532333534626364666165313934386463222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b22616c6c222c22436f6e736f6c652e4572726f72285c227265736f6c7574696f6e2d6e61746976652d776974686f75742d6272696467655c22293b2072657475726e205c227265736f6c7574696f6e2d616273656e742d7175657565645c22225d7d'.
+2026-10-10 16:09:29  SCRIPT  [middleware] COMMAND_BEGIN 1c6ad1454d74770e2354bcdfae1948dc client_lua_run
+2026-10-10 16:09:29  SCRIPT  [middleware] ClientLuaResult 1c6ad1454d74770e2354bcdfae1948dc player=1 ok=true {"output":"resolution-absent-queued"}
+2026-10-10 16:09:29  SCRIPT  [middleware] COMMAND_END 1c6ad1454d74770e2354bcdfae1948dc {"clients":[{"ok":true,"output":"resolution-absent-queued","player":1}],"command":"client_lua_run","id":"1c6ad1454d74770e2354bcdfae1948dc","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-10 16:09:29   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):
+  [Origin: runtime, Severity: ScriptingError, Seq: 27, Captured: 1791641369493 ms (client), Sent: 1791641369493 ms (client), Received: 1791641369544 ms (server)]
+  [Context: unknown]
+2026-10-10 16:09:29   S_ERR  [middleware] resolution-native-without-bridge
+	- [1] [client_lua]:1: in upvalue 'chunk'
+	- [2] [middleware/Shared/Diagnostics.lua]:718: in function <[string "middleware/Shared/Diagnostics.lua"]:717>
+	- [3] [middleware/Shared/Diagnostics.lua]:717: in field 'EvalSnippet'
+	- [4] [middleware/Client/Commands.lua]:10: in function <[string "middleware/Client/Commands.lua"]:5>
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:439: in function <[string "middleware/Server/Diagnostics.lua"]:419>
+2026-10-10 16:09:31  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:33  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:35  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:37  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:39  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:40    INFO  CONSOLE: 'package reload all'.
+2026-10-10 16:09:40    INFO  Package 'api-lib' unloaded.
+2026-10-10 16:09:40    INFO  Package 'middleware' unloaded.
+2026-10-10 16:09:40    INFO  Package 'collider' unloaded.
+2026-10-10 16:09:40    INFO  Package 'collider-external' unloaded.
+2026-10-10 16:09:40    INFO  Package 'events' unloaded.
+2026-10-10 16:09:40    INFO  Package 'passage-0' unloaded.
+2026-10-10 16:09:40    INFO  Package 'events-fixture-native' unloaded.
+2026-10-10 16:09:40  SCRIPT  [events-fixture-alpha] EVENTS_OWNER_UNLOAD package=events-fixture-alpha removed=0 failures=0 unloading=true
+2026-10-10 16:09:40    INFO  Package 'events-fixture-alpha' unloaded.
+2026-10-10 16:09:40  SCRIPT  [events-fixture-beta] EVENTS_OWNER_UNLOAD package=events-fixture-beta removed=0 failures=0 unloading=true
+2026-10-10 16:09:40    INFO  Package 'events-fixture-beta' unloaded.
+2026-10-10 16:09:40    INFO  Package 'vnetworking' unloaded.
+2026-10-10 16:09:40    INFO  Package 'vnetworking-benchmark' unloaded.
+2026-10-10 16:09:40    INFO  Package 'vclass' unloaded.
+2026-10-10 16:09:40    INFO  Package 'vclass-fixture-alpha' unloaded.
+2026-10-10 16:09:40    INFO  Package 'vclass-fixture-beta' unloaded.
+2026-10-10 16:09:40    INFO  Package 'vperms' unloaded.
+2026-10-10 16:09:40    INFO  Package 'default-blank-map' unloaded.
+2026-10-10 16:09:40    INFO  Loading Package 'api-lib' (0.1.1)...
+2026-10-10 16:09:40    INFO  Package 'api-lib' (0.1.1) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'middleware' (0.1.0)...
+2026-10-10 16:09:40  SCRIPT  [middleware] Readiness reset
+2026-10-10 16:09:40    INFO  Package 'middleware' (0.1.0) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'collider' (0.1.0)...
+2026-10-10 16:09:40    INFO  Package 'collider' (0.1.0) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'collider-external' (0.1.0)...
+2026-10-10 16:09:40    INFO  Package 'collider-external' (0.1.0) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'events' (0.1.0)...
+2026-10-10 16:09:40    INFO  Package 'events' (0.1.0) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'passage-0' (0.1.0)...
+2026-10-10 16:09:40  SCRIPT  [passage-0] [passage-0] Server initialized.
+2026-10-10 16:09:40    INFO  Package 'passage-0' (0.1.0) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'events-fixture-native' (0.1.0)...
+2026-10-10 16:09:40    INFO  Package 'events-fixture-native' (0.1.0) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'events-fixture-alpha' (0.1.0)...
+2026-10-10 16:09:40    INFO  Package 'events-fixture-alpha' (0.1.0) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'events-fixture-beta' (0.1.0)...
+2026-10-10 16:09:40    INFO  Package 'events-fixture-beta' (0.1.0) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'vnetworking' (0.1.0-dev)...
+2026-10-10 16:09:40    INFO  Package 'vnetworking' (0.1.0-dev) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'vnetworking-benchmark' (0.1.0)...
+2026-10-10 16:09:40   S_ERR  [vnetworking-benchmark] [VNetBench] Unexpected package 'api-lib' is loaded. Unload it from Config.toml [game].packages before benchmarking.
+	- [1] [vnetworking-benchmark/Server/Validation.lua]:20: in field 'CheckLoadedPackages'
+	- [2] [vnetworking-benchmark/Server/Index.lua]:13: in main chunk
+2026-10-10 16:09:40  S_WARN  [vnetworking-benchmark] [VNetBench] Package environment warning: extra packages loaded.
+	- [1] [vnetworking-benchmark/Server/Index.lua]:14: in main chunk
+2026-10-10 16:09:40    INFO  Package 'vnetworking-benchmark' (0.1.0) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'vclass' (0.1.0-dev)...
+2026-10-10 16:09:40    INFO  Package 'vclass' (0.1.0-dev) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'vclass-fixture-alpha' (0.1.0)...
+2026-10-10 16:09:40    INFO  Package 'vclass-fixture-alpha' (0.1.0) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'vclass-fixture-beta' (0.1.0)...
+2026-10-10 16:09:40    INFO  Package 'vclass-fixture-beta' (0.1.0) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'vperms' (0.1.0)...
+2026-10-10 16:09:40  SCRIPT  [vperms] Initialized successfully. 5 groups registered.
+2026-10-10 16:09:40    INFO  Package 'vperms' (0.1.0) loaded.
+2026-10-10 16:09:40    INFO  Loading Package 'default-blank-map' (1.0.0)...
+2026-10-10 16:09:40    INFO  Package 'default-blank-map' (1.0.0) loaded.
+2026-10-10 16:09:40 WARNING  Server Tick time extremely high! Server may be very overloaded or stuck. Tick Duration: 128.50ms (7/s). Average: 42.85ms (23/s). Configured: 33.33ms (30/s).
+2026-10-10 16:09:40  SCRIPT  [middleware] Player ready: Voltaism (ID: 1)
+2026-10-10 16:09:40  SCRIPT  [api-lib] Cache is up to date
+2026-10-10 16:09:40  SCRIPT  [api-lib] Ready
+2026-10-10 16:09:42  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.7
+2026-10-10 16:09:44  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:45    INFO  CONSOLE: 'middleware_command 7b226964223a223966663836343435633535333963333266663539326631663865393635343766222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b22616c6c222c22617373657274284d6964646c65776172652e446961676e6f73746963732e476574416374697665457870656374656453636f70652829203d3d206e696c293b2072657475726e205c227265736f6c7574696f6e2d66726573682d72656c6f61642d737563636573735c22225d7d'.
+2026-10-10 16:09:45  SCRIPT  [middleware] COMMAND_BEGIN 9ff86445c5539c32ff592f1f8e96547f client_lua_run
+2026-10-10 16:09:45  SCRIPT  [middleware] ClientLuaResult 9ff86445c5539c32ff592f1f8e96547f player=1 ok=true {"output":"resolution-fresh-reload-success"}
+2026-10-10 16:09:45  SCRIPT  [middleware] COMMAND_END 9ff86445c5539c32ff592f1f8e96547f {"clients":[{"ok":true,"output":"resolution-fresh-reload-success","player":1}],"command":"client_lua_run","id":"9ff86445c5539c32ff592f1f8e96547f","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-10 16:09:46  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:48  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:50  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:52  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:54  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:56  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:09:58  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:10:00  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:10:02  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:10:04  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:10:06  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:10:08  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:10:10  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:10:12  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:10:14  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:10:16  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:10:18  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:10:20  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 16:10:22  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=3.8
+2026-10-10 16:10:24  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=5.8
+2026-10-10 16:10:26  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=7.8
+2026-10-10 16:10:28  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=9.8
+2026-10-10 16:10:30  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=11.8
+2026-10-10 16:10:32  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=13.8
+2026-10-10 16:10:34    INFO  Player 'Voltaism' ('<REDACTED_IP>' - '748eb4e6-60fd-43b4-8415-55f94d893221' - '76561197972837186') has disconnected. Reason: 5003 (Problem Detected Locally - Connection dropped)
+2026-10-10 16:10:34  SCRIPT  [middleware] Heartbeat removed: 1
+2026-10-10 16:11:17    INFO  Closing the server with love and peace...
+2026-10-10 16:11:17    INFO  Package 'api-lib' unloaded.
+2026-10-10 16:11:17    INFO  Package 'middleware' unloaded.
+2026-10-10 16:11:17    INFO  Package 'collider' unloaded.
+2026-10-10 16:11:17    INFO  Package 'collider-external' unloaded.
+2026-10-10 16:11:17    INFO  Package 'events' unloaded.
+2026-10-10 16:11:17    INFO  Package 'passage-0' unloaded.
+2026-10-10 16:11:17    INFO  Package 'events-fixture-native' unloaded.
+2026-10-10 16:11:17  SCRIPT  [events-fixture-alpha] EVENTS_OWNER_UNLOAD package=events-fixture-alpha removed=0 failures=0 unloading=true
+2026-10-10 16:11:17    INFO  Package 'events-fixture-alpha' unloaded.
+2026-10-10 16:11:17  SCRIPT  [events-fixture-beta] EVENTS_OWNER_UNLOAD package=events-fixture-beta removed=0 failures=0 unloading=true
+2026-10-10 16:11:17    INFO  Package 'events-fixture-beta' unloaded.
+2026-10-10 16:11:17    INFO  Package 'vnetworking' unloaded.
+2026-10-10 16:11:17    INFO  Package 'vnetworking-benchmark' unloaded.
+2026-10-10 16:11:17    INFO  Package 'vclass' unloaded.
+2026-10-10 16:11:17    INFO  Package 'vclass-fixture-alpha' unloaded.
+2026-10-10 16:11:17    INFO  Package 'vclass-fixture-beta' unloaded.
+2026-10-10 16:11:17    INFO  Package 'vperms' unloaded.
+2026-10-10 16:11:17    INFO  Package 'default-blank-map' unloaded.
+2026-10-10 16:11:17    INFO  Closing connections...
+2026-10-10 16:11:18    INFO  Server was successfully closed with passion!

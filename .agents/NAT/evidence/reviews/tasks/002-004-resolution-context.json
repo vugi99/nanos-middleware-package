@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-10",
+  "middleware_commit": "5b9144d994d1831bb32073357e44c1e91f3ab15a",
+  "fix_commit": "aeac2d29e4f94afffe750ed226244341a317deb7",
+  "reviewer_independence": "Fresh session; verifier did not author fixes.",
+  "engine": "1.158.2 / Unreal 5.7.4",
+  "environment": "Offline Linux server, Windows light client through host bridge; original workspace Config.toml unchanged",
+  "server_log": ".logs/standalone/server-735807575452a4b962de09d0.log",
+  "collider_session": "middleware-1791641283-1",
+  "collider_result": "99 passes, 0 errors, 0 skips; server 82, client 17",
+  "cli_failures": [
+    {
+      "realm": "server",
+      "request_id": "6a8b73f38b1ca470ac0d60f67ae71f32",
+      "code": "LUA_COMPILE_ERROR",
+      "cli_exit_code": 1,
+      "observed_call_wall_seconds": "about 1",
+      "optional_wait": "impossible-resolution-success; timeout 10s bypassed"
+    },
+    {
+      "realm": "server",
+      "request_id": "7e7e508c996fc82e4c31c5cc225c700f",
+      "code": "LUA_RUNTIME_ERROR",
+      "cli_exit_code": 1,
+      "observed_call_wall_seconds": "about 1",
+      "optional_wait": "impossible-resolution-success; timeout 10s bypassed"
+    },
+    {
+      "realm": "client",
+      "request_id": "a24eca1f37962a8aee11bcdbdd1df189",
+      "code": "LUA_COMPILE_ERROR",
+      "cli_exit_code": 1,
+      "observed_call_wall_seconds": "about 1",
+      "optional_wait": "impossible-resolution-success; timeout 10s bypassed"
+    },
+    {
+      "realm": "client",
+      "request_id": "b16348c80a7c04ed4e8162abce378178",
+      "code": "LUA_RUNTIME_ERROR",
+      "cli_exit_code": 1,
+      "observed_call_wall_seconds": "about 1",
+      "optional_wait": "impossible-resolution-success; timeout 10s bypassed"
+    }
+  ],
+  "limits": [
+    "Native errors emitted before middleware subscribes cannot be recovered; no inferred load attribution.",
+    "Initial budget probe had a wrong length assertion before enqueueing; corrected to exactly 2000 bytes and rerun successfully.",
+    "Initial native Require probe used an unqualified path; package-qualified native LoadFile/Require then succeeded on both realms. Both attempts retained in runtime capture.",
+    "Existing historical task 005 red captures establish test-first history; independent current runtime capture establishes migrated middleware behavior."
+  ]
+}

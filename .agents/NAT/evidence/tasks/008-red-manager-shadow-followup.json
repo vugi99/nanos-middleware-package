@@ -1,0 +1,59 @@
+{
+  "cursor": {
+    "run_id": "6d265441612b6f506b86c646",
+    "inode": 392521,
+    "offset": 127972
+  },
+  "output": "2026-10-16 15:14:14    INFO  CONSOLE: 'middleware_command 7b226964223a226535353039383734313662313733353263313535336361373166616331643966222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b2272657475726e202741465445525f5245445f3030385f4127225d7d'.\n2026-10-16 15:14:14  SCRIPT  [middleware] COMMAND_BEGIN e550987416b17352c1553ca71fac1d9f client_lua_run\n2026-10-16 15:14:14  SCRIPT  [middleware] ClientLuaResult e550987416b17352c1553ca71fac1d9f player=1 ok=true {\"output\":\"AFTER_RED_008_A\"}\n2026-10-16 15:14:14  SCRIPT  [middleware] COMMAND_END e550987416b17352c1553ca71fac1d9f {\"clients\":[{\"ok\":true,\"output\":\"AFTER_RED_008_A\",\"player\":1}],\"command\":\"client_lua_run\",\"id\":\"e550987416b17352c1553ca71fac1d9f\",\"ok\":true,\"output\":\"\",\"status\":\"completed\",\"truncated\":false}\n",
+  "status": "completed",
+  "report": {
+    "clients": [
+      {
+        "ok": true,
+        "output": "AFTER_RED_008_A",
+        "player": 1
+      }
+    ],
+    "command": "client_lua_run",
+    "id": "e550987416b17352c1553ca71fac1d9f",
+    "ok": true,
+    "output": "",
+    "status": "completed",
+    "truncated": false
+  },
+  "wait": {
+    "server_started": false,
+    "steam_connected": false,
+    "server_ready": false,
+    "clients_connected": 0,
+    "clients_ready": 0,
+    "connections_total": 0,
+    "client_ready_events": 0,
+    "disconnections_total": 0,
+    "client_disconnected": false,
+    "clients_connected_current": 1,
+    "connected_players": [],
+    "ready_players": [],
+    "ready_player_ids": [],
+    "process_status": "alive",
+    "server_memory": {
+      "limit_mb": 1024,
+      "rss_bytes": 107835392,
+      "backend": "rss-watchdog",
+      "run_id": "6d265441612b6f506b86c646",
+      "unlimited": false,
+      "cgroup_bytes": null,
+      "cgroup_peak_bytes": null
+    },
+    "server_memory_failure": null,
+    "client_connection_errors": [],
+    "client_errors": [],
+    "matched_line": "2026-10-16 15:14:14  SCRIPT  [middleware] ClientLuaResult e550987416b17352c1553ca71fac1d9f player=1 ok=true {\"output\":\"AFTER_RED_008_A\"}",
+    "checkpoint": {
+      "run_id": "6d265441612b6f506b86c646",
+      "inode": 392521,
+      "offset": 127972
+    },
+    "run_id": "6d265441612b6f506b86c646"
+  }
+}

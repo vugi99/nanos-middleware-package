@@ -1,0 +1,227 @@
+{
+  "session_id": "7e29de74d27a47148c6c0d5124307f22",
+  "package": "/home/alexa/nanos/paserver/.worktrees/w4-middleware/middleware",
+  "dependencies": [
+    "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/7e29de74d27a47148c6c0d5124307f22/Packages/collider"
+  ],
+  "config": {
+    "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+    "runtime": {
+      "version": "Lua 5.4",
+      "path": [
+        "?.lua",
+        "Shared/?.lua",
+        "Client/?.lua",
+        "Server/?.lua"
+      ],
+      "special": {
+        "Package.Require": "require"
+      }
+    },
+    "workspace": {
+      "checkThirdParty": false,
+      "ignoreDir": [
+        ".git",
+        ".agents",
+        ".vscode",
+        ".nanos-lint",
+        "node_modules",
+        "dist",
+        "bin",
+        "vendor",
+        "script",
+        "meta",
+        "locale",
+        "log"
+      ],
+      "library": []
+    },
+    "files": {
+      "exclude": [
+        ".nanos-lint/**"
+      ]
+    },
+    "diagnostics": {
+      "enable": true,
+      "neededFileStatus": {
+        "unused-local": "Any",
+        "redefined-local": "Any"
+      },
+      "severity": {
+        "redefined-local": "Warning",
+        "unused-local": "Warning",
+        "unused-vararg": "Warning"
+      }
+    },
+    "nanos": {
+      "realms": {
+        "Server/**": "server",
+        "Client/**": "client",
+        "Shared/**": "shared"
+      },
+      "deps": [
+        "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/7e29de74d27a47148c6c0d5124307f22/Packages/collider"
+      ]
+    }
+  },
+  "provenance": {
+    "middleware": {
+      "path": "/home/alexa/nanos/paserver/.worktrees/w4-middleware/middleware",
+      "mode": "editable",
+      "revision": "9d9d90f851f685a9561c0c13ef1516d8d636ec03",
+      "version": "0.1.0",
+      "content": "0b7a6c612b7d5f78adff8f1760cdb3a718d04a22ab0d9c40b245bc423b22aec5"
+    },
+    "table-benchmark": {
+      "path": "/home/alexa/nanos/paserver/Packages/table-benchmark",
+      "mode": "snapshot",
+      "revision": "0117a93dd916f1e7b9c09c5496ceab20b00c5ea8",
+      "version": "1.0.0",
+      "content": "ceac0af22887dd085972863afa479de135d20edeeca7c57a22b6fa6e17fe9a2e"
+    },
+    "vconfig": {
+      "path": "/home/alexa/nanos/paserver/Packages/vconfig",
+      "mode": "snapshot",
+      "revision": "40b9babeef42f5adb53c5100a13870a852bf448e",
+      "version": "0.1.0",
+      "content": "e1520a8615555063625da87732c9b7d5e1d6f5185deae31113fabecc7804851b"
+    },
+    "vperms": {
+      "path": "/home/alexa/nanos/paserver/Packages/vperms",
+      "mode": "snapshot",
+      "revision": "cbfab0ed4eca9238656f092cb1908407eea28d03",
+      "version": "0.1.0",
+      "content": "464374dd459d3429b720c2ec651ae9dd3847cd11fe1501d2cfbcd46cb6b23a40"
+    },
+    "vnetworking": {
+      "path": "/home/alexa/nanos/paserver/Packages/vnetworking",
+      "mode": "snapshot",
+      "revision": "9da25230293c7675d29ba3314cfa3f52f5236a0a",
+      "version": "0.1.0-dev",
+      "content": "756694fd942c2feb56acff5bc9e4e775c03054308383015f6bbb7f66df30aa27"
+    },
+    "events": {
+      "path": "/home/alexa/nanos/paserver/Packages/events",
+      "mode": "snapshot",
+      "revision": "2337f731940c5d1c2b356e0e4ccd428613d74db4",
+      "version": "0.1.0",
+      "content": "ed587006a90016e8140438f70efe80e64a0c5c59fe5e5d11fada26bbf8bc199d"
+    },
+    "nclasses": {
+      "path": "/home/alexa/nanos/paserver/Packages/nclasses",
+      "mode": "snapshot",
+      "revision": "84f881abb3711d4189c216c853881f5d17bb0e24",
+      "version": "0.1.0-dev",
+      "content": "504182be40dff2190c259659614a97348423cc30a8477579753456071b4029fc"
+    },
+    "vclass-fixture-factory": {
+      "path": "/home/alexa/nanos/paserver/Packages/vclass-fixture-factory",
+      "mode": "snapshot",
+      "revision": "a73b21349eaa6e40387de8eb220816aa044545b3",
+      "version": "0.1.0",
+      "content": "d16420816f06dac61697c82097003f26edcd7d07b9aea185c786c36b38ced90f"
+    },
+    "vclass": {
+      "path": "/home/alexa/nanos/paserver/Packages/vclass",
+      "mode": "snapshot",
+      "revision": "ef2ae05d3681e71ab2fc215507970ab54132a8ad",
+      "version": "0.1.0-dev",
+      "content": "c7194bb15a8eca5f46ac8fc26db1e75cc4e1400b1309e3641e0b23520d683180"
+    },
+    "vclass-fixture-beta": {
+      "path": "/home/alexa/nanos/paserver/Packages/vclass-fixture-beta",
+      "mode": "snapshot",
+      "revision": "81a7dbe5c215a10ecb3a24906232e95e0ade7a16",
+      "version": "0.1.0",
+      "content": "0258600616b7a8f0c8fd0a1d0ae1555bc4ea6058ae132d172d8ff21eb9589fea"
+    },
+    "vclass-fixture-alpha": {
+      "path": "/home/alexa/nanos/paserver/Packages/vclass-fixture-alpha",
+      "mode": "snapshot",
+      "revision": "421a1c1a97f368045422fbe3733e12c45200d13a",
+      "version": "0.1.0",
+      "content": "5e1c3216244f3a5a1e173511b6eb39914427ceb844a7c45f0a1e6326cf5c535f"
+    },
+    "vnetworking-benchmark": {
+      "path": "/home/alexa/nanos/paserver/Packages/vnetworking-benchmark",
+      "mode": "snapshot",
+      "revision": "c766477cfd90cd6e065793c24c6f162163d6ba7f",
+      "version": "0.1.0",
+      "content": "d2af97e2fb0e7280c6b06de3f65fa84c77bf7431b51574a1b1d02212bf3bf25d"
+    },
+    "events-fixture-native": {
+      "path": "/home/alexa/nanos/paserver/Packages/events-fixture-native",
+      "mode": "snapshot",
+      "revision": "f6eaabc60f3acd305b82691428f97641af7a4019",
+      "version": "0.1.0",
+      "content": "b515d47506f32c88f0afb46e5f905485d513d7ecd468ac7c90a029566d9d7fe2"
+    },
+    "events-fixture-beta": {
+      "path": "/home/alexa/nanos/paserver/Packages/events-fixture-beta",
+      "mode": "snapshot",
+      "revision": "1c06331b119606a3367b0c0cf4c1098512b0b864",
+      "version": "0.1.0",
+      "content": "2499ae315c11ea84502441e99f70d84cf14d84bcb80fa8e269d6be676293df0e"
+    },
+    "events-fixture-alpha": {
+      "path": "/home/alexa/nanos/paserver/Packages/events-fixture-alpha",
+      "mode": "snapshot",
+      "revision": "0110711a891fe9637ef58a3bc079a272f2e3c660",
+      "version": "0.1.0",
+      "content": "d7915e52a831f826ab8f39e143ca5279061549bd778c45f39f0e72df97cc299e"
+    },
+    "passage-0": {
+      "path": "/home/alexa/nanos/paserver/Packages/passage-0",
+      "mode": "snapshot",
+      "revision": "623bc1e635cc29f31446db8f1e67f6a579b9858d",
+      "version": "0.1.0",
+      "content": "6b595eae834395c700fc25f2381a675566993407a9c791de6c55efde694e44b3"
+    },
+    "collider-external": {
+      "path": "/home/alexa/nanos/paserver/Packages/collider-external",
+      "mode": "snapshot",
+      "revision": "bd53508023990be0f762e806982d9a6537aafae4",
+      "version": "0.1.0",
+      "content": "a311dcb388f670c017b9209a30e4f3f3bd330f7eb02c1e88d5633da0d71ff978"
+    },
+    "collider": {
+      "path": "/home/alexa/nanos/paserver/Packages/collider",
+      "mode": "snapshot",
+      "revision": "31887bf2123ef15ef3674f019ae355b40e71fea5",
+      "version": "0.1.0",
+      "content": "e791b0d12959352055959a00e139e960a635debc387100779566e7e32393d6dd"
+    },
+    "clogs-bridge": {
+      "path": "/home/alexa/nanos/paserver/Packages/clogs-bridge",
+      "mode": "snapshot",
+      "revision": "0396a8949673ac98b1d31f8b4668ee592d82d290",
+      "version": "0.1.0",
+      "content": "27b4dcf74df8836f273ee9d45a01f482fca3c413e8ee50341e3f02026a34af0a"
+    },
+    "api-lib": {
+      "path": "/home/alexa/nanos/paserver/Packages/api-lib",
+      "mode": "snapshot",
+      "revision": "0d94fd791b97cc029252f9158605e563392f0e31",
+      "version": "0.1.1",
+      "content": "2220269ab6376580b5db5d7a9f90e5dc8a310e752d1f4cca2200b095442813c6"
+    }
+  },
+  "content": {
+    "/home/alexa/nanos/paserver/.worktrees/w4-middleware/middleware": "0b7a6c612b7d5f78adff8f1760cdb3a718d04a22ab0d9c40b245bc423b22aec5",
+    "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/7e29de74d27a47148c6c0d5124307f22/Packages/collider": "b42f0d3d884d2aa9c750b7a43fe854f6e08f5aec73ebdc77a1667d1a44990207"
+  },
+  "command": [
+    "npx",
+    "--no-install",
+    "nanos-lint",
+    "check",
+    "/home/alexa/nanos/paserver/.worktrees/w4-middleware/middleware",
+    "--config",
+    "/tmp/nat-lint-qbmksmag/.luarc.json",
+    "--dep",
+    "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/7e29de74d27a47148c6c0d5124307f22/Packages/collider"
+  ],
+  "returncode": 0,
+  "stdout": "\u2714  Diagnosis completed, no problems found across 23 files.\n",
+  "stderr": "npm warn install-scripts .npmrc allow-scripts setting is being ignored because --allow-scripts was passed on the command line\n"
+}

@@ -1,0 +1,797 @@
+2026-10-10 11:11:37   DEBUG  Sentry initialized.
+2026-10-10 11:11:37 WARNING  Running as nanos world Playtest (Playtest App ID). Only players who launch the Playtest can join. To accept players launching the base game instead, start the server with '--steam_app "game"' instead.
+[S_API] SteamAPI_Init(): Loaded local 'steamclient.so' OK.
+Setting breakpad minidump AppID = 2189700
+SteamInternal_SetMinidumpSteamID:  Caching Steam ID:  76561197960265728 [API loaded no]
+2026-10-10 11:11:38    INFO  nanos world (C) Copyright Go Horse Studios. All Rights Reserved.
+2026-10-10 11:11:38    INFO  Starting Server at Port: 7777. Server Version: 1.158.2. Unreal Version: 5.7.4. Map: 'default-blank-map'. Offline Mode.
+2026-10-10 11:11:38    INFO  Loading Package 'api-lib' (0.1.1)...
+2026-10-10 11:11:38    INFO  Package 'api-lib' (0.1.1) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'clogs-bridge' (0.1.0)...
+2026-10-10 11:11:38    INFO  Package 'clogs-bridge' (0.1.0) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'middleware' (0.1.0)...
+2026-10-10 11:11:38  SCRIPT  [middleware] Readiness reset
+2026-10-10 11:11:38    INFO  Package 'middleware' (0.1.0) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'collider' (0.1.0)...
+2026-10-10 11:11:38    INFO  Package 'collider' (0.1.0) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'collider-external' (0.1.0)...
+2026-10-10 11:11:38    INFO  Package 'collider-external' (0.1.0) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'events' (0.1.0)...
+2026-10-10 11:11:38    INFO  Package 'events' (0.1.0) loaded.
+2026-10-10 11:11:38    INFO  Loading and caching local Asset Pack 'passage-assets' (0.1.0)...
+2026-10-10 11:11:38    INFO  Asset Pack 'passage-assets' loaded (3 files - 23.5 KB).
+2026-10-10 11:11:38    INFO  Loading Package 'passage-0' (0.1.0)...
+2026-10-10 11:11:38  SCRIPT  [passage-0] [passage-0] Server initialized.
+2026-10-10 11:11:38    INFO  Package 'passage-0' (0.1.0) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'events-fixture-native' (0.1.0)...
+2026-10-10 11:11:38    INFO  Package 'events-fixture-native' (0.1.0) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'events-fixture-alpha' (0.1.0)...
+2026-10-10 11:11:38    INFO  Package 'events-fixture-alpha' (0.1.0) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'events-fixture-beta' (0.1.0)...
+2026-10-10 11:11:38    INFO  Package 'events-fixture-beta' (0.1.0) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'vnetworking' (0.1.0-dev)...
+2026-10-10 11:11:38    INFO  Package 'vnetworking' (0.1.0-dev) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'vnetworking-benchmark' (0.1.0)...
+2026-10-10 11:11:38   S_ERR  [vnetworking-benchmark] [VNetBench] Unexpected package 'api-lib' is loaded. Unload it from Config.toml [game].packages before benchmarking.
+	- [1] [vnetworking-benchmark/Server/Validation.lua]:20: in field 'CheckLoadedPackages'
+	- [2] [vnetworking-benchmark/Server/Index.lua]:13: in main chunk
+2026-10-10 11:11:38  S_WARN  [vnetworking-benchmark] [VNetBench] Package environment warning: extra packages loaded.
+	- [1] [vnetworking-benchmark/Server/Index.lua]:14: in main chunk
+2026-10-10 11:11:38    INFO  Package 'vnetworking-benchmark' (0.1.0) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'vclass' (0.1.0-dev)...
+2026-10-10 11:11:38    INFO  Package 'vclass' (0.1.0-dev) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'vclass-fixture-alpha' (0.1.0)...
+2026-10-10 11:11:38    INFO  Package 'vclass-fixture-alpha' (0.1.0) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'vclass-fixture-beta' (0.1.0)...
+2026-10-10 11:11:38    INFO  Package 'vclass-fixture-beta' (0.1.0) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'vperms' (0.1.0)...
+2026-10-10 11:11:38  SCRIPT  [vperms] Initialized successfully. 5 groups registered.
+2026-10-10 11:11:38    INFO  Package 'vperms' (0.1.0) loaded.
+2026-10-10 11:11:38    INFO  Loading Package 'default-blank-map' (1.0.0)...
+2026-10-10 11:11:38    INFO  Package 'default-blank-map' (1.0.0) loaded.
+[S_API FAIL] Tried to access Steam interface SteamNetworkingUtils004 before SteamAPI_Init succeeded.
+2026-10-10 11:11:38 SUCCESS  Server started!
+2026-10-10 11:11:38  SCRIPT  [api-lib] Cache is up to date
+2026-10-10 11:11:38  SCRIPT  [api-lib] Ready
+2026-10-10 11:11:39    INFO  Server successfully connected to Steam! VAC not Secure! (Server SteamID '90294501818842126' - IP '<REDACTED_IP>:7777')
+2026-10-10 11:12:11    INFO  Player 'Voltaism' ('<REDACTED_IP>' - '748eb4e6-60fd-43b4-8415-55f94d893221' - '76561197972837186') (conn. '3224033914' - ver. '1.158.2') is connecting...
+2026-10-10 11:12:11 WARNING  Skipping Player 'Voltaism' ('<REDACTED_IP>' - '748eb4e6-60fd-43b4-8415-55f94d893221' - '76561197972837186') authentication... Connection may be unsafe.
+2026-10-10 11:12:25    INFO  Player 'Voltaism' ('<REDACTED_IP>' - '748eb4e6-60fd-43b4-8415-55f94d893221' - '76561197972837186') has connected!
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'api-lib' (0.1.1)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'api-lib' (0.1.1) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'clogs-bridge' (0.1.0)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'clogs-bridge' (0.1.0) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'middleware' (0.1.0)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'middleware' (0.1.0) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'collider' (0.1.0)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'collider' (0.1.0) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'collider-external' (0.1.0)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'collider-external' (0.1.0) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'events' (0.1.0)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'events' (0.1.0) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'passage-0' (0.1.0)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'passage-0' (0.1.0) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'events-fixture-native' (0.1.0)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'events-fixture-native' (0.1.0) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'events-fixture-alpha' (0.1.0)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'events-fixture-alpha' (0.1.0) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'events-fixture-beta' (0.1.0)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'events-fixture-beta' (0.1.0) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'vnetworking' (0.1.0-dev)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'vnetworking' (0.1.0-dev) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'vnetworking-benchmark' (0.1.0)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'vnetworking-benchmark' (0.1.0) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'vclass' (0.1.0-dev)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'vclass' (0.1.0-dev) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'vclass-fixture-alpha' (0.1.0)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'vclass-fixture-alpha' (0.1.0) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'vclass-fixture-beta' (0.1.0)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'vclass-fixture-beta' (0.1.0) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'vperms' (0.1.0)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'vperms' (0.1.0) loaded.
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Loading Package 'default-blank-map' (1.0.0)...
+2026-10-10 11:12:25  SCRIPT  [clogs-bridge] 2026-10-10 11:12:25  Display  [Voltaism 1 76561197972837186] 2026-10-10 11:12:25    INFO  Package 'default-blank-map' (1.0.0) loaded.
+2026-10-10 11:12:25  SCRIPT  [middleware] Player ready: Voltaism (ID: 1)
+2026-10-10 11:12:26  SCRIPT  [clogs-bridge] 2026-10-10 11:12:26  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:12:26  SCRIPT  [api-lib] Cache is up to date
+2026-10-10 11:12:26  SCRIPT  [clogs-bridge] 2026-10-10 11:12:26  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:12:26  SCRIPT  [api-lib] Ready
+2026-10-10 11:12:26  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5
+2026-10-10 11:12:28  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:30  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:32  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:34  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:36  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:38  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:40  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:42  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:44  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:46  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:48  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:50  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:52  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:54  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:56  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:12:58  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:00  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:02  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:04  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:06  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:08  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:09    INFO  CONSOLE: 'collider ptest middleware'.
+2026-10-10 11:13:09  SCRIPT  [collider] PTEST_SESSION_START id=middleware-1791623589-1 selector=middleware
+2026-10-10 11:13:09  SCRIPT  [collider] === Collider Testing Session Started: middleware ===
+2026-10-10 11:13:09  SCRIPT  [collider] Running test file: middleware/Server/Tests/ClientLoadErrorTests.lua
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.ShouldForwardLogType	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m forwards Error, ScriptingError and Fatal	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m does NOT forward Display, Warning, Debug or Verbose	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.ShouldForwardErrorNow	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m allows the first report immediately	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m blocks reports inside the cooldown window	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m allows reports after the cooldown elapsed	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.GetErrorConfig	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m exposes the rate-limit bounds	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.FormatClientLoadError (legacy compatibility)	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m uses neutral runtime error label instead of load error	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m truncates over-long messages	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.FormatClientError	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m formats a normal runtime error with neutral label and metadata	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m formats an expected error with expected diagnostic label	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m appends truncated marker when entry is truncated	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.ValidateClientErrorEnvelope	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m validates a compliant envelope and entries	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m rejects an envelope with invalid version or missing fields	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m rejects entries with unrecognized severity, unknown origin, or oversize context	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware forwarded error bounds	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m rejects oversized error text at the server boundary	
+2026-10-10 11:13:09  SCRIPT  [collider] Running test file: middleware/Server/Tests/CommandOutputTests.lua
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.HandleLuaRun	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m logs the Executing line and dumps multi-value results	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m reports a syntax error line for invalid code	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.HandleDumpTable	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m dumps a table expression with its keys	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.HandleListPlayers	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m prints a header and one row per player	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.HandleClientLuaRun	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m lists connected players when the target ID is not found	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.HandleServerStats	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m prints the server stats header	
+2026-10-10 11:13:09  SCRIPT  [collider] Running test file: middleware/Server/Tests/EvalTests.lua
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.EvalSnippet	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m rejects an empty code string	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m reports syntax errors with the Syntax Error prefix	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m reports runtime errors with the Runtime Error prefix	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m returns a packed single value	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m packs multiple return values	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m preserves nil holes via table.pack	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m packs zero return values	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m returns tables by value	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware evaluation loader compatibility	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[31mFAIL[0m accepts raw chunks and preserves handled loader failures	
+2026-10-10 11:13:09  SCRIPT  [collider] 		[31m[string "middleware/Server/Tests/EvalTests.lua"]:89: [string "middleware/Server/Tests/EvalTests.lua"]:72: expected false and true to be equal
+stack traceback:
+	[string "collider/Shared/lust_extended.lua"]:39: in function <[string "collider/Shared/lust_extended.lua"]:35>
+	[C]: in function 'assert'
+	[string "middleware/Server/Tests/EvalTests.lua"]:89: in function <[string "middleware/Server/Tests/EvalTests.lua"]:62>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/lust_extended.lua"]:61: in field 'it'
+	[string "middleware/Server/Tests/EvalTests.lua"]:62: in local 'fn'
+	[string "collider/Shared/ThirdParty/lust.lua"]:47: in function <[string "collider/Shared/ThirdParty/lust.lua"]:44>
+	[C]: in function 'pcall'
+	[string "collider/Shared/lust_extended.lua"]:96: in field 'describe'
+	[string "middleware/Server/Tests/EvalTests.lua"]:61: in function <[string "middleware/Server/Tests/EvalTests.lua"]:1>
+	(...tail calls...)
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1521: in field 'Run'
+	[string "collider/Shared/Sandbox.lua"]:1608: in function <[string "collider/Shared/Sandbox.lua"]:1607>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1607: in function <[string "collider/Shared/Sandbox.lua"]:1543>
+	(...tail calls...)
+	[string "collider/Server/Runner.lua"]:664: in function <[string "collider/Server/Runner.lua"]:598>
+	[C]: in function 'xpcall'
+	[string "collider/Server/Runner.lua"]:598: in upvalue 'body'
+	[string "collider/Shared/Async.lua"]:161: in function <[string "collider/Shared/Async.lua"]:160>[0m	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m keeps Package assignment local to the snippet	
+2026-10-10 11:13:09  SCRIPT  [collider] Running test file: middleware/Server/Tests/FailureReportTests.lua
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware correlated evaluation failures	
+2026-10-10 11:13:09  SCRIPT  [middleware] COMMAND_BEGIN aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa lua_run
+2026-10-10 11:13:09  SCRIPT  [middleware] [lua_run] Executing: return )
+2026-10-10 11:13:09   S_ERR  [middleware] [lua_run] Failed: Syntax Error: [string "lua_run"]:1: unexpected symbol near ')'
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 11:13:09  SCRIPT  [middleware] COMMAND_END aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {"code":"LUA_COMPILE_ERROR","command":"lua_run","error":"[lua_run] Failed: Syntax Error: [string \"lua_run\"]:1: unexpected symbol near ')'","id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","ok":false,"output":"[lua_run] Executing: return )\n[lua_run] Failed: Syntax Error: [string \"lua_run\"]:1: unexpected symbol near ')'","status":"failed","truncated":false}
+2026-10-10 11:13:09  SCRIPT  [middleware] COMMAND_BEGIN bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb lua_run
+2026-10-10 11:13:09  SCRIPT  [middleware] [lua_run] Executing: error('owned failure')
+2026-10-10 11:13:09   S_ERR  [middleware] [lua_run] Failed: Runtime Error: [string "lua_run"]:1: owned failure
+stack traceback:
+	[C]: in function 'error'
+	[string "lua_run"]:1: in upvalue 'chunk'
+	[string "middleware/Shared/Diagnostics.lua"]:524: in function <[string "middleware/Shared/Diagnostics.lua"]:523>
+	[C]: in function 'xpcall'
+	[string "middleware/Shared/Diagnostics.lua"]:523: in field 'EvalSnippet'
+	[string "middleware/Server/Diagnostics.lua"]:9: in upvalue 'EvalLuaSnippet'
+	[string "middleware/Server/Diagnostics.lua"]:38: in local 'handler'
+	[string "middleware/Shared/Commands.lua"]:130: in function <[string "middleware/Shared/Commands.lua"]:120>
+	[C]: in function 'xpcall'
+	[string "middleware/Shared/Commands.lua"]:132: in field 'RunCommand'
+	...	(skipping 5 levels)
+	[string "collider/Shared/lust_extended.lua"]:96: in field 'describe'
+	[string "middleware/Server/Tests/FailureReportTests.lu..."]:4: in function <[string "middleware/Server/Tests/FailureReportTests.lu..."]:1>
+	(...tail calls...)
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1521: in field 'Run'
+	[string "collider/Shared/Sandbox.lua"]:1608: in function <[string "collider/Shared/Sandbox.lua"]:1607>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1607: in function <[string "collider/Shared/Sandbox.lua"]:1543>
+	(...tail calls...)
+	[string "collider/Server/Runner.lua"]:664: in function <[string "collider/Server/Runner.lua"]:598>
+	[C]: in function 'xpcall'
+	[string "collider/Server/Runner.lua"]:598: in upvalue 'body'
+	[string "collider/Shared/Async.lua"]:161: in function <[string "collider/Shared/Async.lua"]:160>
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 11:13:09  SCRIPT  [middleware] COMMAND_END bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb {"code":"LUA_RUNTIME_ERROR","command":"lua_run","error":"[lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: owned failure\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:524: in function <[string \"middleware/Shared/Diagnostics.lua\"]:523>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:523: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t...\t(skipping 5 levels)\n\t[string \"collider/Shared/lust_extended.lua\"]:96: in field 'describe'\n\t[string \"middleware/Server/Tests/FailureReportTests.lu...\"]:4: in function <[string \"middleware/Server/Tests/FailureReportTests.lu...\"]:1>\n\t(...tail calls...)\n\t[C]: in function 'xpcall'\n\t[string \"collider/Sha","id":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","ok":false,"output":"[lua_run] Executing: error('owned failure')\n[lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: owned failure\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:524: in function <[string \"middleware/Shared/Diagnostics.lua\"]:523>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:523: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t...\t(skipping 5 levels)\n\t[string \"collider/Shared/lust_extended.lua\"]:96: in field 'describe'\n\t[string \"middleware/Server/Tests/FailureReportTests.lu...\"]:4: in function <[string \"middleware/Server/Tests/FailureReportTests.lu...\"]:1>\n\t(...tail calls...)\n\t[C]: in function 'xpcall'\n\t[string \"collider/Shared/Sandbox.lua\"]:1521: in field 'Run'\n\t[string \"collider/Shared/Sandbox.lua\"]:1608: in function <[string \"collider/Shared/Sandbox.lua\"]:1607>\n\t[C]: in function 'xpcall'\n\t[string \"collider/Shared/Sandbox.lua\"]:1607: in function <[string \"collider/Shared/Sandbox.lua\"]:1543>\n\t(...tail calls...)\n\t[string \"collider/Server/Runner.lua\"]:664: in function <[string \"collider/Server/Runner.lua\"]:598>\n\t[C]: in function 'xpcall'\n\t[string \"collider/Server/Runner.lua\"]:598: in upvalue 'body'\n\t[string \"collider/Shared/Async.lua\"]:161: in function <[string \"collider/Shared/Async.lua\"]:160>","status":"failed","truncated":false}
+2026-10-10 11:13:09  SCRIPT  [middleware] COMMAND_BEGIN cccccccccccccccccccccccccccccccc lua_run
+2026-10-10 11:13:09  SCRIPT  [middleware] [lua_run] Executing: return 7
+2026-10-10 11:13:09  SCRIPT  [middleware] [lua_run] Result: 7
+2026-10-10 11:13:09  SCRIPT  [middleware] COMMAND_END cccccccccccccccccccccccccccccccc {"command":"lua_run","id":"cccccccccccccccccccccccccccccccc","ok":true,"output":"[lua_run] Executing: return 7\n[lua_run] Result: 7","status":"completed","truncated":false}
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m distinguishes compile and runtime failures and restores report scope	
+2026-10-10 11:13:09  SCRIPT  [collider] Running test file: middleware/Server/Tests/GetPairsTests.lua
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.FindPlayerById	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m finds a player by ID in a regular array table	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m returns nil when the ID is absent	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m iterates a proxy-like table (no array part + __len) and still finds the entry	
+2026-10-10 11:13:09  SCRIPT  [collider] Running test file: middleware/Server/Tests/ListPackagesTests.lua
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.FormatPackageList	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m formats empty loaded list	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m formats empty installed list	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m maps all 5 known package types and unknown type	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m omits title suffix when title equals name	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m falls back to Unknown for nil or empty metadata	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m formats installed packages with loaded and unloaded statuses	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m sorts packages alphabetically without mutating the caller array	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m safely handles metadata containing percent signs	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.HandleListPackages	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m defaults to loaded mode and queries only loaded packages	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m handles explicit 'loaded' mode	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m handles 'all' and '--all' querying all packages and resolving status	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m bypasses query when packages override is supplied	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m reports error on invalid mode without querying	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m reports error on extra console arguments without querying	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.InitPackageTypeNames	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m warns when enum table is nil or empty	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m populates dynamically from custom enum table and ignores negative/non-numeric values	
+2026-10-10 11:13:09  SCRIPT  [collider] Running test file: middleware/Server/Tests/RequestTests.lua
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware request validation	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m accepts unsigned WebUI instance IDs	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m rejects command injection and malformed hex	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m rejects unbounded expression and unknown action	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware build reply cohorts	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m cannot substitute another player or duplicate a reply	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m a successful player cannot mask another player's mismatch	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m rejects malformed player cohorts and hash-bearing client challenges	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware readiness bounds	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m throttles repeated Hello challenges	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m deduplicates Ready and rejects stale sessions	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware build verification validation	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m requires bounded canonical package names and content hashes	
+2026-10-10 11:13:09  SCRIPT  [collider] Running test file: middleware/Server/Tests/ReturnValuesTests.lua
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.FormatReturnValues	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m stringifies a single scalar as before	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m formats a single table value via FormatDumpSpecial	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m serializes multiple return values as a list	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m preserves nil holes in multi-value returns (table.pack)	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m reports OK when nothing is returned	
+2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.FormatPlayerList	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m lists IDs and names sorted numerically	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m handles an empty list	
+2026-10-10 11:13:09  SCRIPT  [collider] Running test file: middleware/Server/Tests/SharedIndexTests.lua
+2026-10-10 11:13:09  SCRIPT  [collider] DumpTableSpecial	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m returns the tostring form for nil and primitives	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m keeps nested table keys at depth	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m handles circular references without infinite recursion	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m exposes metatable fields under __metatable	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m dumps every metatable key without spurious entries	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m traverses fake Nanos entity getters	
+2026-10-10 11:13:09  SCRIPT  [collider] FormatDumpSpecial	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m dumps a table via NanosTable.Dump containing its keys	
+2026-10-10 11:13:09  SCRIPT  [collider] 	[32mPASS[0m stringifies a primitive	
+2026-10-10 11:13:09  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-10_11-13-09_middleware-1791623589-1.json
+2026-10-10 11:13:09  SCRIPT  [collider] === Collider Testing Session Finished: middleware ===
+2026-10-10 11:13:09  SCRIPT  [collider] Summary: 87 passes, 1 errors, 0 skips [Clients Connected: 1] (Server: 74/1/0 - Client 1: 13/0/0)
+2026-10-10 11:13:09  SCRIPT  [collider] PTEST_SESSION_FINISH id=middleware-1791623589-1 selector=middleware outcome=failed
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] Running client test file: middleware/Client/Tests/ClientCommandOutputTests.lua
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.HandleClientStats	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] 	PASS prints the client stats header and WebUI count line	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.HandleClientDumpSpecial	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] 	PASS dumps an expression via FormatDumpSpecial	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.HandleClientLuaRun	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] 	PASS reports all three values of a multi-value result	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] Running client test file: middleware/Client/Tests/ClientErrorForwardingTests.lua
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.WithExpectedError	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] 	PASS marks error reports within scope as expected and attaches scope context	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] 	PASS restores parent scope on nested scopes	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] 	PASS restores scope even if the callback throws an error	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics Client Queue and Batching	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] 	PASS queues structured entries without collapsing them	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] 	PASS caps buffer at max_queue and drops oldest entries on overflow	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] Running client test file: middleware/Client/Tests/ClientEvalTests.lua
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] Middleware.Diagnostics.EvalSnippet (client)	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] 	PASS returns a packed single value	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] 	PASS packs multiple return values	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] 	PASS reports syntax errors with the Syntax Error prefix	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] 	PASS reports runtime errors with the Runtime Error prefix	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] FormatDumpSpecial metatable path (client)	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] 	PASS dumps a metatable object containing __metatable	
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] Client test run finished: 13 passes, 0 errors, 0 skips.
+2026-10-10 11:13:09  SCRIPT  [clogs-bridge] 2026-10-10 11:13:09  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 11:13:09  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-10_11-13-09.json
+2026-10-10 11:13:10  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:12  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:14  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:16    INFO  CONSOLE: 'middleware_command 7b226964223a223937333032613262366265633132666139316366303236383339323531393536222c22636f6d6d616e64223a226c6973745f7061636b61676573222c2261726773223a5b5d7d'.
+2026-10-10 11:13:16  SCRIPT  [middleware] COMMAND_BEGIN 97302a2b6bec12fa91cf026839251956 list_packages
+2026-10-10 11:13:16  SCRIPT  [middleware] === Loaded Packages (17) ===
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] api-lib (v0.1.1) by Voltaism
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] clogs-bridge (v0.1.0) by Voltaism
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] collider (v0.1.0) by Voltaism
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] collider-external (v0.1.0) by Voltaism
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Map] default-blank-map (v1.0.0) by nanos world™ - Blank Map
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] events (v0.1.0) by Voltaism
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] events-fixture-alpha (v0.1.0) by Voltaism - events fixture alpha
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] events-fixture-beta (v0.1.0) by Voltaism - events fixture beta
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] events-fixture-native (v0.1.0) by Voltaism - events native fixture
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] middleware (v0.1.0) by Voltaism
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] passage-0 (v0.1.0) by Voltaism
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] vclass (v0.1.0-dev) by Voltaism
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] vclass-fixture-alpha (v0.1.0) by Voltaism - vclass fixture alpha
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] vclass-fixture-beta (v0.1.0) by Voltaism - vclass fixture beta
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] vnetworking (v0.1.0-dev) by Voltaism
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] vnetworking-benchmark (v0.1.0) by Voltaism
+2026-10-10 11:13:16  SCRIPT  [middleware]   - [Script] vperms (v0.1.0) by Voltaism
+2026-10-10 11:13:16  SCRIPT  [middleware] COMMAND_END 97302a2b6bec12fa91cf026839251956 {"command":"list_packages","id":"97302a2b6bec12fa91cf026839251956","ok":true,"output":"=== Loaded Packages (17) ===\n  - [Script] api-lib (v0.1.1) by Voltaism\n  - [Script] clogs-bridge (v0.1.0) by Voltaism\n  - [Script] collider (v0.1.0) by Voltaism\n  - [Script] collider-external (v0.1.0) by Voltaism\n  - [Map] default-blank-map (v1.0.0) by nanos world™ - Blank Map\n  - [Script] events (v0.1.0) by Voltaism\n  - [Script] events-fixture-alpha (v0.1.0) by Voltaism - events fixture alpha\n  - [Script] events-fixture-beta (v0.1.0) by Voltaism - events fixture beta\n  - [Script] events-fixture-native (v0.1.0) by Voltaism - events native fixture\n  - [Script] middleware (v0.1.0) by Voltaism\n  - [Script] passage-0 (v0.1.0) by Voltaism\n  - [Script] vclass (v0.1.0-dev) by Voltaism\n  - [Script] vclass-fixture-alpha (v0.1.0) by Voltaism - vclass fixture alpha\n  - [Script] vclass-fixture-beta (v0.1.0) by Voltaism - vclass fixture beta\n  - [Script] vnetworking (v0.1.0-dev) by Voltaism\n  - [Script] vnetworking-benchmark (v0.1.0) by Voltaism\n  - [Script] vperms (v0.1.0) by Voltaism","status":"completed","truncated":false}
+2026-10-10 11:13:16  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:18  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:20  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:22  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:24  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:25    INFO  CONSOLE: 'middleware_command 7b226964223a226537346261386266353838346162396437366638663963636133663339303132222c22636f6d6d616e64223a226c75615f72756e222c2261726773223a5b2272657475726e2029225d7d'.
+2026-10-10 11:13:25  SCRIPT  [middleware] COMMAND_BEGIN e74ba8bf5884ab9d76f8f9cca3f39012 lua_run
+2026-10-10 11:13:25  SCRIPT  [middleware] [lua_run] Executing: return )
+2026-10-10 11:13:25   S_ERR  [middleware] [lua_run] Failed: Syntax Error: [string "lua_run"]:1: unexpected symbol near ')'
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:46: in local 'handler'
+	- [4] [middleware/Shared/Commands.lua]:130: in function <[string "middleware/Shared/Commands.lua"]:120>
+	- [5] [middleware/Shared/Commands.lua]:132: in field 'RunCommand'
+	- [6] [middleware/Server/Commands.lua]:40: in function <[string "middleware/Server/Commands.lua"]:21>
+2026-10-10 11:13:25  SCRIPT  [middleware] COMMAND_END e74ba8bf5884ab9d76f8f9cca3f39012 {"code":"LUA_COMPILE_ERROR","command":"lua_run","error":"[lua_run] Failed: Syntax Error: [string \"lua_run\"]:1: unexpected symbol near ')'","id":"e74ba8bf5884ab9d76f8f9cca3f39012","ok":false,"output":"[lua_run] Executing: return )\n[lua_run] Failed: Syntax Error: [string \"lua_run\"]:1: unexpected symbol near ')'","status":"failed","truncated":false}
+2026-10-10 11:13:26  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:28  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:30  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:32  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:34  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:36  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:38  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:39    INFO  CONSOLE: 'middleware_command 7b226964223a223634393966306639346430313636633634613939666264333139303966343463222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b22616c6c222c2272657475726e2029225d7d'.
+2026-10-10 11:13:39  SCRIPT  [middleware] COMMAND_BEGIN 6499f0f94d0166c64a99fbd31909f44c client_lua_run
+2026-10-10 11:13:39  SCRIPT  [middleware] ClientLuaResult 6499f0f94d0166c64a99fbd31909f44c player=1 ok=false {"output":"Syntax Error: [string \"client_lua\"]:1: unexpected symbol near ')'"}
+2026-10-10 11:13:39  SCRIPT  [middleware] COMMAND_END 6499f0f94d0166c64a99fbd31909f44c {"clients":[{"code":"LUA_COMPILE_ERROR","ok":false,"output":"Syntax Error: [string \"client_lua\"]:1: unexpected symbol near ')'","player":1}],"code":"LUA_COMPILE_ERROR","command":"client_lua_run","error":"Syntax Error: [string \"client_lua\"]:1: unexpected symbol near ')'","id":"6499f0f94d0166c64a99fbd31909f44c","ok":false,"output":"","status":"failed","truncated":false}
+2026-10-10 11:13:40  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:42  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:44  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:46    INFO  CONSOLE: 'middleware_command 7b226964223a226435343331343361356633353330366536396133623766343934353266643338222c22636f6d6d616e64223a226c75615f72756e222c2261726773223a5b226572726f7228277265766965772d6f776e65642d72756e74696d652729225d7d'.
+2026-10-10 11:13:46  SCRIPT  [middleware] COMMAND_BEGIN d543143a5f35306e69a3b7f49452fd38 lua_run
+2026-10-10 11:13:46  SCRIPT  [middleware] [lua_run] Executing: error('review-owned-runtime')
+2026-10-10 11:13:46   S_ERR  [middleware] [lua_run] Failed: Runtime Error: [string "lua_run"]:1: review-owned-runtime
+stack traceback:
+	[C]: in function 'error'
+	[string "lua_run"]:1: in upvalue 'chunk'
+	[string "middleware/Shared/Diagnostics.lua"]:524: in function <[string "middleware/Shared/Diagnostics.lua"]:523>
+	[C]: in function 'xpcall'
+	[string "middleware/Shared/Diagnostics.lua"]:523: in field 'EvalSnippet'
+	[string "middleware/Server/Diagnostics.lua"]:9: in upvalue 'EvalLuaSnippet'
+	[string "middleware/Server/Diagnostics.lua"]:38: in local 'handler'
+	[string "middleware/Shared/Commands.lua"]:130: in function <[string "middleware/Shared/Commands.lua"]:120>
+	[C]: in function 'xpcall'
+	[string "middleware/Shared/Commands.lua"]:132: in field 'RunCommand'
+	[string "middleware/Server/Commands.lua"]:40: in function <[string "middleware/Server/Commands.lua"]:21>
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:46: in local 'handler'
+	- [4] [middleware/Shared/Commands.lua]:130: in function <[string "middleware/Shared/Commands.lua"]:120>
+	- [5] [middleware/Shared/Commands.lua]:132: in field 'RunCommand'
+	- [6] [middleware/Server/Commands.lua]:40: in function <[string "middleware/Server/Commands.lua"]:21>
+2026-10-10 11:13:46  SCRIPT  [middleware] COMMAND_END d543143a5f35306e69a3b7f49452fd38 {"code":"LUA_RUNTIME_ERROR","command":"lua_run","error":"[lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: review-owned-runtime\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:524: in function <[string \"middleware/Shared/Diagnostics.lua\"]:523>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:523: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t[string \"middleware/Server/Commands.lua\"]:40: in function <[string \"middleware/Server/Commands.lua\"]:21>","id":"d543143a5f35306e69a3b7f49452fd38","ok":false,"output":"[lua_run] Executing: error('review-owned-runtime')\n[lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: review-owned-runtime\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:524: in function <[string \"middleware/Shared/Diagnostics.lua\"]:523>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:523: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t[string \"middleware/Server/Commands.lua\"]:40: in function <[string \"middleware/Server/Commands.lua\"]:21>","status":"failed","truncated":false}
+2026-10-10 11:13:46  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:48  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:50  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:52  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:54  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:56  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:13:58  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:00  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:02  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:04  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:06  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:08  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:10  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:12  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:14    INFO  CONSOLE: 'middleware_command 7b226964223a226339303363616561326465303562306233323261373935626233366166386339222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b22616c6c222c226572726f7228277265766965772d6f776e65642d636c69656e742d72756e74696d652729225d7d'.
+2026-10-10 11:14:14  SCRIPT  [middleware] COMMAND_BEGIN c903caea2de05b0b322a795bb36af8c9 client_lua_run
+2026-10-10 11:14:14  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:14  SCRIPT  [middleware] ClientLuaResult c903caea2de05b0b322a795bb36af8c9 player=1 ok=false {"output":"Runtime Error: [string \"client_lua\"]:1: review-owned-client-runtime\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"client_lua\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:524: in function <[string \"middleware/Shared/Diagnostics.lua\"]:523>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:523: in field 'EvalSnippet'\n\t[string \"middleware/Client/Commands.lua\"]:10: in function <[string \"middleware/Client/Commands.lua\"]:5>"}
+2026-10-10 11:14:14  SCRIPT  [middleware] COMMAND_END c903caea2de05b0b322a795bb36af8c9 {"clients":[{"code":"LUA_RUNTIME_ERROR","ok":false,"output":"Runtime Error: [string \"client_lua\"]:1: review-owned-client-runtime\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"client_lua\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:524: in function <[string \"middleware/Shared/Diagnostics.lua\"]:523>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:523: in field 'EvalSnippet'\n\t[string \"middleware/Client/Commands.lua\"]:10: in function <[string \"middleware/Client/Commands.lua\"]:5>","player":1}],"code":"LUA_RUNTIME_ERROR","command":"client_lua_run","error":"Runtime Error: [string \"client_lua\"]:1: review-owned-client-runtime\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"client_lua\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:524: in function <[string \"middleware/Shared/Diagnostics.lua\"]:523>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:523: in field 'EvalSnippet'\n\t[string \"middleware/Client/Commands.lua\"]:10: in function <[string \"middleware/Client/Commands.lua\"]:5>","id":"c903caea2de05b0b322a795bb36af8c9","ok":false,"output":"","status":"failed","truncated":false}
+2026-10-10 11:14:16  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:18  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:20  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:22  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:24    INFO  CONSOLE: 'middleware_command 7b226964223a223738323535303339613734356234343936316638306266656662353764386561222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b22616c6c222c224d6964646c65776172652e446961676e6f73746963732e5769746845787065637465644572726f72287b73636f70655f69643d277265766965772d6f776e6564277d2c66756e6374696f6e282920436f6e736f6c652e4572726f7228277265766965772d756e72656c617465642d6e6174697665272920656e6429225d7d'.
+2026-10-10 11:14:24  SCRIPT  [middleware] COMMAND_BEGIN 78255039a745b44961f80bfefb57d8ea client_lua_run
+2026-10-10 11:14:24  SCRIPT  [middleware] ClientLuaResult 78255039a745b44961f80bfefb57d8ea player=1 ok=true {"output":"OK (No return value)"}
+2026-10-10 11:14:24  SCRIPT  [middleware] COMMAND_END 78255039a745b44961f80bfefb57d8ea {"clients":[{"ok":true,"output":"OK (No return value)","player":1}],"command":"client_lua_run","id":"78255039a745b44961f80bfefb57d8ea","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-10 11:14:24  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:24   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):
+  [Origin: runtime, Severity: ScriptingError, Seq: 7, Captured: 1791623664477 ms (client), Sent: 1791623664477 ms (client), Received: 1791623664514 ms (server)]
+2026-10-10 11:14:24   S_ERR  [middleware] review-unrelated-native
+	- [1] [client_lua]:1: in function <[string "client_lua"]:1>
+	- [2] [middleware/Shared/Diagnostics.lua]:211: in field 'WithExpectedError'
+	- [3] [client_lua]:1: in upvalue 'chunk'
+	- [4] [middleware/Shared/Diagnostics.lua]:524: in function <[string "middleware/Shared/Diagnostics.lua"]:523>
+	- [5] [middleware/Shared/Diagnostics.lua]:523: in field 'EvalSnippet'
+	- [6] [middleware/Client/Commands.lua]:10: in function <[string "middleware/Client/Commands.lua"]:5>
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:428: in function <[string "middleware/Server/Diagnostics.lua"]:403>
+2026-10-10 11:14:24   S_ERR  [clogs-bridge] 2026-10-10 11:14:24  ScriptingError  [Voltaism 1 76561197972837186] 2026-10-10 11:14:24   S_ERR  [middleware] review-unrelated-native
+	- [1] [client_lua]:1: in function <[string "client_lua"]:1>
+	- [2] [middleware/Shared/Diagnostics.lua]:211: in field 'WithExpectedError'
+	- [3] [client_lua]:1: in upvalue 'chunk'
+	- [4] [middleware/Shared/Diagnostics.lua]:524: in function <[string "middleware/Shared/Diagnostics.lua"]:523>
+	- [5] [middleware/Shared/Diagnostics.lua]:523: in field 'EvalSnippet'
+	- [6] [middleware/Client/Commands.lua]:10: in function <[string "middleware/Client/Commands.lua"]:5>
+	- [1] [clogs-bridge/Server/Index.lua]:126: in field 'PrintLog'
+	- [2] [clogs-bridge/Server/Index.lua]:161: in function <[string "clogs-bridge/Server/Index.lua"]:138>
+2026-10-10 11:14:26  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:28  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:30  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:32  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:34  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:36  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:38  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:38    INFO  CONSOLE: 'middleware_command 7b226964223a223239616137656563313566303832313738343337363537353434663365303461222c22636f6d6d616e64223a226c6973745f7061636b61676573222c2261726773223a5b22616c6c225d7d'.
+2026-10-10 11:14:38  SCRIPT  [middleware] COMMAND_BEGIN 29aa7eec15f082178437657544f3e04a list_packages
+2026-10-10 11:14:39  SCRIPT  [middleware] === Installed Packages (52) ===
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] adapter (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] agent-tools (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] api-lib (v0.1.1) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] assets-manager (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] base-classes (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] classlib (v1.18.4) by Timmy - ClassLib
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] clogs-bridge (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] collider (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] collider-external (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] configurator (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] csst (v0.1.0) by DeadlyKungFuNinja - Clientside synced traces
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] default-characters (v1.2.3) by nanos world™ - Default Characters
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] default-weapons (v1.4.1) by nanos world™ - Default Weapons
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] doors (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] events (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] events-fixture-alpha (v0.1.0) by Voltaism - events fixture alpha
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] events-fixture-beta (v0.1.0) by Voltaism - events fixture beta
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] events-fixture-native (v0.1.0) by Voltaism - events native fixture
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] horror-sound-engine (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] middleware (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] modularity (v0.2.0-dev) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] nact (v0.1.0) by DeadlyKungFuNinja - Nanos Advanced Combat Tactics
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] nact2 (v0.2.0) by DeadlyKungFuNinja - Nanos Advanced Combat Tactics - Refactor
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [GameMode] nanosduty (v0.1.12) by Nogitsu & Voltaism - Nanos Duty
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] nmrp-locale (v1.0.0) by No More RP (JustGodWork) - NMRP Locale
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] orchestra (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] orchestra-attributes (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] orchestra-easy-routing (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] orchestra-lobby (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] orchestra-matchmaking (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] orchestra-rounds (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [GameMode] passage (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] passage-0 (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] passage-lobby (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] pickable-inventory (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] pickable-inventory-2 (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] rounds (v0.4.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] vai (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] vclass (v0.1.0-dev) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] vclass-fixture-alpha (v0.1.0) by Voltaism - vclass fixture alpha
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] vclass-fixture-beta (v0.1.0) by Voltaism - vclass fixture beta
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] vclass-legacy (v0.1.0-dev) by Voltaism - vclass
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] vclass-tester-legacy (v0.1.0-dev) by Voltaism - vclass-tester
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] vconfig (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] vdimension (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] vhelicopter (v0.1.0-dev) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] vnetworking (v0.1.0-dev) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] vnetworking-benchmark (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Loaded] [Script] vperms (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] vperms-tester (v0.0.1) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [Script] vui (v0.1.0) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware]   - [Unloaded] [GameMode] vzombies (v3.1.0-dev) by Voltaism
+2026-10-10 11:14:39  SCRIPT  [middleware] COMMAND_END 29aa7eec15f082178437657544f3e04a {"command":"list_packages","id":"29aa7eec15f082178437657544f3e04a","ok":true,"output":"=== Installed Packages (52) ===\n  - [Unloaded] [Script] adapter (v0.1.0) by Voltaism\n  - [Unloaded] [Script] agent-tools (v0.1.0) by Voltaism\n  - [Loaded] [Script] api-lib (v0.1.1) by Voltaism\n  - [Unloaded] [Script] assets-manager (v0.1.0) by Voltaism\n  - [Unloaded] [Script] base-classes (v0.1.0) by Voltaism\n  - [Unloaded] [Script] classlib (v1.18.4) by Timmy - ClassLib\n  - [Loaded] [Script] clogs-bridge (v0.1.0) by Voltaism\n  - [Loaded] [Script] collider (v0.1.0) by Voltaism\n  - [Loaded] [Script] collider-external (v0.1.0) by Voltaism\n  - [Unloaded] [Script] configurator (v0.1.0) by Voltaism\n  - [Unloaded] [Script] csst (v0.1.0) by DeadlyKungFuNinja - Clientside synced traces\n  - [Unloaded] [Script] default-characters (v1.2.3) by nanos world™ - Default Characters\n  - [Unloaded] [Script] default-weapons (v1.4.1) by nanos world™ - Default Weapons\n  - [Unloaded] [Script] doors (v0.1.0) by Voltaism\n  - [Loaded] [Script] events (v0.1.0) by Voltaism\n  - [Loaded] [Script] events-fixture-alpha (v0.1.0) by Voltaism - events fixture alpha\n  - [Loaded] [Script] events-fixture-beta (v0.1.0) by Voltaism - events fixture beta\n  - [Loaded] [Script] events-fixture-native (v0.1.0) by Voltaism - events native fixture\n  - [Unloaded] [Script] horror-sound-engine (v0.1.0) by Voltaism\n  - [Loaded] [Script] middleware (v0.1.0) by Voltaism\n  - [Unloaded] [Script] modularity (v0.2.0-dev) by Voltaism\n  - [Unloaded] [Script] nact (v0.1.0) by DeadlyKungFuNinja - Nanos Advanced Combat Tactics\n  - [Unloaded] [Script] nact2 (v0.2.0) by DeadlyKungFuNinja - Nanos Advanced Combat Tactics - Refactor\n  - [Unloaded] [GameMode] nanosduty (v0.1.12) by Nogitsu & Voltaism - Nanos Duty\n  - [Unloaded] [Script] nmrp-locale (v1.0.0) by No More RP (JustGodWork) - NMRP Locale\n  - [Unloaded] [Script] orchestra (v0.1.0) by Voltaism\n  - [Unloaded] [Script] orchestra-attributes (v0.1.0) by Voltaism\n  - [Unloaded] [Script] orchestra-easy-routing (v0.1.0) by Voltaism\n  - [Unloaded] [Script] orchestra-lobby (v0.1.0) by Voltaism\n  - [Unloaded] [Script] orchestra-matchmaking (v0.1.0) by Voltaism\n  - [Unloaded] [Script] orchestra-rounds (v0.1.0) by Voltaism\n  - [Unloaded] [GameMode] passage (v0.1.0) by Voltaism\n  - [Loaded] [Script] passage-0 (v0.1.0) by Voltaism\n  - [Unloaded] [Script] passage-lobby (v0.1.0) by Voltaism\n  - [Unloaded] [Script] pickable-inventory (v0.1.0) by Voltaism\n  - [Unloaded] [Script] pickable-inventory-2 (v0.1.0) by Voltaism\n  - [Unloaded] [Script] rounds (v0.4.0) by Voltaism\n  - [Unloaded] [Script] vai (v0.1.0) by Voltaism\n  - [Loaded] [Script] vclass (v0.1.0-dev) by Voltaism\n  - [Loaded] [Script] vclass-fixture-alpha (v0.1.0) by Voltaism - vclass fixture alpha\n  - [Loaded] [Script] vclass-fixture-beta (v0.1.0) by Voltaism - vclass fixture beta\n  - [Unloaded] [Script] vclass-legacy (v0.1.0-dev) by Voltaism - vclass\n  - [Unloaded] [Script] vclass-tester-legacy (v0.1.0-dev) by Voltaism - vclass-tester\n  - [Unloaded] [Script] vconfig (v0.1.0) by Voltaism\n  - [Unloaded] [Script] vdimension (v0.1.0) by Voltaism\n  - [Unloaded] [Script] vhelicopter (v0.1.0-dev) by Voltaism\n  - [Loaded] [Script] vnetworking (v0.1.0-dev) by Voltaism\n  - [Loaded] [Script] vnetworking-benchmark (v0.1.0) by Voltaism\n  - [Loaded] [Script] vperms (v0.1.0) by Voltaism\n  - [Unloaded] [Script] vperms-tester (v0.0.1) by Voltaism\n  - [Unloaded] [Script] vui (v0.1.0) by Voltaism\n  - [Unloaded] [GameMode] vzombies (v3.1.0-dev) by Voltaism","status":"completed","truncated":false}
+2026-10-10 11:14:39 WARNING  Server Tick time too high! Server may be overloaded or stuck. Tick Duration: 56.23ms (17/s). Average: 35.62ms (28/s). Configured: 33.33ms (30/s).
+2026-10-10 11:14:40  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:42  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:44  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:46  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:47    INFO  CONSOLE: 'middleware_command 7b226964223a223531643263636363663430363430366631626264333333636434356130623330222c22636f6d6d616e64223a226c6973745f7061636b61676573222c2261726773223a5b226c6f61646564225d7d'.
+2026-10-10 11:14:47  SCRIPT  [middleware] COMMAND_BEGIN 51d2ccccf406406f1bbd333cd45a0b30 list_packages
+2026-10-10 11:14:47  SCRIPT  [middleware] === Loaded Packages (17) ===
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] api-lib (v0.1.1) by Voltaism
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] clogs-bridge (v0.1.0) by Voltaism
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] collider (v0.1.0) by Voltaism
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] collider-external (v0.1.0) by Voltaism
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Map] default-blank-map (v1.0.0) by nanos world™ - Blank Map
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] events (v0.1.0) by Voltaism
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] events-fixture-alpha (v0.1.0) by Voltaism - events fixture alpha
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] events-fixture-beta (v0.1.0) by Voltaism - events fixture beta
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] events-fixture-native (v0.1.0) by Voltaism - events native fixture
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] middleware (v0.1.0) by Voltaism
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] passage-0 (v0.1.0) by Voltaism
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] vclass (v0.1.0-dev) by Voltaism
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] vclass-fixture-alpha (v0.1.0) by Voltaism - vclass fixture alpha
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] vclass-fixture-beta (v0.1.0) by Voltaism - vclass fixture beta
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] vnetworking (v0.1.0-dev) by Voltaism
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] vnetworking-benchmark (v0.1.0) by Voltaism
+2026-10-10 11:14:47  SCRIPT  [middleware]   - [Script] vperms (v0.1.0) by Voltaism
+2026-10-10 11:14:47  SCRIPT  [middleware] COMMAND_END 51d2ccccf406406f1bbd333cd45a0b30 {"command":"list_packages","id":"51d2ccccf406406f1bbd333cd45a0b30","ok":true,"output":"=== Loaded Packages (17) ===\n  - [Script] api-lib (v0.1.1) by Voltaism\n  - [Script] clogs-bridge (v0.1.0) by Voltaism\n  - [Script] collider (v0.1.0) by Voltaism\n  - [Script] collider-external (v0.1.0) by Voltaism\n  - [Map] default-blank-map (v1.0.0) by nanos world™ - Blank Map\n  - [Script] events (v0.1.0) by Voltaism\n  - [Script] events-fixture-alpha (v0.1.0) by Voltaism - events fixture alpha\n  - [Script] events-fixture-beta (v0.1.0) by Voltaism - events fixture beta\n  - [Script] events-fixture-native (v0.1.0) by Voltaism - events native fixture\n  - [Script] middleware (v0.1.0) by Voltaism\n  - [Script] passage-0 (v0.1.0) by Voltaism\n  - [Script] vclass (v0.1.0-dev) by Voltaism\n  - [Script] vclass-fixture-alpha (v0.1.0) by Voltaism - vclass fixture alpha\n  - [Script] vclass-fixture-beta (v0.1.0) by Voltaism - vclass fixture beta\n  - [Script] vnetworking (v0.1.0-dev) by Voltaism\n  - [Script] vnetworking-benchmark (v0.1.0) by Voltaism\n  - [Script] vperms (v0.1.0) by Voltaism","status":"completed","truncated":false}
+2026-10-10 11:14:48    INFO  CONSOLE: 'middleware_command 7b226964223a223037613835393235636133656236653132626135343531393462626230633862222c22636f6d6d616e64223a226c6973745f7061636b61676573222c2261726773223a5b222d2d616c6c225d7d'.
+2026-10-10 11:14:48  SCRIPT  [middleware] COMMAND_BEGIN 07a85925ca3eb6e12ba545194bbb0c8b list_packages
+2026-10-10 11:14:48  SCRIPT  [middleware] === Installed Packages (52) ===
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] adapter (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] agent-tools (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] api-lib (v0.1.1) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] assets-manager (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] base-classes (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] classlib (v1.18.4) by Timmy - ClassLib
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] clogs-bridge (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] collider (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] collider-external (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] configurator (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] csst (v0.1.0) by DeadlyKungFuNinja - Clientside synced traces
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] default-characters (v1.2.3) by nanos world™ - Default Characters
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] default-weapons (v1.4.1) by nanos world™ - Default Weapons
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] doors (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] events (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] events-fixture-alpha (v0.1.0) by Voltaism - events fixture alpha
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] events-fixture-beta (v0.1.0) by Voltaism - events fixture beta
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] events-fixture-native (v0.1.0) by Voltaism - events native fixture
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] horror-sound-engine (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] middleware (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] modularity (v0.2.0-dev) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] nact (v0.1.0) by DeadlyKungFuNinja - Nanos Advanced Combat Tactics
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] nact2 (v0.2.0) by DeadlyKungFuNinja - Nanos Advanced Combat Tactics - Refactor
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [GameMode] nanosduty (v0.1.12) by Nogitsu & Voltaism - Nanos Duty
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] nmrp-locale (v1.0.0) by No More RP (JustGodWork) - NMRP Locale
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] orchestra (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] orchestra-attributes (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] orchestra-easy-routing (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] orchestra-lobby (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] orchestra-matchmaking (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] orchestra-rounds (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [GameMode] passage (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] passage-0 (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] passage-lobby (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] pickable-inventory (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] pickable-inventory-2 (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] rounds (v0.4.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] vai (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] vclass (v0.1.0-dev) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] vclass-fixture-alpha (v0.1.0) by Voltaism - vclass fixture alpha
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] vclass-fixture-beta (v0.1.0) by Voltaism - vclass fixture beta
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] vclass-legacy (v0.1.0-dev) by Voltaism - vclass
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] vclass-tester-legacy (v0.1.0-dev) by Voltaism - vclass-tester
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] vconfig (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] vdimension (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] vhelicopter (v0.1.0-dev) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] vnetworking (v0.1.0-dev) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] vnetworking-benchmark (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Loaded] [Script] vperms (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] vperms-tester (v0.0.1) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [Script] vui (v0.1.0) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware]   - [Unloaded] [GameMode] vzombies (v3.1.0-dev) by Voltaism
+2026-10-10 11:14:48  SCRIPT  [middleware] COMMAND_END 07a85925ca3eb6e12ba545194bbb0c8b {"command":"list_packages","id":"07a85925ca3eb6e12ba545194bbb0c8b","ok":true,"output":"=== Installed Packages (52) ===\n  - [Unloaded] [Script] adapter (v0.1.0) by Voltaism\n  - [Unloaded] [Script] agent-tools (v0.1.0) by Voltaism\n  - [Loaded] [Script] api-lib (v0.1.1) by Voltaism\n  - [Unloaded] [Script] assets-manager (v0.1.0) by Voltaism\n  - [Unloaded] [Script] base-classes (v0.1.0) by Voltaism\n  - [Unloaded] [Script] classlib (v1.18.4) by Timmy - ClassLib\n  - [Loaded] [Script] clogs-bridge (v0.1.0) by Voltaism\n  - [Loaded] [Script] collider (v0.1.0) by Voltaism\n  - [Loaded] [Script] collider-external (v0.1.0) by Voltaism\n  - [Unloaded] [Script] configurator (v0.1.0) by Voltaism\n  - [Unloaded] [Script] csst (v0.1.0) by DeadlyKungFuNinja - Clientside synced traces\n  - [Unloaded] [Script] default-characters (v1.2.3) by nanos world™ - Default Characters\n  - [Unloaded] [Script] default-weapons (v1.4.1) by nanos world™ - Default Weapons\n  - [Unloaded] [Script] doors (v0.1.0) by Voltaism\n  - [Loaded] [Script] events (v0.1.0) by Voltaism\n  - [Loaded] [Script] events-fixture-alpha (v0.1.0) by Voltaism - events fixture alpha\n  - [Loaded] [Script] events-fixture-beta (v0.1.0) by Voltaism - events fixture beta\n  - [Loaded] [Script] events-fixture-native (v0.1.0) by Voltaism - events native fixture\n  - [Unloaded] [Script] horror-sound-engine (v0.1.0) by Voltaism\n  - [Loaded] [Script] middleware (v0.1.0) by Voltaism\n  - [Unloaded] [Script] modularity (v0.2.0-dev) by Voltaism\n  - [Unloaded] [Script] nact (v0.1.0) by DeadlyKungFuNinja - Nanos Advanced Combat Tactics\n  - [Unloaded] [Script] nact2 (v0.2.0) by DeadlyKungFuNinja - Nanos Advanced Combat Tactics - Refactor\n  - [Unloaded] [GameMode] nanosduty (v0.1.12) by Nogitsu & Voltaism - Nanos Duty\n  - [Unloaded] [Script] nmrp-locale (v1.0.0) by No More RP (JustGodWork) - NMRP Locale\n  - [Unloaded] [Script] orchestra (v0.1.0) by Voltaism\n  - [Unloaded] [Script] orchestra-attributes (v0.1.0) by Voltaism\n  - [Unloaded] [Script] orchestra-easy-routing (v0.1.0) by Voltaism\n  - [Unloaded] [Script] orchestra-lobby (v0.1.0) by Voltaism\n  - [Unloaded] [Script] orchestra-matchmaking (v0.1.0) by Voltaism\n  - [Unloaded] [Script] orchestra-rounds (v0.1.0) by Voltaism\n  - [Unloaded] [GameMode] passage (v0.1.0) by Voltaism\n  - [Loaded] [Script] passage-0 (v0.1.0) by Voltaism\n  - [Unloaded] [Script] passage-lobby (v0.1.0) by Voltaism\n  - [Unloaded] [Script] pickable-inventory (v0.1.0) by Voltaism\n  - [Unloaded] [Script] pickable-inventory-2 (v0.1.0) by Voltaism\n  - [Unloaded] [Script] rounds (v0.4.0) by Voltaism\n  - [Unloaded] [Script] vai (v0.1.0) by Voltaism\n  - [Loaded] [Script] vclass (v0.1.0-dev) by Voltaism\n  - [Loaded] [Script] vclass-fixture-alpha (v0.1.0) by Voltaism - vclass fixture alpha\n  - [Loaded] [Script] vclass-fixture-beta (v0.1.0) by Voltaism - vclass fixture beta\n  - [Unloaded] [Script] vclass-legacy (v0.1.0-dev) by Voltaism - vclass\n  - [Unloaded] [Script] vclass-tester-legacy (v0.1.0-dev) by Voltaism - vclass-tester\n  - [Unloaded] [Script] vconfig (v0.1.0) by Voltaism\n  - [Unloaded] [Script] vdimension (v0.1.0) by Voltaism\n  - [Unloaded] [Script] vhelicopter (v0.1.0-dev) by Voltaism\n  - [Loaded] [Script] vnetworking (v0.1.0-dev) by Voltaism\n  - [Loaded] [Script] vnetworking-benchmark (v0.1.0) by Voltaism\n  - [Loaded] [Script] vperms (v0.1.0) by Voltaism\n  - [Unloaded] [Script] vperms-tester (v0.0.1) by Voltaism\n  - [Unloaded] [Script] vui (v0.1.0) by Voltaism\n  - [Unloaded] [GameMode] vzombies (v3.1.0-dev) by Voltaism","status":"completed","truncated":false}
+2026-10-10 11:14:48  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:49    INFO  CONSOLE: 'middleware_command 7b226964223a223162663131376563333730616539393630333630313339646133636463663634222c22636f6d6d616e64223a226c6973745f7061636b61676573222c2261726773223a5b22626f677573225d7d'.
+2026-10-10 11:14:49  SCRIPT  [middleware] COMMAND_BEGIN 1bf117ec370ae9960360139da3cdcf64 list_packages
+2026-10-10 11:14:49   S_ERR  [middleware] Usage: list_packages [loaded|all|--all]
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:336: in local 'handler'
+	- [4] [middleware/Shared/Commands.lua]:130: in function <[string "middleware/Shared/Commands.lua"]:120>
+	- [5] [middleware/Shared/Commands.lua]:132: in field 'RunCommand'
+	- [6] [middleware/Server/Commands.lua]:40: in function <[string "middleware/Server/Commands.lua"]:21>
+2026-10-10 11:14:49  SCRIPT  [middleware] COMMAND_END 1bf117ec370ae9960360139da3cdcf64 {"code":"COMMAND_FAILED","command":"list_packages","error":"Usage: list_packages [loaded|all|--all]","id":"1bf117ec370ae9960360139da3cdcf64","ok":false,"output":"Usage: list_packages [loaded|all|--all]","status":"failed","truncated":false}
+2026-10-10 11:14:50  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:50    INFO  CONSOLE: 'middleware_command 7b226964223a223638636238393239636263636339396334326430303865363230333339373230222c22636f6d6d616e64223a226c6973745f7061636b61676573222c2261726773223a5b226c6f61646564206578747261225d7d'.
+2026-10-10 11:14:50  SCRIPT  [middleware] COMMAND_BEGIN 68cb8929cbccc99c42d008e620339720 list_packages
+2026-10-10 11:14:50   S_ERR  [middleware] Usage: list_packages [loaded|all|--all]
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:336: in local 'handler'
+	- [4] [middleware/Shared/Commands.lua]:130: in function <[string "middleware/Shared/Commands.lua"]:120>
+	- [5] [middleware/Shared/Commands.lua]:132: in field 'RunCommand'
+	- [6] [middleware/Server/Commands.lua]:40: in function <[string "middleware/Server/Commands.lua"]:21>
+2026-10-10 11:14:50  SCRIPT  [middleware] COMMAND_END 68cb8929cbccc99c42d008e620339720 {"code":"COMMAND_FAILED","command":"list_packages","error":"Usage: list_packages [loaded|all|--all]","id":"68cb8929cbccc99c42d008e620339720","ok":false,"output":"Usage: list_packages [loaded|all|--all]","status":"failed","truncated":false}
+2026-10-10 11:14:52  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:54  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:55    INFO  CONSOLE: 'package unload clogs-bridge'.
+2026-10-10 11:14:55    INFO  Package 'clogs-bridge' unloaded.
+2026-10-10 11:14:56  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:14:58  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:15:00  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:15:00    INFO  CONSOLE: 'middleware_command 7b226964223a226364396235386639623831353738313866656336386164386562343731633638222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b22616c6c222c22436f6e736f6c652e4572726f7228277265766965772d6e61746976652d776974686f75742d6272696467652729225d7d'.
+2026-10-10 11:15:00  SCRIPT  [middleware] COMMAND_BEGIN cd9b58f9b8157818fec68ad8eb471c68 client_lua_run
+2026-10-10 11:15:00  SCRIPT  [middleware] ClientLuaResult cd9b58f9b8157818fec68ad8eb471c68 player=1 ok=true {"output":"OK (No return value)"}
+2026-10-10 11:15:00  SCRIPT  [middleware] COMMAND_END cd9b58f9b8157818fec68ad8eb471c68 {"clients":[{"ok":true,"output":"OK (No return value)","player":1}],"command":"client_lua_run","id":"cd9b58f9b8157818fec68ad8eb471c68","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-10 11:15:00   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):
+  [Origin: runtime, Severity: ScriptingError, Seq: 8, Captured: 1791623700841 ms (client), Sent: 1791623700841 ms (client), Received: 1791623700869 ms (server)]
+2026-10-10 11:15:00   S_ERR  [middleware] review-native-without-bridge
+	- [1] [client_lua]:1: in upvalue 'chunk'
+	- [2] [middleware/Shared/Diagnostics.lua]:524: in function <[string "middleware/Shared/Diagnostics.lua"]:523>
+	- [3] [middleware/Shared/Diagnostics.lua]:523: in field 'EvalSnippet'
+	- [4] [middleware/Client/Commands.lua]:10: in function <[string "middleware/Client/Commands.lua"]:5>
+	- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'
+	- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'
+	- [3] [middleware/Server/Diagnostics.lua]:428: in function <[string "middleware/Server/Diagnostics.lua"]:403>
+2026-10-10 11:15:02  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:15:04  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:15:06  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:15:08  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:15:10  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:15:12  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:15:14  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:15:16  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:15:18  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.1
+2026-10-10 11:15:19    INFO  CONSOLE: 'package reload all'.
+2026-10-10 11:15:19    INFO  Package 'api-lib' unloaded.
+2026-10-10 11:15:19    INFO  Package 'middleware' unloaded.
+2026-10-10 11:15:19    INFO  Package 'collider' unloaded.
+2026-10-10 11:15:19    INFO  Package 'collider-external' unloaded.
+2026-10-10 11:15:19    INFO  Package 'events' unloaded.
+2026-10-10 11:15:19    INFO  Package 'passage-0' unloaded.
+2026-10-10 11:15:19    INFO  Package 'events-fixture-native' unloaded.
+2026-10-10 11:15:19  SCRIPT  [events-fixture-alpha] EVENTS_OWNER_UNLOAD package=events-fixture-alpha removed=0 failures=0 unloading=true
+2026-10-10 11:15:19    INFO  Package 'events-fixture-alpha' unloaded.
+2026-10-10 11:15:19  SCRIPT  [events-fixture-beta] EVENTS_OWNER_UNLOAD package=events-fixture-beta removed=0 failures=0 unloading=true
+2026-10-10 11:15:19    INFO  Package 'events-fixture-beta' unloaded.
+2026-10-10 11:15:19    INFO  Package 'vnetworking' unloaded.
+2026-10-10 11:15:19    INFO  Package 'vnetworking-benchmark' unloaded.
+2026-10-10 11:15:19    INFO  Package 'vclass' unloaded.
+2026-10-10 11:15:19    INFO  Package 'vclass-fixture-alpha' unloaded.
+2026-10-10 11:15:19    INFO  Package 'vclass-fixture-beta' unloaded.
+2026-10-10 11:15:19    INFO  Package 'vperms' unloaded.
+2026-10-10 11:15:19    INFO  Package 'default-blank-map' unloaded.
+2026-10-10 11:15:19    INFO  Loading Package 'api-lib' (0.1.1)...
+2026-10-10 11:15:19    INFO  Package 'api-lib' (0.1.1) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'middleware' (0.1.0)...
+2026-10-10 11:15:19  SCRIPT  [middleware] Readiness reset
+2026-10-10 11:15:19    INFO  Package 'middleware' (0.1.0) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'collider' (0.1.0)...
+2026-10-10 11:15:19    INFO  Package 'collider' (0.1.0) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'collider-external' (0.1.0)...
+2026-10-10 11:15:19    INFO  Package 'collider-external' (0.1.0) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'events' (0.1.0)...
+2026-10-10 11:15:19    INFO  Package 'events' (0.1.0) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'passage-0' (0.1.0)...
+2026-10-10 11:15:19  SCRIPT  [passage-0] [passage-0] Server initialized.
+2026-10-10 11:15:19    INFO  Package 'passage-0' (0.1.0) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'events-fixture-native' (0.1.0)...
+2026-10-10 11:15:19    INFO  Package 'events-fixture-native' (0.1.0) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'events-fixture-alpha' (0.1.0)...
+2026-10-10 11:15:19    INFO  Package 'events-fixture-alpha' (0.1.0) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'events-fixture-beta' (0.1.0)...
+2026-10-10 11:15:19    INFO  Package 'events-fixture-beta' (0.1.0) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'vnetworking' (0.1.0-dev)...
+2026-10-10 11:15:19    INFO  Package 'vnetworking' (0.1.0-dev) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'vnetworking-benchmark' (0.1.0)...
+2026-10-10 11:15:19   S_ERR  [vnetworking-benchmark] [VNetBench] Unexpected package 'api-lib' is loaded. Unload it from Config.toml [game].packages before benchmarking.
+	- [1] [vnetworking-benchmark/Server/Validation.lua]:20: in field 'CheckLoadedPackages'
+	- [2] [vnetworking-benchmark/Server/Index.lua]:13: in main chunk
+2026-10-10 11:15:19  S_WARN  [vnetworking-benchmark] [VNetBench] Package environment warning: extra packages loaded.
+	- [1] [vnetworking-benchmark/Server/Index.lua]:14: in main chunk
+2026-10-10 11:15:19    INFO  Package 'vnetworking-benchmark' (0.1.0) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'vclass' (0.1.0-dev)...
+2026-10-10 11:15:19    INFO  Package 'vclass' (0.1.0-dev) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'vclass-fixture-alpha' (0.1.0)...
+2026-10-10 11:15:19    INFO  Package 'vclass-fixture-alpha' (0.1.0) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'vclass-fixture-beta' (0.1.0)...
+2026-10-10 11:15:19    INFO  Package 'vclass-fixture-beta' (0.1.0) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'vperms' (0.1.0)...
+2026-10-10 11:15:19  SCRIPT  [vperms] Initialized successfully. 5 groups registered.
+2026-10-10 11:15:19    INFO  Package 'vperms' (0.1.0) loaded.
+2026-10-10 11:15:19    INFO  Loading Package 'default-blank-map' (1.0.0)...
+2026-10-10 11:15:19    INFO  Package 'default-blank-map' (1.0.0) loaded.
+2026-10-10 11:15:19 WARNING  Server Tick time extremely high! Server may be very overloaded or stuck. Tick Duration: 131.74ms (7/s). Average: 43.17ms (23/s). Configured: 33.33ms (30/s).
+2026-10-10 11:15:19  SCRIPT  [middleware] Player ready: Voltaism (ID: 1)
+2026-10-10 11:15:19  SCRIPT  [api-lib] Cache is up to date
+2026-10-10 11:15:19  SCRIPT  [api-lib] Ready
+2026-10-10 11:15:21  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.7
+2026-10-10 11:15:23  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:25  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:26    INFO  CONSOLE: 'middleware_command 7b226964223a226339343130386236343433613663366135653735656338326434333262316536222c22636f6d6d616e64223a226c6973745f7061636b61676573222c2261726773223a5b5d7d'.
+2026-10-10 11:15:26  SCRIPT  [middleware] COMMAND_BEGIN c94108b6443a6c6a5e75ec82d432b1e6 list_packages
+2026-10-10 11:15:26  SCRIPT  [middleware] === Loaded Packages (16) ===
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] api-lib (v0.1.1) by Voltaism
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] collider (v0.1.0) by Voltaism
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] collider-external (v0.1.0) by Voltaism
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Map] default-blank-map (v1.0.0) by nanos world™ - Blank Map
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] events (v0.1.0) by Voltaism
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] events-fixture-alpha (v0.1.0) by Voltaism - events fixture alpha
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] events-fixture-beta (v0.1.0) by Voltaism - events fixture beta
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] events-fixture-native (v0.1.0) by Voltaism - events native fixture
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] middleware (v0.1.0) by Voltaism
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] passage-0 (v0.1.0) by Voltaism
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] vclass (v0.1.0-dev) by Voltaism
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] vclass-fixture-alpha (v0.1.0) by Voltaism - vclass fixture alpha
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] vclass-fixture-beta (v0.1.0) by Voltaism - vclass fixture beta
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] vnetworking (v0.1.0-dev) by Voltaism
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] vnetworking-benchmark (v0.1.0) by Voltaism
+2026-10-10 11:15:26  SCRIPT  [middleware]   - [Script] vperms (v0.1.0) by Voltaism
+2026-10-10 11:15:26  SCRIPT  [middleware] COMMAND_END c94108b6443a6c6a5e75ec82d432b1e6 {"command":"list_packages","id":"c94108b6443a6c6a5e75ec82d432b1e6","ok":true,"output":"=== Loaded Packages (16) ===\n  - [Script] api-lib (v0.1.1) by Voltaism\n  - [Script] collider (v0.1.0) by Voltaism\n  - [Script] collider-external (v0.1.0) by Voltaism\n  - [Map] default-blank-map (v1.0.0) by nanos world™ - Blank Map\n  - [Script] events (v0.1.0) by Voltaism\n  - [Script] events-fixture-alpha (v0.1.0) by Voltaism - events fixture alpha\n  - [Script] events-fixture-beta (v0.1.0) by Voltaism - events fixture beta\n  - [Script] events-fixture-native (v0.1.0) by Voltaism - events native fixture\n  - [Script] middleware (v0.1.0) by Voltaism\n  - [Script] passage-0 (v0.1.0) by Voltaism\n  - [Script] vclass (v0.1.0-dev) by Voltaism\n  - [Script] vclass-fixture-alpha (v0.1.0) by Voltaism - vclass fixture alpha\n  - [Script] vclass-fixture-beta (v0.1.0) by Voltaism - vclass fixture beta\n  - [Script] vnetworking (v0.1.0-dev) by Voltaism\n  - [Script] vnetworking-benchmark (v0.1.0) by Voltaism\n  - [Script] vperms (v0.1.0) by Voltaism","status":"completed","truncated":false}
+2026-10-10 11:15:27  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:27    INFO  CONSOLE: 'middleware_command 7b226964223a226565366438346535313835393766653865313065346562386563306531323731222c22636f6d6d616e64223a226c75615f72756e222c2261726773223a5b2272657475726e20277265766965772d6c617465722d7375636365737327225d7d'.
+2026-10-10 11:15:27  SCRIPT  [middleware] COMMAND_BEGIN ee6d84e518597fe8e10e4eb8ec0e1271 lua_run
+2026-10-10 11:15:27  SCRIPT  [middleware] [lua_run] Executing: return 'review-later-success'
+2026-10-10 11:15:27  SCRIPT  [middleware] [lua_run] Result: review-later-success
+2026-10-10 11:15:27  SCRIPT  [middleware] COMMAND_END ee6d84e518597fe8e10e4eb8ec0e1271 {"command":"lua_run","id":"ee6d84e518597fe8e10e4eb8ec0e1271","ok":true,"output":"[lua_run] Executing: return 'review-later-success'\n[lua_run] Result: review-later-success","status":"completed","truncated":false}
+2026-10-10 11:15:28    INFO  CONSOLE: 'middleware_command 7b226964223a223035363430373537376665376533633939353365663363616632653434366466222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b22616c6c222c2272657475726e20277265766965772d6c617465722d636c69656e742d7375636365737327225d7d'.
+2026-10-10 11:15:28  SCRIPT  [middleware] COMMAND_BEGIN 056407577fe7e3c9953ef3caf2e446df client_lua_run
+2026-10-10 11:15:28  SCRIPT  [middleware] ClientLuaResult 056407577fe7e3c9953ef3caf2e446df player=1 ok=true {"output":"review-later-client-success"}
+2026-10-10 11:15:28  SCRIPT  [middleware] COMMAND_END 056407577fe7e3c9953ef3caf2e446df {"clients":[{"ok":true,"output":"review-later-client-success","player":1}],"command":"client_lua_run","id":"056407577fe7e3c9953ef3caf2e446df","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-10 11:15:29  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:31  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:33  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:35  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:37  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:39  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:41  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:43  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:45  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:47  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:49  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:51  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:53  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:55  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:57  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:15:59  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8
+2026-10-10 11:16:01  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=3.8
+2026-10-10 11:16:03  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=5.8
+2026-10-10 11:16:05  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=7.8
+2026-10-10 11:16:07  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=9.8
+2026-10-10 11:16:09    INFO  Player 'Voltaism' ('<REDACTED_IP>' - '748eb4e6-60fd-43b4-8415-55f94d893221' - '76561197972837186') has disconnected. Reason: 5003 (Problem Detected Locally - Connection dropped)
+2026-10-10 11:16:09  SCRIPT  [middleware] Heartbeat removed: 1
+2026-10-10 11:17:35    INFO  Closing the server with love and peace...
+2026-10-10 11:17:35    INFO  Package 'api-lib' unloaded.
+2026-10-10 11:17:35    INFO  Package 'middleware' unloaded.
+2026-10-10 11:17:35    INFO  Package 'collider' unloaded.
+2026-10-10 11:17:35    INFO  Package 'collider-external' unloaded.
+2026-10-10 11:17:35    INFO  Package 'events' unloaded.
+2026-10-10 11:17:35    INFO  Package 'passage-0' unloaded.
+2026-10-10 11:17:35    INFO  Package 'events-fixture-native' unloaded.
+2026-10-10 11:17:35  SCRIPT  [events-fixture-alpha] EVENTS_OWNER_UNLOAD package=events-fixture-alpha removed=0 failures=0 unloading=true
+2026-10-10 11:17:35    INFO  Package 'events-fixture-alpha' unloaded.
+2026-10-10 11:17:35  SCRIPT  [events-fixture-beta] EVENTS_OWNER_UNLOAD package=events-fixture-beta removed=0 failures=0 unloading=true
+2026-10-10 11:17:35    INFO  Package 'events-fixture-beta' unloaded.
+2026-10-10 11:17:35    INFO  Package 'vnetworking' unloaded.
+2026-10-10 11:17:35    INFO  Package 'vnetworking-benchmark' unloaded.
+2026-10-10 11:17:35    INFO  Package 'vclass' unloaded.
+2026-10-10 11:17:35    INFO  Package 'vclass-fixture-alpha' unloaded.
+2026-10-10 11:17:35    INFO  Package 'vclass-fixture-beta' unloaded.
+2026-10-10 11:17:35    INFO  Package 'vperms' unloaded.
+2026-10-10 11:17:35    INFO  Package 'default-blank-map' unloaded.
+2026-10-10 11:17:36    INFO  Closing connections...
+2026-10-10 11:17:37    INFO  Server was successfully closed with passion!

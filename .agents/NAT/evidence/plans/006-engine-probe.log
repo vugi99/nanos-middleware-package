@@ -1,0 +1,41 @@
+# Task 006 Engine API & Console Argument Probe Log
+Date: 2026-10-08
+Engine: Nanos World 1.157.1
+Side: Server
+
+## 1. Engine Version
+Command: lua_run return Server.GetVersion()
+Result: 1.157.1
+
+## 2. Server.GetPackages(true)
+Command: lua_run local p = Server.GetPackages(true); local r = {}; for i, v in ipairs(p) do table.insert(r, v.name .. " (type=" .. tostring(v.type) .. ", v=" .. tostring(v.version) .. ", auth=" .. tostring(v.author) .. ", title=" .. tostring(v.title) .. ")") end; return table.concat(r, "; ")
+Result:
+api-lib (type=1, v=0.1.1, auth=Voltaism, title=api-lib); clogs-bridge (type=1, v=0.1.0, auth=Voltaism, title=clogs-bridge); middleware (type=1, v=0.1.0, auth=Voltaism, title=middleware); agent-tools (type=1, v=0.1.0, auth=Voltaism, title=agent-tools); collider (type=1, v=0.1.0, auth=Voltaism, title=collider); collider-external (type=1, v=0.1.0, auth=Voltaism, title=collider-external); events (type=1, v=0.1.0, auth=Voltaism, title=events); passage-0 (type=1, v=0.1.0, auth=Voltaism, title=passage-0); events-fixture-native (type=1, v=0.1.0, auth=Voltaism, title=events native fixture); events-fixture-alpha (type=1, v=0.1.0, auth=Voltaism, title=events fixture alpha); events-fixture-beta (type=1, v=0.1.0, auth=Voltaism, title=events fixture beta); vnetworking (type=1, v=0.1.0-dev, auth=Voltaism, title=vnetworking); vnetworking-benchmark (type=1, v=0.1.0, auth=Voltaism, title=vnetworking-benchmark); vclass (type=1, v=0.1.0-dev, auth=Voltaism, title=vclass); vclass-fixture-alpha (type=1, v=0.1.0, auth=Voltaism, title=vclass fixture alpha); vclass-fixture-beta (type=1, v=0.1.0, auth=Voltaism, title=vclass fixture beta); vperms (type=1, v=0.1.0, auth=Voltaism, title=vperms); default-blank-map (type=16, v=1.0.0, auth=nanos world™, title=Blank Map)
+
+Observed descriptor table schema:
+- name: string
+- title: string
+- type: integer (PackageType)
+- version: string
+- author: string
+
+## 3. Server.GetPackages(false) (all installed)
+Command: lua_run local p = Server.GetPackages(false); return "count=" .. tostring(#p)
+Result: count=51
+
+## 4. Server.IsPackageLoaded(name)
+Command: lua_run return tostring(Server.IsPackageLoaded("agent-tools")) .. " / " .. tostring(Server.IsPackageLoaded("sandbox"))
+Result: true / false
+
+## 5. Console Command Variadic Arguments
+Command: test_arg_probe
+Output: PROBE_ARGS count=0 args=
+
+Command: test_arg_probe all
+Output: PROBE_ARGS count=1 args=1=string:all
+
+Command: test_arg_probe --all
+Output: PROBE_ARGS count=1 args=1=string:--all
+
+Command: test_arg_probe extra other
+Output: PROBE_ARGS count=2 args=1=string:extra, 2=string:other

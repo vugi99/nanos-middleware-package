@@ -1,0 +1,92 @@
+{
+  "cursor": {
+    "run_id": "6d265441612b6f506b86c646",
+    "inode": 392521,
+    "offset": 196295
+  },
+  "output": "2026-10-16 15:16:15    INFO  CONSOLE: 'middleware_command 7b226964223a226162663932333963343432346436306638613834353931666364633533653933222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b2272657475726e2029225d7d'.\n2026-10-16 15:16:15  SCRIPT  [middleware] COMMAND_BEGIN abf9239c4424d60f8a84591fcdc53e93 client_lua_run\n2026-10-16 15:16:15  SCRIPT  [middleware] ClientLuaResult abf9239c4424d60f8a84591fcdc53e93 player=1 ok=false {\"output\":\"Syntax Error: [string \\\"client_lua\\\"]:1: unexpected symbol near ')'\"}\n2026-10-16 15:16:15  SCRIPT  [middleware] COMMAND_END abf9239c4424d60f8a84591fcdc53e93 {\"clients\":[{\"code\":\"LUA_COMPILE_ERROR\",\"ok\":false,\"output\":\"Syntax Error: [string \\\"client_lua\\\"]:1: unexpected symbol near ')'\",\"player\":1}],\"code\":\"LUA_COMPILE_ERROR\",\"command\":\"client_lua_run\",\"error\":\"Syntax Error: [string \\\"client_lua\\\"]:1: unexpected symbol near ')'\",\"id\":\"abf9239c4424d60f8a84591fcdc53e93\",\"ok\":false,\"output\":\"\",\"status\":\"failed\",\"truncated\":false}\n\nClient diagnostic snapshot: {\"readiness_health\": {\"server_started\": true, \"steam_connected\": true, \"server_ready\": true, \"clients_connected\": 1, \"clients_ready\": 1, \"connections_total\": 1, \"client_ready_events\": 4, \"disconnections_total\": 0, \"client_disconnected\": false, \"clients_connected_current\": 1, \"connected_players\": [\"Voltaism\"], \"ready_players\": [\"Voltaism\"], \"ready_player_ids\": [1], \"process_status\": \"alive\", \"server_memory\": {\"limit_mb\": 1024, \"rss_bytes\": 115060736, \"backend\": \"rss-watchdog\", \"run_id\": \"6d265441612b6f506b86c646\", \"unlimited\": false, \"cgroup_bytes\": null, \"cgroup_peak_bytes\": null}, \"server_memory_failure\": null, \"client_connection_errors\": [], \"client_errors\": []}, \"recent_diagnostics\": [\"2026-10-16 15:15:37   S_ERR  [vnetworking-benchmark] [VNetBench] Unexpected package 'api-lib' is loaded. Unload it from Config.toml [game].packages before benchmarking.\", \"2026-10-16 15:16:06   S_ERR  [clogs-bridge] 2026-10-16 15:16:06  ScriptingError  [Voltaism 1 76561197972837186] 2026-10-16 15:16:06   S_ERR  [middleware] Client diagnostic reply for request aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa could not be sent: [string \\\"middleware/Client/Tests/ClientReplyTransportT...\\\"]:176: transport rejected the diagnostic reply\", \"2026-10-16 15:16:06   S_ERR  [clogs-bridge] 2026-10-16 15:16:06  ScriptingError  [Voltaism 1 76561197972837186] 2026-10-16 15:16:06   S_ERR  [middleware] Client diagnostic reply for request aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa could not be sent: [string \\\"middleware/Client/Tests/ClientReplyTransportT...\\\"]:214: no usable transport\", \"2026-10-16 15:16:10  SCRIPT  [middleware] ClientLuaResult 58871ba21cc05c96bc2ce2e322beaf9f player=1 ok=true {\\\"output\\\":\\\"SHADOW_GREEN_008_B\\\"}\", \"2026-10-16 15:16:15  SCRIPT  [middleware] ClientLuaResult 89d497133e7073f1270984407b20a5a6 player=1 ok=true {\\\"output\\\":\\\"AFTER_GREEN_008_B\\\"}\", \"2026-10-16 15:16:15  SCRIPT  [middleware] ClientLuaResult abf9239c4424d60f8a84591fcdc53e93 player=1 ok=false {\\\"output\\\":\\\"Syntax Error: [string \\\\\\\"client_lua\\\\\\\"]:1: unexpected symbol near ')'\\\"}\", \"2026-10-16 15:16:15  SCRIPT  [middleware] COMMAND_END abf9239c4424d60f8a84591fcdc53e93 {\\\"clients\\\":[{\\\"code\\\":\\\"LUA_COMPILE_ERROR\\\",\\\"ok\\\":false,\\\"output\\\":\\\"Syntax Error: [string \\\\\\\"client_lua\\\\\\\"]:1: unexpected symbol near ')'\\\",\\\"player\\\":1}],\\\"code\\\":\\\"LUA_COMPILE_ERROR\\\",\\\"command\\\":\\\"client_lua_run\\\",\\\"error\\\":\\\"Syntax Error: [string \\\\\\\"client_lua\\\\\\\"]:1: unexpected symbol near ')'\\\",\\\"id\\\":\\\"abf9239c4424d60f8a84591fcdc53e93\\\",\\\"ok\\\":false,\\\"output\\\":\\\"\\\",\\\"status\\\":\\\"failed\\\",\\\"truncated\\\":false}\", \"2026-10-16 15:16:16   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):\"], \"recent_heartbeats\": [\"2026-10-16 15:15:49  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:15:51  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:15:53  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:15:55  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:15:57  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:15:59  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:16:01  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:16:03  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:16:05  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:16:07  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:16:09  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:16:11  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:16:13  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:16:15  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:16:17  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:16:19  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\"]}",
+  "status": "failed",
+  "report": {
+    "clients": [
+      {
+        "code": "LUA_COMPILE_ERROR",
+        "ok": false,
+        "output": "Syntax Error: [string \"client_lua\"]:1: unexpected symbol near ')'",
+        "player": 1
+      }
+    ],
+    "code": "LUA_COMPILE_ERROR",
+    "command": "client_lua_run",
+    "error": "Syntax Error: [string \"client_lua\"]:1: unexpected symbol near ')'",
+    "id": "abf9239c4424d60f8a84591fcdc53e93",
+    "ok": false,
+    "output": "",
+    "status": "failed",
+    "truncated": false,
+    "diagnostics": {
+      "readiness_health": {
+        "server_started": true,
+        "steam_connected": true,
+        "server_ready": true,
+        "clients_connected": 1,
+        "clients_ready": 1,
+        "connections_total": 1,
+        "client_ready_events": 4,
+        "disconnections_total": 0,
+        "client_disconnected": false,
+        "clients_connected_current": 1,
+        "connected_players": [
+          "Voltaism"
+        ],
+        "ready_players": [
+          "Voltaism"
+        ],
+        "ready_player_ids": [
+          1
+        ],
+        "process_status": "alive",
+        "server_memory": {
+          "limit_mb": 1024,
+          "rss_bytes": 115060736,
+          "backend": "rss-watchdog",
+          "run_id": "6d265441612b6f506b86c646",
+          "unlimited": false,
+          "cgroup_bytes": null,
+          "cgroup_peak_bytes": null
+        },
+        "server_memory_failure": null,
+        "client_connection_errors": [],
+        "client_errors": []
+      },
+      "recent_diagnostics": [
+        "2026-10-16 15:15:37   S_ERR  [vnetworking-benchmark] [VNetBench] Unexpected package 'api-lib' is loaded. Unload it from Config.toml [game].packages before benchmarking.",
+        "2026-10-16 15:16:06   S_ERR  [clogs-bridge] 2026-10-16 15:16:06  ScriptingError  [Voltaism 1 76561197972837186] 2026-10-16 15:16:06   S_ERR  [middleware] Client diagnostic reply for request aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa could not be sent: [string \"middleware/Client/Tests/ClientReplyTransportT...\"]:176: transport rejected the diagnostic reply",
+        "2026-10-16 15:16:06   S_ERR  [clogs-bridge] 2026-10-16 15:16:06  ScriptingError  [Voltaism 1 76561197972837186] 2026-10-16 15:16:06   S_ERR  [middleware] Client diagnostic reply for request aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa could not be sent: [string \"middleware/Client/Tests/ClientReplyTransportT...\"]:214: no usable transport",
+        "2026-10-16 15:16:10  SCRIPT  [middleware] ClientLuaResult 58871ba21cc05c96bc2ce2e322beaf9f player=1 ok=true {\"output\":\"SHADOW_GREEN_008_B\"}",
+        "2026-10-16 15:16:15  SCRIPT  [middleware] ClientLuaResult 89d497133e7073f1270984407b20a5a6 player=1 ok=true {\"output\":\"AFTER_GREEN_008_B\"}",
+        "2026-10-16 15:16:15  SCRIPT  [middleware] ClientLuaResult abf9239c4424d60f8a84591fcdc53e93 player=1 ok=false {\"output\":\"Syntax Error: [string \\\"client_lua\\\"]:1: unexpected symbol near ')'\"}",
+        "2026-10-16 15:16:15  SCRIPT  [middleware] COMMAND_END abf9239c4424d60f8a84591fcdc53e93 {\"clients\":[{\"code\":\"LUA_COMPILE_ERROR\",\"ok\":false,\"output\":\"Syntax Error: [string \\\"client_lua\\\"]:1: unexpected symbol near ')'\",\"player\":1}],\"code\":\"LUA_COMPILE_ERROR\",\"command\":\"client_lua_run\",\"error\":\"Syntax Error: [string \\\"client_lua\\\"]:1: unexpected symbol near ')'\",\"id\":\"abf9239c4424d60f8a84591fcdc53e93\",\"ok\":false,\"output\":\"\",\"status\":\"failed\",\"truncated\":false}",
+        "2026-10-16 15:16:16   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):"
+      ],
+      "recent_heartbeats": [
+        "2026-10-16 15:15:49  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:15:51  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:15:53  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:15:55  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:15:57  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:15:59  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:16:01  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:16:03  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:16:05  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:16:07  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:16:09  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:16:11  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:16:13  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:16:15  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:16:17  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:16:19  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5"
+      ]
+    }
+  },
+  "wait": null
+}

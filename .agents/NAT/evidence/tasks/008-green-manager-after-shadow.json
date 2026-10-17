@@ -1,0 +1,59 @@
+{
+  "cursor": {
+    "run_id": "6d265441612b6f506b86c646",
+    "inode": 392521,
+    "offset": 334677
+  },
+  "output": "2026-10-16 15:18:47    INFO  CONSOLE: 'middleware_command 7b226964223a226335623734666237303963343164343530656366393235666336326165616635222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b2272657475726e202741465445525f46494e414c5f3030385f4227225d7d'.\n2026-10-16 15:18:47  SCRIPT  [middleware] COMMAND_BEGIN c5b74fb709c41d450ecf925fc62aeaf5 client_lua_run\n2026-10-16 15:18:47  SCRIPT  [middleware] ClientLuaResult c5b74fb709c41d450ecf925fc62aeaf5 player=1 ok=true {\"output\":\"AFTER_FINAL_008_B\"}\n2026-10-16 15:18:47  SCRIPT  [middleware] COMMAND_END c5b74fb709c41d450ecf925fc62aeaf5 {\"clients\":[{\"ok\":true,\"output\":\"AFTER_FINAL_008_B\",\"player\":1}],\"command\":\"client_lua_run\",\"id\":\"c5b74fb709c41d450ecf925fc62aeaf5\",\"ok\":true,\"output\":\"\",\"status\":\"completed\",\"truncated\":false}\n",
+  "status": "completed",
+  "report": {
+    "clients": [
+      {
+        "ok": true,
+        "output": "AFTER_FINAL_008_B",
+        "player": 1
+      }
+    ],
+    "command": "client_lua_run",
+    "id": "c5b74fb709c41d450ecf925fc62aeaf5",
+    "ok": true,
+    "output": "",
+    "status": "completed",
+    "truncated": false
+  },
+  "wait": {
+    "server_started": false,
+    "steam_connected": false,
+    "server_ready": false,
+    "clients_connected": 0,
+    "clients_ready": 0,
+    "connections_total": 0,
+    "client_ready_events": 0,
+    "disconnections_total": 0,
+    "client_disconnected": false,
+    "clients_connected_current": 1,
+    "connected_players": [],
+    "ready_players": [],
+    "ready_player_ids": [],
+    "process_status": "alive",
+    "server_memory": {
+      "limit_mb": 1024,
+      "rss_bytes": 120180736,
+      "backend": "rss-watchdog",
+      "run_id": "6d265441612b6f506b86c646",
+      "unlimited": false,
+      "cgroup_bytes": null,
+      "cgroup_peak_bytes": null
+    },
+    "server_memory_failure": null,
+    "client_connection_errors": [],
+    "client_errors": [],
+    "matched_line": "2026-10-16 15:18:47  SCRIPT  [middleware] ClientLuaResult c5b74fb709c41d450ecf925fc62aeaf5 player=1 ok=true {\"output\":\"AFTER_FINAL_008_B\"}",
+    "checkpoint": {
+      "run_id": "6d265441612b6f506b86c646",
+      "inode": 392521,
+      "offset": 334677
+    },
+    "run_id": "6d265441612b6f506b86c646"
+  }
+}

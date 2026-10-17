@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "suites": {
+    "ptest": { "packages": [], "optional": [] },
+    "testfile:Server/Tests/RequestTests.lua": { "packages": [], "optional": [] },
+    "testfile:Server/Tests/FailureReportTests.lua": { "packages": [], "optional": [] },
+    "clientfile:Client/Tests/ClientReplyTransportTests.lua": { "packages": [], "optional": [] },
+    "clientfile:Client/Tests/ClientEvalTests.lua": { "packages": [], "optional": [] },
+    "clientfile:Client/Tests/ClientCommandOutputTests.lua": { "packages": [], "optional": [] },
+    "clientfile:Client/Tests/ClientErrorForwardingTests.lua": { "packages": [], "optional": [] }
+  }
+}

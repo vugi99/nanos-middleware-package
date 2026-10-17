@@ -1,0 +1,26 @@
+{
+  "packages": [
+    "collider",
+    "middleware"
+  ],
+  "package_sources": {
+    "collider": {
+      "path": "/home/alexa/nanos/paserver/Packages/collider",
+      "mode": "snapshot"
+    },
+    "middleware": {
+      "path": "/home/alexa/nanos/paserver/.worktrees/w4-middleware/middleware",
+      "mode": "editable"
+    }
+  },
+  "provenance": {
+    "collider": {
+      "content": "e791b0d12959352055959a00e139e960a635debc387100779566e7e32393d6dd",
+      "revision": "31887bf2123ef15ef3674f019ae355b40e71fea5"
+    },
+    "middleware": {
+      "content": "a90a8e544a8e3fb4387b42944eaae83f18ecee6a6d394d574aa4e5d88c1400c2",
+      "revision": "9d9d90f851f685a9561c0c13ef1516d8d636ec03"
+    }
+  }
+}

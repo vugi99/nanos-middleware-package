@@ -1,0 +1,513 @@
+{
+  "checks": [
+    {
+      "name": "Windows host inspection available",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "a memory budget active",
+      "ok": true,
+      "detail": {
+        "limit_mb": 256,
+        "rss_bytes": 52301824,
+        "backend": "rss-watchdog",
+        "run_id": "f7c92d3b16a8d3899e3ae32b",
+        "unlimited": false,
+        "cgroup_bytes": null
+      }
+    },
+    {
+      "name": "a ready client retained",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "a correlated Lua success",
+      "ok": true,
+      "detail": {
+        "command": "lua_run",
+        "id": "ea63af74973fb66ff78ab7b310858d7b",
+        "ok": true,
+        "output": "[lua_run] Executing: return \"quoted value\", \"é\", 7\n[lua_run] Result:\n\n{\n    [1] = \"quoted value\",\n    [2] = \"é\",\n    [3] = 7,\n}",
+        "status": "completed",
+        "truncated": false
+      }
+    },
+    {
+      "name": "a correlated Lua success",
+      "ok": true,
+      "detail": {
+        "command": "lua_run",
+        "id": "4aa14852305845e1d30d342024a9aa42",
+        "ok": true,
+        "output": "[lua_run] Executing: local x = \"first\\nsecond\"\nreturn x\n[lua_run] Result: first\nsecond",
+        "status": "completed",
+        "truncated": false
+      }
+    },
+    {
+      "name": "a correlated Lua success",
+      "ok": true,
+      "detail": {
+        "clients": [
+          {
+            "ok": true,
+            "output": "client-a",
+            "player": 1
+          }
+        ],
+        "command": "client_lua_run",
+        "id": "e210f4b58d7a429cac85e0900045f00b",
+        "ok": true,
+        "output": "",
+        "status": "completed",
+        "truncated": false
+      }
+    },
+    {
+      "name": "a correlated Lua success",
+      "ok": true,
+      "detail": {
+        "command": "lua_run",
+        "id": "b472ea23a7d8abd44248d45cace04f8e",
+        "ok": true,
+        "output": "[lua_run] Executing: return Package.LoadFile(\"middleware/Shared/ManagerBuild.lua\")()\n[lua_run] Result: 8d53505cd291c1c57d653e1430a34fa263097591494ca7471129cc604da56480",
+        "status": "completed",
+        "truncated": false
+      }
+    },
+    {
+      "name": "a correlated Lua success",
+      "ok": true,
+      "detail": {
+        "clients": [
+          {
+            "ok": true,
+            "output": "8d53505cd291c1c57d653e1430a34fa263097591494ca7471129cc604da56480",
+            "player": 1
+          }
+        ],
+        "command": "client_lua_run",
+        "id": "60bb593464175aa5bb7f370612fde5ef",
+        "ok": true,
+        "output": "",
+        "status": "completed",
+        "truncated": false
+      }
+    },
+    {
+      "name": "a failed evaluation skips success wait",
+      "ok": true,
+      "detail": {
+        "elapsed": 0.10743017200002214,
+        "report": {
+          "code": "LUA_COMPILE_ERROR",
+          "command": "lua_run",
+          "error": "[lua_run] Failed: Syntax Error: [string \"lua_run\"]:1: unexpected symbol near ')'",
+          "id": "5eeba30ab36298654adf12030ed0f2d6",
+          "ok": false,
+          "output": "[lua_run] Executing: return )\n[lua_run] Failed: Syntax Error: [string \"lua_run\"]:1: unexpected symbol near ')'",
+          "status": "failed",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "a failed evaluation skips success wait",
+      "ok": true,
+      "detail": {
+        "elapsed": 0.10896652399969753,
+        "report": {
+          "code": "LUA_RUNTIME_ERROR",
+          "command": "lua_run",
+          "error": "[lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: owned failure\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:521: in function <[string \"middleware/Shared/Diagnostics.lua\"]:520>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:520: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t[string \"middleware/Server/Commands.lua\"]:40: in function <[string \"middleware/Server/Commands.lua\"]:21>",
+          "id": "fbafc3743c93fd1fb566eb738b575747",
+          "ok": false,
+          "output": "[lua_run] Executing: error('owned failure')\n[lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: owned failure\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:521: in function <[string \"middleware/Shared/Diagnostics.lua\"]:520>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:520: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t[string \"middleware/Server/Commands.lua\"]:40: in function <[string \"middleware/Server/Commands.lua\"]:21>",
+          "status": "failed",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "a failed evaluation skips success wait",
+      "ok": true,
+      "detail": {
+        "elapsed": 0.10594271900117747,
+        "report": {
+          "clients": [
+            {
+              "ok": false,
+              "output": "Syntax Error: [string \"client_lua\"]:1: unexpected symbol near ')'",
+              "player": 1
+            }
+          ],
+          "code": "LUA_COMPILE_ERROR",
+          "command": "client_lua_run",
+          "error": "Syntax Error: [string \"client_lua\"]:1: unexpected symbol near ')'",
+          "id": "86f3e16eef113aefd2b56e536f587437",
+          "ok": false,
+          "output": "",
+          "status": "failed",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "a failed evaluation skips success wait",
+      "ok": true,
+      "detail": {
+        "elapsed": 0.10893017199850874,
+        "report": {
+          "code": "LUA_COMPILE_ERROR",
+          "command": "lua_run",
+          "error": "[lua_run] Failed: Required Lua file could not compile: middleware/Shared/NATInvalid.lua",
+          "id": "248f1f04a2c3d0d4180fb471e13679f7",
+          "ok": false,
+          "output": "[lua_run] Executing: return Package.Require(\"middleware/Shared/NATInvalid.lua\")\n[lua_run] Failed: Required Lua file could not compile: middleware/Shared/NATInvalid.lua",
+          "status": "failed",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "a failed evaluation skips success wait",
+      "ok": true,
+      "detail": {
+        "elapsed": 0.10650464499849477,
+        "report": {
+          "clients": [
+            {
+              "ok": false,
+              "output": "Required Lua file could not compile: middleware/Shared/NATInvalid.lua",
+              "player": 1
+            }
+          ],
+          "code": "LUA_COMPILE_ERROR",
+          "command": "client_lua_run",
+          "error": "Required Lua file could not compile: middleware/Shared/NATInvalid.lua",
+          "id": "0ce32e20cf7754af7d791537ccd99124",
+          "ok": false,
+          "output": "",
+          "status": "failed",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "a middleware server/client suites",
+      "ok": true,
+      "detail": "llider] \t\u001b[32mPASS\u001b[0m finds a player by ID in a regular array table\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m returns nil when the ID is absent\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m iterates a proxy-like table (no array part + __len) and still finds the entry\t\n2026-10-09 18:25:18  SCRIPT  [collider] Running test file: middleware/Server/Tests/ListPackagesTests.lua\n2026-10-09 18:25:18  SCRIPT  [collider] Middleware.Diagnostics.FormatPackageList\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m formats empty loaded list\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m formats empty installed list\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m maps all 5 known package types and unknown type\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m omits title suffix when title equals name\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m falls back to Unknown for nil or empty metadata\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m formats installed packages with loaded and unloaded statuses\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m sorts packages alphabetically without mutating the caller array\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m safely handles metadata containing percent signs\t\n2026-10-09 18:25:18  SCRIPT  [collider] Middleware.Diagnostics.HandleListPackages\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m defaults to loaded mode and queries only loaded packages\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m handles explicit 'loaded' mode\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m handles 'all' and '--all' querying all packages and resolving status\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m bypasses query when packages override is supplied\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m reports error on invalid mode without querying\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m reports error on extra console arguments without querying\t\n2026-10-09 18:25:18  SCRIPT  [collider] Middleware.Diagnostics.InitPackageTypeNames\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m warns when enum table is nil or empty\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m populates dynamically from custom enum table and ignores negative/non-numeric values\t\n2026-10-09 18:25:18  SCRIPT  [collider] Running test file: middleware/Server/Tests/RequestTests.lua\n2026-10-09 18:25:18  SCRIPT  [collider] Middleware request validation\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m accepts unsigned WebUI instance IDs\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m rejects command injection and malformed hex\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m rejects unbounded expression and unknown action\t\n2026-10-09 18:25:18  SCRIPT  [collider] Middleware build reply cohorts\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m cannot substitute another player or duplicate a reply\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m a successful player cannot mask another player's mismatch\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m rejects malformed player cohorts and hash-bearing client challenges\t\n2026-10-09 18:25:18  SCRIPT  [collider] Middleware readiness bounds\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m throttles repeated Hello challenges\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m deduplicates Ready and rejects stale sessions\t\n2026-10-09 18:25:18  SCRIPT  [collider] Middleware build verification validation\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m requires bounded canonical package names and content hashes\t\n2026-10-09 18:25:18  SCRIPT  [collider] Running test file: middleware/Server/Tests/ReturnValuesTests.lua\n2026-10-09 18:25:18  SCRIPT  [collider] Middleware.Diagnostics.FormatReturnValues\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m stringifies a single scalar as before\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m formats a single table value via FormatDumpSpecial\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m serializes multiple return values as a list\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m preserves nil holes in multi-value returns (table.pack)\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m reports OK when nothing is returned\t\n2026-10-09 18:25:18  SCRIPT  [collider] Middleware.Diagnostics.FormatPlayerList\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m lists IDs and names sorted numerically\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m handles an empty list\t\n2026-10-09 18:25:18  SCRIPT  [collider] Running test file: middleware/Server/Tests/SharedIndexTests.lua\n2026-10-09 18:25:18  SCRIPT  [collider] DumpTableSpecial\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m returns the tostring form for nil and primitives\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m keeps nested table keys at depth\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m handles circular references without infinite recursion\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m exposes metatable fields under __metatable\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m dumps every metatable key without spurious entries\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m traverses fake Nanos entity getters\t\n2026-10-09 18:25:18  SCRIPT  [collider] FormatDumpSpecial\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m dumps a table via NanosTable.Dump containing its keys\t\n2026-10-09 18:25:18  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m stringifies a primitive\t\n2026-10-09 18:25:18  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-09_18-25-18.json\n2026-10-09 18:25:18  SCRIPT  [collider] === Collider Testing Session Finished: middleware ===\n2026-10-09 18:25:18  SCRIPT  [collider] Summary: 85 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 72/0/0 - Client 1: 13/0/0)\n"
+    },
+    {
+      "name": "a fresh reload verification",
+      "ok": true,
+      "detail": {
+        "server_reload": "observed",
+        "client_readiness": "observed",
+        "build_verification": "unattributed",
+        "process_attribution": "unavailable",
+        "cursor": {
+          "run_id": "f7c92d3b16a8d3899e3ae32b",
+          "inode": 302771,
+          "offset": 35398
+        },
+        "build_player_ids": [
+          1
+        ],
+        "player_builds": "observed",
+        "build_verification_reason": "Player build replies were observed, but process-to-player attribution is unavailable; managed client verification cannot be claimed"
+      }
+    },
+    {
+      "name": "a post-reload client round trip",
+      "ok": true,
+      "detail": {
+        "clients": [
+          {
+            "ok": true,
+            "output": "after-reload-a",
+            "player": 1
+          }
+        ],
+        "command": "client_lua_run",
+        "id": "ce1d1b8b6e4b730b0758def2e83cd31a",
+        "ok": true,
+        "output": "",
+        "status": "completed",
+        "truncated": false
+      }
+    },
+    {
+      "name": "b memory budget active",
+      "ok": true,
+      "detail": {
+        "limit_mb": 1024,
+        "rss_bytes": 87162880,
+        "backend": "rss-watchdog",
+        "run_id": "a53d97daa57964b0c30058d4",
+        "unlimited": false,
+        "cgroup_bytes": null
+      }
+    },
+    {
+      "name": "b ready client retained",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "b correlated Lua success",
+      "ok": true,
+      "detail": {
+        "command": "lua_run",
+        "id": "7e1f5ed40a3ef837555948211fea34cc",
+        "ok": true,
+        "output": "[lua_run] Executing: return \"quoted value\", \"é\", 7\n[lua_run] Result:\n\n{\n    [1] = \"quoted value\",\n    [2] = \"é\",\n    [3] = 7,\n}",
+        "status": "completed",
+        "truncated": false
+      }
+    },
+    {
+      "name": "b correlated Lua success",
+      "ok": true,
+      "detail": {
+        "command": "lua_run",
+        "id": "282f1701b37d01ef152d8952f862fce9",
+        "ok": true,
+        "output": "[lua_run] Executing: local x = \"first\\nsecond\"\nreturn x\n[lua_run] Result: first\nsecond",
+        "status": "completed",
+        "truncated": false
+      }
+    },
+    {
+      "name": "b correlated Lua success",
+      "ok": true,
+      "detail": {
+        "clients": [
+          {
+            "ok": true,
+            "output": "client-b",
+            "player": 1
+          }
+        ],
+        "command": "client_lua_run",
+        "id": "adb3e97b4c8ff569371a6720e0860654",
+        "ok": true,
+        "output": "",
+        "status": "completed",
+        "truncated": false
+      }
+    },
+    {
+      "name": "b correlated Lua success",
+      "ok": true,
+      "detail": {
+        "command": "lua_run",
+        "id": "c8f2cd37cf83183b286106ecf8a369b0",
+        "ok": true,
+        "output": "[lua_run] Executing: return Package.LoadFile(\"middleware/Shared/ManagerBuild.lua\")()\n[lua_run] Result: 8d53505cd291c1c57d653e1430a34fa263097591494ca7471129cc604da56480",
+        "status": "completed",
+        "truncated": false
+      }
+    },
+    {
+      "name": "b correlated Lua success",
+      "ok": true,
+      "detail": {
+        "clients": [
+          {
+            "ok": true,
+            "output": "8d53505cd291c1c57d653e1430a34fa263097591494ca7471129cc604da56480",
+            "player": 1
+          }
+        ],
+        "command": "client_lua_run",
+        "id": "82c9453caa2d3bf374b658b348abf9fe",
+        "ok": true,
+        "output": "",
+        "status": "completed",
+        "truncated": false
+      }
+    },
+    {
+      "name": "b failed evaluation skips success wait",
+      "ok": true,
+      "detail": {
+        "elapsed": 0.10479426399979275,
+        "report": {
+          "code": "LUA_COMPILE_ERROR",
+          "command": "lua_run",
+          "error": "[lua_run] Failed: Syntax Error: [string \"lua_run\"]:1: unexpected symbol near ')'",
+          "id": "7f600fc5bac7fbee1b95399f81c0b21d",
+          "ok": false,
+          "output": "[lua_run] Executing: return )\n[lua_run] Failed: Syntax Error: [string \"lua_run\"]:1: unexpected symbol near ')'",
+          "status": "failed",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "b failed evaluation skips success wait",
+      "ok": true,
+      "detail": {
+        "elapsed": 0.10453309900185559,
+        "report": {
+          "code": "LUA_RUNTIME_ERROR",
+          "command": "lua_run",
+          "error": "[lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: owned failure\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:521: in function <[string \"middleware/Shared/Diagnostics.lua\"]:520>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:520: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t[string \"middleware/Server/Commands.lua\"]:40: in function <[string \"middleware/Server/Commands.lua\"]:21>",
+          "id": "844659c29546eda6d3aaf3239574147f",
+          "ok": false,
+          "output": "[lua_run] Executing: error('owned failure')\n[lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: owned failure\nstack traceback:\n\t[C]: in function 'error'\n\t[string \"lua_run\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:521: in function <[string \"middleware/Shared/Diagnostics.lua\"]:520>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:520: in field 'EvalSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:9: in upvalue 'EvalLuaSnippet'\n\t[string \"middleware/Server/Diagnostics.lua\"]:38: in local 'handler'\n\t[string \"middleware/Shared/Commands.lua\"]:130: in function <[string \"middleware/Shared/Commands.lua\"]:120>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Commands.lua\"]:132: in field 'RunCommand'\n\t[string \"middleware/Server/Commands.lua\"]:40: in function <[string \"middleware/Server/Commands.lua\"]:21>",
+          "status": "failed",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "b failed evaluation skips success wait",
+      "ok": true,
+      "detail": {
+        "elapsed": 0.10766657099884469,
+        "report": {
+          "clients": [
+            {
+              "ok": false,
+              "output": "Syntax Error: [string \"client_lua\"]:1: unexpected symbol near ')'",
+              "player": 1
+            }
+          ],
+          "code": "LUA_COMPILE_ERROR",
+          "command": "client_lua_run",
+          "error": "Syntax Error: [string \"client_lua\"]:1: unexpected symbol near ')'",
+          "id": "329657f67ae5645d59bbbef68a99c4cc",
+          "ok": false,
+          "output": "",
+          "status": "failed",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "b failed evaluation skips success wait",
+      "ok": true,
+      "detail": {
+        "elapsed": 0.10640027900080895,
+        "report": {
+          "code": "LUA_COMPILE_ERROR",
+          "command": "lua_run",
+          "error": "[lua_run] Failed: Required Lua file could not compile: middleware/Shared/NATInvalid.lua",
+          "id": "69173a21e6a748f597a144de2e733fc1",
+          "ok": false,
+          "output": "[lua_run] Executing: return Package.Require(\"middleware/Shared/NATInvalid.lua\")\n[lua_run] Failed: Required Lua file could not compile: middleware/Shared/NATInvalid.lua",
+          "status": "failed",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "b failed evaluation skips success wait",
+      "ok": true,
+      "detail": {
+        "elapsed": 0.10540998400028911,
+        "report": {
+          "clients": [
+            {
+              "ok": false,
+              "output": "Required Lua file could not compile: middleware/Shared/NATInvalid.lua",
+              "player": 1
+            }
+          ],
+          "code": "LUA_COMPILE_ERROR",
+          "command": "client_lua_run",
+          "error": "Required Lua file could not compile: middleware/Shared/NATInvalid.lua",
+          "id": "1bff716cf8b1eebbd476c515ef877459",
+          "ok": false,
+          "output": "",
+          "status": "failed",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "name": "b middleware server/client suites",
+      "ok": true,
+      "detail": "llider] \t\u001b[32mPASS\u001b[0m finds a player by ID in a regular array table\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m returns nil when the ID is absent\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m iterates a proxy-like table (no array part + __len) and still finds the entry\t\n2026-10-09 18:26:03  SCRIPT  [collider] Running test file: middleware/Server/Tests/ListPackagesTests.lua\n2026-10-09 18:26:03  SCRIPT  [collider] Middleware.Diagnostics.FormatPackageList\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m formats empty loaded list\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m formats empty installed list\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m maps all 5 known package types and unknown type\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m omits title suffix when title equals name\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m falls back to Unknown for nil or empty metadata\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m formats installed packages with loaded and unloaded statuses\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m sorts packages alphabetically without mutating the caller array\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m safely handles metadata containing percent signs\t\n2026-10-09 18:26:03  SCRIPT  [collider] Middleware.Diagnostics.HandleListPackages\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m defaults to loaded mode and queries only loaded packages\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m handles explicit 'loaded' mode\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m handles 'all' and '--all' querying all packages and resolving status\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m bypasses query when packages override is supplied\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m reports error on invalid mode without querying\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m reports error on extra console arguments without querying\t\n2026-10-09 18:26:03  SCRIPT  [collider] Middleware.Diagnostics.InitPackageTypeNames\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m warns when enum table is nil or empty\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m populates dynamically from custom enum table and ignores negative/non-numeric values\t\n2026-10-09 18:26:03  SCRIPT  [collider] Running test file: middleware/Server/Tests/RequestTests.lua\n2026-10-09 18:26:03  SCRIPT  [collider] Middleware request validation\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m accepts unsigned WebUI instance IDs\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m rejects command injection and malformed hex\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m rejects unbounded expression and unknown action\t\n2026-10-09 18:26:03  SCRIPT  [collider] Middleware build reply cohorts\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m cannot substitute another player or duplicate a reply\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m a successful player cannot mask another player's mismatch\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m rejects malformed player cohorts and hash-bearing client challenges\t\n2026-10-09 18:26:03  SCRIPT  [collider] Middleware readiness bounds\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m throttles repeated Hello challenges\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m deduplicates Ready and rejects stale sessions\t\n2026-10-09 18:26:03  SCRIPT  [collider] Middleware build verification validation\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m requires bounded canonical package names and content hashes\t\n2026-10-09 18:26:03  SCRIPT  [collider] Running test file: middleware/Server/Tests/ReturnValuesTests.lua\n2026-10-09 18:26:03  SCRIPT  [collider] Middleware.Diagnostics.FormatReturnValues\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m stringifies a single scalar as before\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m formats a single table value via FormatDumpSpecial\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m serializes multiple return values as a list\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m preserves nil holes in multi-value returns (table.pack)\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m reports OK when nothing is returned\t\n2026-10-09 18:26:03  SCRIPT  [collider] Middleware.Diagnostics.FormatPlayerList\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m lists IDs and names sorted numerically\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m handles an empty list\t\n2026-10-09 18:26:03  SCRIPT  [collider] Running test file: middleware/Server/Tests/SharedIndexTests.lua\n2026-10-09 18:26:03  SCRIPT  [collider] DumpTableSpecial\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m returns the tostring form for nil and primitives\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m keeps nested table keys at depth\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m handles circular references without infinite recursion\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m exposes metatable fields under __metatable\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m dumps every metatable key without spurious entries\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m traverses fake Nanos entity getters\t\n2026-10-09 18:26:03  SCRIPT  [collider] FormatDumpSpecial\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m dumps a table via NanosTable.Dump containing its keys\t\n2026-10-09 18:26:03  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m stringifies a primitive\t\n2026-10-09 18:26:03  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-09_18-26-03.json\n2026-10-09 18:26:03  SCRIPT  [collider] === Collider Testing Session Finished: middleware ===\n2026-10-09 18:26:03  SCRIPT  [collider] Summary: 85 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 72/0/0 - Client 1: 13/0/0)\n"
+    },
+    {
+      "name": "b fresh reload verification",
+      "ok": true,
+      "detail": {
+        "server_reload": "observed",
+        "client_readiness": "observed",
+        "build_verification": "unattributed",
+        "process_attribution": "unavailable",
+        "cursor": {
+          "run_id": "a53d97daa57964b0c30058d4",
+          "inode": 302967,
+          "offset": 35397
+        },
+        "build_player_ids": [
+          1
+        ],
+        "player_builds": "observed",
+        "build_verification_reason": "Player build replies were observed, but process-to-player attribution is unavailable; managed client verification cannot be claimed"
+      }
+    },
+    {
+      "name": "b post-reload client round trip",
+      "ok": true,
+      "detail": {
+        "clients": [
+          {
+            "ok": true,
+            "output": "after-reload-b",
+            "player": 1
+          }
+        ],
+        "command": "client_lua_run",
+        "id": "43d862412126ea105f7f7a3a168c3675",
+        "ok": true,
+        "output": "",
+        "status": "completed",
+        "truncated": false
+      }
+    },
+    {
+      "name": "independent server identities",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "first client tree dead without affecting peer",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "runaway returns memory-specific failure",
+      "ok": true,
+      "detail": {
+        "code": "server_memory_limit_exceeded",
+        "message": "SERVER_MEMORY_LIMIT_EXCEEDED: {\"code\": \"SERVER_MEMORY_LIMIT_EXCEEDED\", \"limit_mb\": 256, \"rss_bytes\": 268742656, \"backend\": \"rss-watchdog\", \"run_id\": \"f7c92d3b16a8d3899e3ae32b\", \"unlimited\": false, \"cgroup_bytes\": null, \"log\": \"/home/alexa/nanos/paserver/nanos-agents-output/middleware-issues-20261009-wsl-11/manager/sessions/93037a3527554069885aacaa292fe7d8/.runtime/server-f7c92d3b16a8d3899e3ae32b.log\"}"
+      }
+    },
+    {
+      "name": "peer survives memory termination",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "cleanup": [
+    {
+      "session": "970dff84a3c649b9860fb9f6b84ebc67",
+      "closed": true
+    },
+    {
+      "session": "93037a3527554069885aacaa292fe7d8",
+      "closed": true
+    }
+  ],
+  "status": "passed",
+  "existing_windows_game_processes": [],
+  "shared_sources_unchanged": true
+}

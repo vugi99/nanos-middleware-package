@@ -1,0 +1,13 @@
+=== Command Output ('collider clientfile Packages/agent-tools/Client/Tests/ClientErrorForwardingTests.lua') ===
+2026-10-06 10:00:17    INFO  CONSOLE: 'collider clientfile Packages/agent-tools/Client/Tests/ClientErrorForwardingTests.lua'.
+2026-10-06 10:00:17  SCRIPT  [collider] Dispatching client test file: agent-tools/Client/Tests/ClientErrorForwardingTests.lua
+2026-10-06 10:00:17  SCRIPT  [collider] Summary: 5 passes, 0 errors (Client: 5/0/0).
+2026-10-06 10:00:18  SCRIPT  [clogs-bridge] 2026-10-06 10:00:17  Scripting  [Voltaism 1 76561197972837186] 2026-10-06 10:00:17  SCRIPT  [collider] Running client test file: agent-tools/Client/Tests/ClientErrorForwardingTests.lua
+2026-10-06 10:00:18  SCRIPT  [clogs-bridge] 2026-10-06 10:00:17  Scripting  [Voltaism 1 76561197972837186] 2026-10-06 10:00:17  SCRIPT  [collider] AgentTools.WithExpectedError	
+2026-10-06 10:00:18  SCRIPT  [clogs-bridge] 2026-10-06 10:00:17  Scripting  [Voltaism 1 76561197972837186] 2026-10-06 10:00:17  SCRIPT  [collider] 	PASS marks error reports within scope as expected and attaches scope context	
+2026-10-06 10:00:18  SCRIPT  [clogs-bridge] 2026-10-06 10:00:17  Scripting  [Voltaism 1 76561197972837186] 2026-10-06 10:00:17  SCRIPT  [collider] 	PASS restores parent scope on nested scopes	
+2026-10-06 10:00:18  SCRIPT  [clogs-bridge] 2026-10-06 10:00:17  Scripting  [Voltaism 1 76561197972837186] 2026-10-06 10:00:17  SCRIPT  [collider] 	PASS restores scope even if the callback throws an error	
+2026-10-06 10:00:18  SCRIPT  [clogs-bridge] 2026-10-06 10:00:17  Scripting  [Voltaism 1 76561197972837186] 2026-10-06 10:00:17  SCRIPT  [collider] AgentTools Client Queue and Batching	
+2026-10-06 10:00:18  SCRIPT  [clogs-bridge] 2026-10-06 10:00:17  Scripting  [Voltaism 1 76561197972837186] 2026-10-06 10:00:17  SCRIPT  [collider] 	PASS queues structured entries without collapsing them	
+2026-10-06 10:00:18  SCRIPT  [clogs-bridge] 2026-10-06 10:00:17  Scripting  [Voltaism 1 76561197972837186] 2026-10-06 10:00:17  SCRIPT  [collider] 	PASS caps buffer at max_queue and drops oldest entries on overflow	
+2026-10-06 10:00:18  SCRIPT  [clogs-bridge] 2026-10-06 10:00:17  Scripting  [Voltaism 1 76561197972837186] 2026-10-06 10:00:17  SCRIPT  [collider] Client test run finished: 5 passes, 0 errors, 0 skips.

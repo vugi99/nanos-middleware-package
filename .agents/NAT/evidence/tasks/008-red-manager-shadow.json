@@ -1,0 +1,85 @@
+{
+  "cursor": {
+    "run_id": "6d265441612b6f506b86c646",
+    "inode": 392521,
+    "offset": 125946
+  },
+  "output": "2026-10-16 15:13:47    INFO  CONSOLE: 'middleware_command 7b226964223a226333646162643865643534663763303133633838656537663663343865333365222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b226c6f63616c206e6174697665203d204576656e74732e43616c6c52656d6f74653b20726177736574284576656e74732c202743616c6c52656d6f7465272c2066756e6374696f6e282920656e64293b2054696d65722e53657454696d656f75742866756e6374696f6e282920726177736574284576656e74732c202743616c6c52656d6f7465272c206e61746976652920656e642c20343030293b2072657475726e2027534841444f575f5245445f3030385f4127225d7d'.\n2026-10-16 15:13:47  SCRIPT  [middleware] COMMAND_BEGIN c3dabd8ed54f7c013c88ee7f6c48e33e client_lua_run\n2026-10-16 15:13:48  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\n2026-10-16 15:13:50  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\n2026-10-16 15:13:52  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\n2026-10-16 15:13:54  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\n2026-10-16 15:13:56  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\n2026-10-16 15:13:57  SCRIPT  [middleware] COMMAND_END c3dabd8ed54f7c013c88ee7f6c48e33e {\"clients\":[],\"code\":\"COMMAND_FAILED\",\"command\":\"client_lua_run\",\"error\":\"Client diagnostic timed out; missing replies remain unverified\",\"id\":\"c3dabd8ed54f7c013c88ee7f6c48e33e\",\"ok\":false,\"output\":\"\",\"status\":\"failed\",\"truncated\":false}\n\nClient diagnostic snapshot: {\"readiness_health\": {\"server_started\": true, \"steam_connected\": true, \"server_ready\": true, \"clients_connected\": 1, \"clients_ready\": 1, \"connections_total\": 1, \"client_ready_events\": 2, \"disconnections_total\": 0, \"client_disconnected\": false, \"clients_connected_current\": 1, \"connected_players\": [\"Voltaism\"], \"ready_players\": [\"Voltaism\"], \"ready_player_ids\": [1], \"process_status\": \"alive\", \"server_memory\": {\"limit_mb\": 1024, \"rss_bytes\": 107835392, \"backend\": \"rss-watchdog\", \"run_id\": \"6d265441612b6f506b86c646\", \"unlimited\": false, \"cgroup_bytes\": null, \"cgroup_peak_bytes\": null}, \"server_memory_failure\": null, \"client_connection_errors\": [], \"client_errors\": []}, \"recent_diagnostics\": [\"2026-10-16 15:13:10   S_ERR  [vnetworking-benchmark] [VNetBench] Unexpected package 'api-lib' is loaded. Unload it from Config.toml [game].packages before benchmarking.\", \"2026-10-16 15:13:38  SCRIPT  [middleware] ClientLuaResult 130fa5b2c0784b5d6d5e61984824609c player=1 ok=true {\\\"output\\\":\\\"READY_008_B_2\\\"}\", \"2026-10-16 15:13:38   S_ERR  [clogs-bridge] 2026-10-16 15:13:38  ScriptingError  [Voltaism 1 76561197972837186] 2026-10-16 15:13:38   S_ERR  [collider] [008] shadowed reply case raised: [string \\\"client_lua\\\"]:1: public CallRemote must not carry the diagnostic reply\", \"2026-10-16 15:13:38   S_ERR  [clogs-bridge] 2026-10-16 15:13:38  ScriptingError  [Voltaism 1 76561197972837186] 2026-10-16 15:13:38   S_ERR  [collider] [008] unusable transport case raised: [string \\\"middleware/Client/Tests/ClientReplyTransportT...\\\"]:216: attempt to call a nil value (field 'SendClientLuaResult')\", \"2026-10-16 15:13:43   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):\", \"2026-10-16 15:13:38   S_ERR  [collider] [008] shadowed reply case raised: [string \\\"client_lua\\\"]:1: public CallRemote must not carry the diagnostic reply\", \"2026-10-16 15:13:43   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):\", \"2026-10-16 15:13:38   S_ERR  [collider] [008] unusable transport case raised: [string \\\"middleware/Client/Tests/ClientReplyTransportT...\\\"]:216: attempt to call a nil value (field 'SendClientLuaResult')\"], \"recent_heartbeats\": [\"2026-10-16 15:13:32  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:13:34  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:13:36  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:13:38  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:13:40  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:13:42  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:13:44  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:13:46  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:13:48  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:13:50  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:13:52  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:13:54  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:13:56  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:13:58  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:14:00  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\", \"2026-10-16 15:14:02  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5\"]}",
+  "status": "failed",
+  "report": {
+    "clients": [],
+    "code": "COMMAND_FAILED",
+    "command": "client_lua_run",
+    "error": "Client diagnostic timed out; missing replies remain unverified",
+    "id": "c3dabd8ed54f7c013c88ee7f6c48e33e",
+    "ok": false,
+    "output": "",
+    "status": "failed",
+    "truncated": false,
+    "diagnostics": {
+      "readiness_health": {
+        "server_started": true,
+        "steam_connected": true,
+        "server_ready": true,
+        "clients_connected": 1,
+        "clients_ready": 1,
+        "connections_total": 1,
+        "client_ready_events": 2,
+        "disconnections_total": 0,
+        "client_disconnected": false,
+        "clients_connected_current": 1,
+        "connected_players": [
+          "Voltaism"
+        ],
+        "ready_players": [
+          "Voltaism"
+        ],
+        "ready_player_ids": [
+          1
+        ],
+        "process_status": "alive",
+        "server_memory": {
+          "limit_mb": 1024,
+          "rss_bytes": 107835392,
+          "backend": "rss-watchdog",
+          "run_id": "6d265441612b6f506b86c646",
+          "unlimited": false,
+          "cgroup_bytes": null,
+          "cgroup_peak_bytes": null
+        },
+        "server_memory_failure": null,
+        "client_connection_errors": [],
+        "client_errors": []
+      },
+      "recent_diagnostics": [
+        "2026-10-16 15:13:10   S_ERR  [vnetworking-benchmark] [VNetBench] Unexpected package 'api-lib' is loaded. Unload it from Config.toml [game].packages before benchmarking.",
+        "2026-10-16 15:13:38  SCRIPT  [middleware] ClientLuaResult 130fa5b2c0784b5d6d5e61984824609c player=1 ok=true {\"output\":\"READY_008_B_2\"}",
+        "2026-10-16 15:13:38   S_ERR  [clogs-bridge] 2026-10-16 15:13:38  ScriptingError  [Voltaism 1 76561197972837186] 2026-10-16 15:13:38   S_ERR  [collider] [008] shadowed reply case raised: [string \"client_lua\"]:1: public CallRemote must not carry the diagnostic reply",
+        "2026-10-16 15:13:38   S_ERR  [clogs-bridge] 2026-10-16 15:13:38  ScriptingError  [Voltaism 1 76561197972837186] 2026-10-16 15:13:38   S_ERR  [collider] [008] unusable transport case raised: [string \"middleware/Client/Tests/ClientReplyTransportT...\"]:216: attempt to call a nil value (field 'SendClientLuaResult')",
+        "2026-10-16 15:13:43   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):",
+        "2026-10-16 15:13:38   S_ERR  [collider] [008] shadowed reply case raised: [string \"client_lua\"]:1: public CallRemote must not carry the diagnostic reply",
+        "2026-10-16 15:13:43   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):",
+        "2026-10-16 15:13:38   S_ERR  [collider] [008] unusable transport case raised: [string \"middleware/Client/Tests/ClientReplyTransportT...\"]:216: attempt to call a nil value (field 'SendClientLuaResult')"
+      ],
+      "recent_heartbeats": [
+        "2026-10-16 15:13:32  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:13:34  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:13:36  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:13:38  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:13:40  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:13:42  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:13:44  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:13:46  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:13:48  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:13:50  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:13:52  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:13:54  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:13:56  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:13:58  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:14:00  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5",
+        "2026-10-16 15:14:02  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.5"
+      ]
+    }
+  },
+  "wait": null
+}

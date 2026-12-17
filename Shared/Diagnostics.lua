@@ -774,14 +774,23 @@ function Middleware.Diagnostics.GetPackageEnvironment(package_name)
     local package_api = rawget(env, "Package")
     if type(package_api) ~= "table" then return nil end
     local get_name = rawget(package_api, "GetName")
-    if type(get_name) ~= "function" or type(rawget(package_api, "Require")) ~= "function" then return nil end
+    local require_fn = rawget(package_api, "Require")
+    if type(get_name) ~= "function" then
+        local ok_get, value = pcall(function() return package_api.GetName end)
+        get_name = ok_get and value or nil
+    end
+    if type(require_fn) ~= "function" then
+        local ok_req, value = pcall(function() return package_api.Require end)
+        require_fn = ok_req and value or nil
+    end
+    if type(get_name) ~= "function" or type(require_fn) ~= "function" then return nil end
     local ok, owner_name = pcall(get_name)
     if not ok or owner_name ~= package_name then return nil end
     return env
 end
 
 ---🟨 Shared
----Output layer for agent-tools console output. Command handlers emit through
+---Output layer for middleware diagnostic console output. Command handlers emit through
 ---this (never raw Console.Log) so tests can patch it and capture the exact
 ---text before it reaches the console.
 ---@param ... any string.format arguments (first arg = format string)

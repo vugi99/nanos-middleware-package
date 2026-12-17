@@ -376,7 +376,7 @@ Middleware.Diagnostics.RegisterCommand(
     { "mode?" }
 )
 
--- Client errors forwarded by the agent-tools client package
+-- Client errors forwarded by the middleware client
 -- (narrow error surface; full log capture is clogs-bridge's role). Validated
 -- and throttled per player so a malicious client cannot flood the console.
 -- Server-side per-player throttle shared by the structured and legacy routes.

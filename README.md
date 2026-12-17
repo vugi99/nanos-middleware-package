@@ -1,6 +1,6 @@
 # nanos-middleware-package
 
-Development companion package for [nanos-middleware](https://github.com/vugi99/nanos-middleware). Required for NAT runtime readiness and agent WebUI inspection. `middleware` also owns Lua evaluation, diagnostics, and client error forwarding. `agent-tools` is a compatibility shim for existing package APIs.
+Development companion package for [nanos-middleware](https://github.com/vugi99/nanos-middleware). Required for NAT runtime readiness and agent WebUI inspection. `middleware` also owns Lua evaluation, diagnostics, and client error forwarding.
 
 ## Setup
 
@@ -101,7 +101,7 @@ and are removed on disconnect. Update `nanos-middleware` alongside this package.
 
 ## Lua diagnostics and command reports
 
-Middleware owns `lua_run`, `client_lua_run`, `dump_table`, `dump_special`, `list_packages`, `list_players`, `list_entities`, `server_stats`, client-side dumps/stats, and client error forwarding. The `Middleware.Diagnostics` API replaces `AgentTools`; the optional agent-tools shim preserves existing API names.
+Middleware owns `lua_run`, `client_lua_run`, `dump_table`, `dump_special`, `list_packages`, `list_players`, `list_entities`, `server_stats`, client-side dumps/stats, and client error forwarding.
 
 `middleware_command <hex-json>` accepts `{id, command, args}` with a 32-character lowercase hex ID. Requests are limited to 32 string arguments and 8192 UTF-8 argument bytes. Each emits `COMMAND_BEGIN <id> <command>` and one `COMMAND_END <id> <json>` result with `ok`, `status`, bounded output and truncation. Errors are failed results. Unknown commands fail explicitly. Python `Runtime.execute_report()` constructs and awaits these requests for diagnostic commands.
 
@@ -109,7 +109,7 @@ Middleware owns `lua_run`, `client_lua_run`, `dump_table`, `dump_special`, `list
 
 Client diagnostic results travel over the native client-to-server call captured when the client module loads, not through a fresh `Events.CallRemote` lookup after the snippet runs. A probe whose body replaces the public entry with `rawset(Events, "CallRemote", ...)` therefore no longer removes its own correlated reply: the result still reaches `Middleware:ClientLuaResult` with the same session, request ID, payload bounds, truncation flag and error codes. When the owned transport itself rejects a send, the client retains one bounded request/session-tagged failure readable through `Middleware.Diagnostics.GetClientReplyFailure()`, attempts a single `Middleware:ClientError` notice over the same transport, and keeps the ten-second missing-reply failure as the operator contract; a send is never reported as verified success. Probes that shadow the public entry should restore the exact original function afterwards, for example with a bounded `Timer.SetTimeout` cleanup, because unrelated client traffic such as readiness, heartbeats and error forwarding still resolves through that public lookup.
 
-Lua snippets execute in middleware's package environment by default. Scoped diagnostic probes require the target package's explicit `Package.Export("_" .. Package.GetName() .. "_ENV", _ENV)` and current loaded state; packages without a valid export return `PACKAGE_NOT_LOADED`. This works under default Nanos 1.159.0 restrictions without registry access. The agent-tools shim adds no duplicate subscriptions.
+Lua snippets execute in middleware's package environment by default. Scoped diagnostic probes require the target package's explicit `Package.Export("_" .. Package.GetName() .. "_ENV", _ENV)` and current loaded state; packages without a valid export return `PACKAGE_NOT_LOADED`. This works under default Nanos 1.159.0 restrictions without registry access.
 
 Client runtime errors use the `Middleware:ClientError` versioned envelope. Missing context is printed as unknown; client capture and send times are identified as client clock values, and the server adds its own receipt time. Context for middleware-owned commands is captured when the command reports its failure. Expected test or probe errors are marked only when the owner explicitly calls `ReportExpectedClientError` inside `WithExpectedError`; native engine log callbacks remain ordinary runtime errors.
 
